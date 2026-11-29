@@ -1,0 +1,81 @@
+"""Servidor Flask para el formulario de preconsulta."""
+import json
+import re
+from datetime import date
+from pathlib import Path
+from uuid import uuid4
+
+from flask import Flask, jsonify, request, send_file
+
+from agente import Agente
+from modelo import ModeloDiabetes
+from rag_clinico import Nota, RAG
+
+BASE = Path(__file__).resolve().parent.parent
+
+
+class HistorialVacio:
+    
+    def responder(self, paciente_id, pregunta):
+        return {"estado": "sin evidencia suficiente", "citas": []}
+
+
+def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
+    app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
+
+    @app.get("/")
+    def pagina():
+        return send_file(BASE / "templates" / "preconsulta.html")
+
+    @app.post("/api/preconsulta")
+    def consultar():
+        datos = request.get_json(silent=True)
+        try:
+            if not isinstance(datos, dict):
+                raise ValueError("Enviá el formulario en formato JSON.")
+            paciente = datos["paciente_id"]
+            if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", paciente):
+                raise ValueError("Revisá el ID del paciente.")
+            fecha = date.fromisoformat(datos["fecha"])
+            formulario = datos["formulario"]
+            notas = datos["notas"]
+            if not isinstance(formulario, dict) or not isinstance(notas, list) or len(notas) > 1:
+                raise ValueError("Formulario o nota inválidos.")
+            if notas:
+                nota = notas[0]
+                if not nota["nota_id"].strip() or not nota["texto"].strip():
+                    raise ValueError("Completá el identificador y el texto de la nota.")
+                date.fromisoformat(nota["fecha"])
+        except (AttributeError, KeyError, ValueError, TypeError) as exc:
+            return jsonify(error=f"Datos inválidos. {exc}"), 400
+
+        try:
+            destino = carpeta / uuid4().hex
+            destino.mkdir(parents=True)
+            contenido = json.dumps(datos, ensure_ascii=False, indent=2)
+            (destino / "preconsulta.md").write_text(
+                f"# Preconsulta {paciente} · {fecha}\n\n```json\n{contenido}\n```\n", encoding="utf-8")
+            rag = HistorialVacio()
+            if notas:
+                archivo = destino / "nota.txt"
+                archivo.write_text(nota["texto"], encoding="utf-8")
+                rag = RAG(directorio_indice=str(carpeta / "indice_rag"))
+                rag.indexar([Nota(paciente, nota["nota_id"], nota["fecha"], archivo)])
+            resultado = Agente(modelo, rag).ejecutar(paciente, formulario)
+            return jsonify(resumen=resultado["resumen"])
+        except Exception as exc:
+            app.logger.exception("Error al procesar la preconsulta")
+            return jsonify(error=f"{type(exc).__name__}: {exc}"), 500
+
+    @app.errorhandler(413)
+    def demasiado_grande(error):
+        return jsonify(error="El formulario supera los 2 MB."), 413
+
+    return app
+
+
+if __name__ == "__main__":
+    modelo = ModeloDiabetes("linear")
+    modelo.entrenar_modelo()
+    crear_app(modelo).run(host="")

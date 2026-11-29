@@ -1,0 +1,27 @@
+# Python
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Configuración local
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Preconsultas e índices generados
+preconsultas/
+indice_rag/
+
+# Notas locales. Conservar la nota de demostración.
+**/historias_clinicas/*
+!/datos/historias_clinicas/P001_demo_N001.txt

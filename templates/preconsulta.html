@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulario de preconsulta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#203935;font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}header{padding:16px max(5vw,calc((100vw - 860px)/2));background:#173e37;color:white;font-weight:650}main{width:min(860px,92%);margin:34px auto 60px}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500}h1{font-size:clamp(32px,6vw,46px);margin:0}h2{margin:0 0 15px;font-size:25px}p{margin:6px 0 20px;color:#466259}section{margin-top:15px;padding:clamp(18px,3vw,30px);background:white;border:1px solid #cfdad2;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}label{display:block;font-size:14px;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px;border-radius:6px;border:1px solid #98aaa1;color:inherit;background:white;font:inherit}textarea{min-height:96px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #66ae96;outline-offset:2px}.wide{margin-top:16px}button{cursor:pointer;background:#1b5346;color:white;padding:13px 24px;border:0;border-radius:7px;font:inherit;font-weight:650;margin:20px 0 6px}#estado{color:#1b5346}
+#salida{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}button:disabled{opacity:.65;cursor:wait}
+</style>
+<header>Preconsulta · Historias simuladas</header><main><h1>Ficha de preconsulta</h1>
+<p>Completá los datos disponibles. Los campos vacíos se guardan como pendientes.</p>
+<form id="ficha"><section><h2>Identificación</h2><div class="grid">
+<label>ID del paciente (obligatorio)<input name="paciente_id" required pattern="[A-Za-z0-9_\-]{1,64}" title="Usá letras, números, guiones o guiones bajos." placeholder="Ej. P001"></label>
+<label>Fecha de preconsulta<input required type="date" name="fecha"></label></div></section>
+<section><h2>Datos para el clasificador</h2><div class="grid">
+<label>Edad (años)<input name="edad" type="number" min="1" step="1"></label>
+<label>IMC (kg/m²)<input name="imc" type="number" min="0" step="any"></label>
+<label>Glucosa (mg/dL)<input name="glucosa" type="number" min="0" step="any"></label>
+<label>HbA1c (%)<input name="a1c" type="number" min="0" max="100" step="any"></label></div>
+<div class="grid wide" id="categorias"></div></section>
+<section><h2>Nota del historial clínico</h2><p>Si tenés una nota previa, copiá su texto e indicá su identificador y su fecha original.</p><div class="grid">
+<label>ID de la nota<input name="nota_id" placeholder="Ej. N001"></label><label>Fecha de la nota<input name="fecha_nota" type="date"></label></div>
+<label class="wide">Texto de la nota<textarea name="historia" placeholder="Pegá o escribí la nota clínica simulada…"></textarea></label></section>
+<button type="submit">Enviar datos</button><p id="estado" role="status"></p></form><section aria-labelledby="titulo"><h2 id="titulo">Diagnóstico</h2><pre id="salida" aria-live="polite">Pendiente de envío.</pre></section></main>
+<script>
+const form = document.querySelector('#ficha');
+const campos = Object.entries({
+  antecedente_familiar_diabetes:'Antecedente familiar de diabetes',
+  fumador_actual:'Fumador actual',
+  hipertension_previa:'Hipertensión previa'
+});
+for (const [nombre, titulo] of campos) {
+  const label = document.createElement('label');
+  label.textContent = titulo;
+  const select = document.createElement('select');
+  select.name = nombre;
+  for (const [texto, valor] of [['Sin declarar',''],['Sí','sí'],['No','no']]) {
+    select.add(new Option(texto, valor));
+  }
+  label.append(select);
+  document.querySelector('#categorias').append(label);
+}
+const f = form.elements;
+const hoy = new Date();
+f.fecha.value = [hoy.getFullYear(), String(hoy.getMonth()+1).padStart(2,'0'), String(hoy.getDate()).padStart(2,'0')].join('-');
+form.addEventListener('input', () => {
+  for (const campo of form.querySelectorAll('input, textarea')) campo.setCustomValidity('');
+  document.querySelector('#estado').textContent = '';
+});
+const salida = document.querySelector('#salida');
+form.addEventListener('input', () => { salida.textContent = 'Pendiente de envío.'; });
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const formulario = {};
+  for (const nombre of ['edad','imc','glucosa','a1c']) {
+    const input = f[nombre];
+    if (input.value && input.valueAsNumber <= 0) input.setCustomValidity('Ingresá un valor positivo.');
+    formulario[nombre] = input.value ? input.valueAsNumber : null;
+  }
+  for (const [nombre] of campos) formulario[nombre] = f[nombre].value || null;
+  const nota = {nota_id:f.nota_id.value.trim(), fecha:f.fecha_nota.value, texto:f.historia.value.trim()};
+  const tieneNota = Object.values(nota).some(Boolean);
+  if (tieneNota) {
+    for (const [campo,valor] of [[f.nota_id,nota.nota_id],[f.fecha_nota,nota.fecha],[f.historia,nota.texto]]) {
+      if (!valor) campo.setCustomValidity('Completá este campo para guardar la nota.');
+    }
+  }
+  if (!form.reportValidity()) return;
+  const datos = {paciente_id:f.paciente_id.value, fecha:f.fecha.value, formulario, notas:tieneNota?[nota]:[]};
+  const estado = document.querySelector('#estado');
+  if (location.protocol === 'file:') {
+    estado.textContent = 'Abrí esta página desde http://127.0.0.1:5000 con el servidor local iniciado.';
+    return;
+  }
+  const controles = [...form.querySelectorAll('input, select, textarea, button')];
+  controles.forEach(control => control.disabled = true);
+  salida.textContent = 'Esperando el resumen del agente…';
+  estado.textContent = 'Procesando la preconsulta…';
+  try {
+    const respuesta = await fetch('/api/preconsulta', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(datos)
+    });
+    const resultado = await respuesta.json();
+    if (!respuesta.ok) throw new Error(resultado.error);
+    salida.textContent = resultado.resumen;
+    estado.textContent = 'Preconsulta procesada.';
+    salida.scrollIntoView({block:'nearest'});
+  } catch (error) {
+    salida.textContent = 'Sin resultado.';
+    estado.textContent = 'No se pudo completar el envío. ' + error.message;
+  } finally {
+    controles.forEach(control => control.disabled = false);
+  }
+});
+</script></html>
