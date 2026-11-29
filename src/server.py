@@ -1,6 +1,7 @@
 """Servidor Flask para el formulario de preconsulta."""
 import json
 import re
+from argparse import ArgumentParser
 from datetime import date
 from pathlib import Path
 from uuid import uuid4
@@ -9,6 +10,7 @@ from flask import Flask, jsonify, request, send_file
 
 from agente import Agente
 from modelo import ModeloDiabetes
+from rag.retriever import retrieve_documents
 from rag_clinico import Nota, RAG
 
 BASE = Path(__file__).resolve().parent.parent
@@ -62,7 +64,8 @@ def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
                 archivo.write_text(nota["texto"], encoding="utf-8")
                 rag = RAG(directorio_indice=str(carpeta / "indice_rag"))
                 rag.indexar([Nota(paciente, nota["nota_id"], nota["fecha"], archivo)])
-            resultado = Agente(modelo, rag).ejecutar(paciente, formulario)
+            agente = Agente(modelo, rag, recuperar_guias=retrieve_documents)
+            resultado = agente.ejecutar(paciente, formulario)
             return jsonify(resumen=resultado["resumen"])
         except Exception as exc:
             app.logger.exception("Error al procesar la preconsulta")
@@ -76,6 +79,10 @@ def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--port", type=int, default=5000, help="Puerto del servidor local")
+    args = parser.parse_args()
+
     modelo = ModeloDiabetes("linear")
     modelo.entrenar_modelo()
-    crear_app(modelo).run(host="")
+    crear_app(modelo).run(host="127.0.0.1", port=args.port)

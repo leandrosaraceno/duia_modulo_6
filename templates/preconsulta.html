@@ -68,7 +68,7 @@ form.addEventListener('submit', async event => {
   const datos = {paciente_id:f.paciente_id.value, fecha:f.fecha.value, formulario, notas:tieneNota?[nota]:[]};
   const estado = document.querySelector('#estado');
   if (location.protocol === 'file:') {
-    estado.textContent = 'Abrí esta página desde http://127.0.0.1:5000 con el servidor local iniciado.';
+    estado.textContent = 'Abrí en el navegador la dirección que muestra el servidor en la terminal.';
     return;
   }
   const controles = [...form.querySelectorAll('input, select, textarea, button')];

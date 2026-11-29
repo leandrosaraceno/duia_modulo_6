@@ -2,6 +2,7 @@ from pathlib import Path
 
 from agente import Agente
 from modelo import ModeloDiabetes
+from rag.retriever import retrieve_documents
 from rag_clinico import RAG, Nota
 
 
@@ -38,7 +39,7 @@ rag.indexar([nota])
 # 3. Entrenar el clasificador y crear el agente.
 modelo = ModeloDiabetes("linear")
 modelo.entrenar_modelo()
-agente = Agente(modelo=modelo, rag=rag)
+agente = Agente(modelo=modelo, rag=rag, recuperar_guias=retrieve_documents)
 
 # 4. Ejecutar la preconsulta.
 formulario = {

@@ -16,11 +16,15 @@ __pycache__/
 .env
 .env.*
 !.env.example
+/.aws/
 .DS_Store
+*.log
 
 # Preconsultas e índices generados
 preconsultas/
 indice_rag/
+/datos/chroma_db/
+/datos/documents/
 
 # Notas locales. Conservar la nota de demostración.
 **/historias_clinicas/*

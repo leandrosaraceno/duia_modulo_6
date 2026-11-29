@@ -1,7 +1,13 @@
+import logging
+from collections.abc import Callable
 from math import isfinite
+from textwrap import shorten
 from typing import TypedDict
 
+from langchain_core.documents import Document
 from langgraph.graph import END, START, StateGraph
+
+logger = logging.getLogger(__name__)
 
 
 # Cada pregunta alternativa se usa a lo sumo una vez.
@@ -20,26 +26,59 @@ PREGUNTAS = {
     ),
 }
 
+PREGUNTA_GUIAS = (
+    "¿Qué opciones de tratamiento inicial, farmacológico y no farmacológico, "
+    "describen las guías para diabetes tipo 2 confirmada y qué se debe evaluar para elegirlas?"
+)
+
+TEMAS_MEDICIONES = {
+    "glucosa": "evaluación y seguimiento de la glucemia",
+    "a1c": "control con hemoglobina glucosilada (HbA1c)",
+    "imc": "alimentación, actividad física y manejo del peso",
+}
+
+TEMAS_ANTECEDENTES = {
+    "hipertension_previa": "hipertensión arterial y manejo del riesgo cardiovascular",
+    "fumador_actual": "cesación tabáquica",
+}
+
+
+class FragmentoGuia(TypedDict):
+    texto: str
+    fuente: str
+    pagina: int
+
 
 class Estado(TypedDict, total=False):
     paciente_id: str
     formulario: dict
     faltantes: list[str]
     errores: list[str]
+    campos_validos: list[str]
     prediccion: dict | None
     antecedentes: dict
+    pregunta_guias: str
+    guias: list[FragmentoGuia] | None
     resumen: str
 
 
 class Agente:
-    def __init__(self, modelo, rag):
+    def __init__(
+        self,
+        modelo,
+        rag,
+        *,
+        recuperar_guias: Callable[[str], list[Document]] | None = None,
+    ):
         self.modelo = modelo
         self.rag = rag
+        self.recuperar_guias = recuperar_guias
         grafo = StateGraph(Estado)
         grafo.add_node("validar", self.validar)
         grafo.add_node("predecir", self.predecir)
         grafo.add_node("consultar", self.consultar)
         grafo.add_node("reintentar", self.reintentar)
+        grafo.add_node("consultar_guias", self.consultar_guias)
         grafo.add_node("resumir", self.resumir)
 
         grafo.add_edge(START, "validar")
@@ -47,8 +86,9 @@ class Agente:
                                     {"listo": "predecir", "pendiente": "consultar"})
         grafo.add_edge("predecir", "consultar")
         grafo.add_conditional_edges("consultar", self.despues_de_consultar,
-                                    {"ampliar": "reintentar", "cerrar": "resumir"})
-        grafo.add_edge("reintentar", "resumir")
+                                    {"ampliar": "reintentar", "cerrar": "consultar_guias"})
+        grafo.add_edge("reintentar", "consultar_guias")
+        grafo.add_edge("consultar_guias", "resumir")
         grafo.add_edge("resumir", END)
         self.grafo = grafo.compile()
 
@@ -61,21 +101,25 @@ class Agente:
                                   "formulario": formulario.copy(), "prediccion": None})
 
     def validar(self, estado):
-        faltantes, errores = [], []
+        faltantes, errores, campos_validos = [], [], []
         for campo in self.modelo.variables:
             valor = estado["formulario"].get(campo)
             if valor is None or isinstance(valor, str) and not valor.strip():
                 faltantes.append(campo)
-            elif campo in self.modelo.numericas:
+                continue
+            if campo in self.modelo.numericas:
                 try:
                     numero = float(valor)
                 except (ValueError, TypeError, OverflowError):
                     numero = float("nan")
                 if isinstance(valor, bool) or not isfinite(numero) or numero <= 0:
                     errores.append(f"{campo}: ingresá un número positivo y finito.")
+                    continue
             elif str(valor).strip().lower() not in {"sí", "si", "no"}:
                 errores.append(f"{campo}: elegí sí o no.")
-        return {"faltantes": faltantes, "errores": errores}
+                continue
+            campos_validos.append(campo)
+        return {"faltantes": faltantes, "errores": errores, "campos_validos": campos_validos}
 
     @staticmethod
     def despues_de_validar(estado):
@@ -105,6 +149,42 @@ class Agente:
                 antecedentes[campo] = self.rag.responder(estado["paciente_id"], alternativa)
         return {"antecedentes": antecedentes}
 
+    @staticmethod
+    def pregunta_para_guias(estado: Estado) -> str:
+        campos_validos = estado["campos_validos"]
+        temas = [tema for campo, tema in TEMAS_MEDICIONES.items() if campo in campos_validos]
+        for campo, tema in TEMAS_ANTECEDENTES.items():
+            evidencia = estado["antecedentes"].get(campo, {}).get("estado")
+            declarado = (
+                campo in campos_validos
+                and str(estado["formulario"][campo]).strip().lower() in {"sí", "si"}
+            )
+            if evidencia == "sí" or (evidencia == "sin evidencia suficiente" and declarado):
+                temas.append(tema)
+
+        if temas:
+            return f"{PREGUNTA_GUIAS} Buscá referencias sobre {', '.join(temas)}."
+        return PREGUNTA_GUIAS
+
+    def consultar_guias(self, estado: Estado) -> Estado:
+        if self.recuperar_guias is None:
+            return {}
+        pregunta = self.pregunta_para_guias(estado)
+        try:
+            guias = [
+                {
+                    "texto": doc.page_content,
+                    "fuente": doc.metadata["source"],
+                    "pagina": doc.metadata["page_number"],
+                }
+                for doc in self.recuperar_guias(pregunta)
+            ]
+        except Exception as exc:
+            logger.warning("No se pudieron consultar las guías de referencia: %s", exc)
+            logger.debug("Detalle del error al consultar las guías", exc_info=True)
+            return {"pregunta_guias": pregunta, "guias": None}
+        return {"pregunta_guias": pregunta, "guias": guias}
+
     def resumir(self, estado):
         lineas = [f"Preconsulta simulada de {estado['paciente_id']}", "", "Formulario"]
         for campo in self.modelo.variables:
@@ -125,4 +205,16 @@ class Agente:
                 lineas.append(f"    [{cita['nota_id']} · {cita['fecha']}] «{cita['cita_literal']}»")
         lineas.extend(["", "Campos faltantes: " + (", ".join(estado["faltantes"]) or "ninguno")])
         lineas.extend(estado["errores"])
+        if "guias" in estado:
+            lineas.extend(["", "Guías de referencia sobre tratamiento", estado["pregunta_guias"]])
+            guias = estado["guias"]
+            if guias:
+                lineas.append("Opciones de referencia para revisión con el equipo de salud.")
+                for guia in guias:
+                    extracto = shorten(guia["texto"], width=300, placeholder="…")
+                    lineas.append(f"  [{guia['fuente']} · p. {guia['pagina']}] «{extracto}»")
+            elif guias is None:
+                lineas.append("No se pudieron consultar las guías en esta preconsulta.")
+            else:
+                lineas.append("La consulta no devolvió fragmentos de las guías.")
         return {"resumen": "\n".join(lineas)}
