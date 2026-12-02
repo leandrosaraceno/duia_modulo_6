@@ -1,7 +1,12 @@
 from chromadb import ClientAPI, PersistentClient
 from langchain_chroma import Chroma
 
-from .config import CHROMA_DIR, COLLECTION_NAME, DEFAULT_EMBEDDING_MODEL, EMBEDDING_MODEL
+from ..config import (
+    COLLECTION_NAME,
+    DEFAULT_EMBEDDING_MODEL,
+    DOCUMENTS_CHROMA_DIR,
+    EMBEDDING_MODEL,
+)
 from .embeddings import get_embeddings
 
 
@@ -11,7 +16,7 @@ def get_vector_store(
     create: bool = True,
 ) -> Chroma:
     if client is None:
-        client = PersistentClient(path=CHROMA_DIR)
+        client = PersistentClient(path=DOCUMENTS_CHROMA_DIR)
     store = Chroma(
         client=client,
         collection_name=COLLECTION_NAME,

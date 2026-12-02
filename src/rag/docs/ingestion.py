@@ -9,8 +9,8 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 
-from .config import (
-    CHROMA_DIR,
+from ..config import (
+    DOCUMENTS_CHROMA_DIR,
     CHUNK_OVERLAP,
     CHUNK_SIZE,
     COLLECTION_NAME,
@@ -60,7 +60,7 @@ def load_chunks(documents_dir: Path) -> list[Document]:
 
 def ingest_documents(
     documents_dir: Path = DOCUMENTS_DIR,
-    chroma_dir: Path = CHROMA_DIR,
+    chroma_dir: Path = DOCUMENTS_CHROMA_DIR,
 ) -> int:
     """Indexa los PDFs y devuelve la cantidad de fragmentos consultables."""
     started_at = perf_counter()

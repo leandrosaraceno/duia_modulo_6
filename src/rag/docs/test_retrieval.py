@@ -2,8 +2,8 @@ import logging
 from argparse import ArgumentParser
 from pathlib import Path
 
-from .cli import parse_args
-from .config import CHROMA_DIR
+from ..cli import parse_args
+from ..config import DOCUMENTS_CHROMA_DIR
 from .retriever import retrieve_documents
 
 logger = logging.getLogger(__package__)
@@ -11,7 +11,7 @@ logger = logging.getLogger(__package__)
 
 def main() -> None:
     parser = ArgumentParser(description="Consulta las guías indexadas en Chroma.")
-    parser.add_argument("--chroma-dir", type=Path, default=CHROMA_DIR)
+    parser.add_argument("--chroma-dir", type=Path, default=DOCUMENTS_CHROMA_DIR)
     parser.add_argument(
         "query", nargs="?", default="¿Cuáles son los criterios diagnósticos de la diabetes tipo 2?"
     )

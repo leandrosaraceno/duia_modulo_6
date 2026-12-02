@@ -10,8 +10,8 @@ from flask import Flask, jsonify, request, send_file
 
 from agente import Agente
 from modelo import ModeloDiabetes
-from rag.retriever import retrieve_documents
-from rag_clinico import Nota, RAG
+from rag.docs.retriever import retrieve_documents
+from rag.notas.clinical_rag import ClinicalRAG
 
 BASE = Path(__file__).resolve().parent.parent
 
@@ -25,6 +25,11 @@ class HistorialVacio:
 def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
+    try:
+        rag = ClinicalRAG()
+    except (FileNotFoundError, ValueError) as exc:
+        app.logger.warning("No se pudo abrir el índice clínico: %s", exc)
+        rag = HistorialVacio()
 
     @app.get("/")
     def pagina():
@@ -58,12 +63,12 @@ def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
             contenido = json.dumps(datos, ensure_ascii=False, indent=2)
             (destino / "preconsulta.md").write_text(
                 f"# Preconsulta {paciente} · {fecha}\n\n```json\n{contenido}\n```\n", encoding="utf-8")
-            rag = HistorialVacio()
             if notas:
-                archivo = destino / "nota.txt"
-                archivo.write_text(nota["texto"], encoding="utf-8")
-                rag = RAG(directorio_indice=str(carpeta / "indice_rag"))
-                rag.indexar([Nota(paciente, nota["nota_id"], nota["fecha"], archivo)])
+                app.logger.info(
+                    "La nota %s fue guardada en la preconsulta; "
+                    "la sincronización del índice clínico es independiente.",
+                    nota["nota_id"],
+                )
             agente = Agente(modelo, rag, recuperar_guias=retrieve_documents)
             resultado = agente.ejecutar(paciente, formulario)
             return jsonify(resumen=resultado["resumen"])

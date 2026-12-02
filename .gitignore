@@ -24,6 +24,8 @@ __pycache__/
 preconsultas/
 indice_rag/
 /datos/chroma_db/
+/datos/chroma_docs/
+/datos/chroma_notas/
 /datos/documents/
 
 # Notas locales. Conservar la nota de demostración.

@@ -1,6 +1,6 @@
 from langchain_ollama import OllamaEmbeddings
 
-from .config import EMBEDDING_MODEL, OLLAMA_BASE_URL
+from ..config import EMBEDDING_MODEL, OLLAMA_BASE_URL
 
 
 def get_embeddings() -> OllamaEmbeddings:

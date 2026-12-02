@@ -7,13 +7,13 @@ from chromadb.errors import NotFoundError
 from langchain_core.documents import Document
 from langchain_core.vectorstores import VectorStoreRetriever
 
-from .config import CHROMA_DIR, COLLECTION_NAME, EMBEDDING_MODEL, TOP_K
+from ..config import DOCUMENTS_CHROMA_DIR, COLLECTION_NAME, EMBEDDING_MODEL, TOP_K
 from .vector_store import get_vector_store
 
 logger = logging.getLogger(__name__)
 
 
-def get_retriever(chroma_dir: Path = CHROMA_DIR) -> VectorStoreRetriever:
+def get_retriever(chroma_dir: Path = DOCUMENTS_CHROMA_DIR) -> VectorStoreRetriever:
     logger.info("Buscando el índice en %s (colección %s)", chroma_dir, COLLECTION_NAME)
     message = f"No hay una ingesta completa en {chroma_dir}. Ejecutá primero ingest_documents."
     if not (chroma_dir / "chroma.sqlite3").is_file():
@@ -40,7 +40,7 @@ def get_retriever(chroma_dir: Path = CHROMA_DIR) -> VectorStoreRetriever:
     )
 
 
-def retrieve_documents(query: str, chroma_dir: Path = CHROMA_DIR) -> list[Document]:
+def retrieve_documents(query: str, chroma_dir: Path = DOCUMENTS_CHROMA_DIR) -> list[Document]:
     query = query.strip()
     if not query:
         raise ValueError("La consulta está vacía.")

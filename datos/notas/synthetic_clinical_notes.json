@@ -1,0 +1,2702 @@
+[
+  {
+    "note_id": "NOTE-0001",
+    "patient_id": "PAT-001",
+    "date": "2022-03-22",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 70 años en control de salud. IMC 20.6 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0002",
+    "patient_id": "PAT-001",
+    "date": "2022-09-12",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 98 mg/dL. HbA1c: 5.0 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0003",
+    "patient_id": "PAT-001",
+    "date": "2023-02-24",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0004",
+    "patient_id": "PAT-001",
+    "date": "2023-09-08",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0005",
+    "patient_id": "PAT-001",
+    "date": "2024-03-01",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0006",
+    "patient_id": "PAT-001",
+    "date": "2024-08-16",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0007",
+    "patient_id": "PAT-002",
+    "date": "2022-01-29",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 31 años en control de salud. IMC 20.5 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0008",
+    "patient_id": "PAT-002",
+    "date": "2022-07-23",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 82 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0009",
+    "patient_id": "PAT-002",
+    "date": "2023-01-15",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0010",
+    "patient_id": "PAT-002",
+    "date": "2023-07-08",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0011",
+    "patient_id": "PAT-002",
+    "date": "2024-01-11",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0012",
+    "patient_id": "PAT-002",
+    "date": "2024-07-13",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0013",
+    "patient_id": "PAT-003",
+    "date": "2022-02-14",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 47 años en control de salud. IMC 24.0 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0014",
+    "patient_id": "PAT-003",
+    "date": "2022-08-15",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 75 mg/dL. HbA1c: 5.3 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0015",
+    "patient_id": "PAT-003",
+    "date": "2023-03-01",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0016",
+    "patient_id": "PAT-003",
+    "date": "2023-08-14",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0017",
+    "patient_id": "PAT-003",
+    "date": "2024-02-03",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0018",
+    "patient_id": "PAT-003",
+    "date": "2024-07-31",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0019",
+    "patient_id": "PAT-004",
+    "date": "2022-07-29",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 54 años en control de salud. IMC 20.5 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0020",
+    "patient_id": "PAT-004",
+    "date": "2023-02-03",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0021",
+    "patient_id": "PAT-004",
+    "date": "2023-07-23",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0022",
+    "patient_id": "PAT-004",
+    "date": "2024-02-03",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0023",
+    "patient_id": "PAT-004",
+    "date": "2024-07-24",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0024",
+    "patient_id": "PAT-004",
+    "date": "2025-01-31",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0025",
+    "patient_id": "PAT-005",
+    "date": "2022-07-24",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 69 años en control de salud. IMC 24.4 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0026",
+    "patient_id": "PAT-005",
+    "date": "2023-01-05",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0027",
+    "patient_id": "PAT-005",
+    "date": "2023-06-27",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0028",
+    "patient_id": "PAT-005",
+    "date": "2023-12-29",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0029",
+    "patient_id": "PAT-005",
+    "date": "2024-06-22",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0030",
+    "patient_id": "PAT-005",
+    "date": "2024-12-28",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0031",
+    "patient_id": "PAT-006",
+    "date": "2022-04-22",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 47 años en control de salud. IMC 22.3 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0032",
+    "patient_id": "PAT-006",
+    "date": "2022-10-18",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 4.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0033",
+    "patient_id": "PAT-006",
+    "date": "2023-03-29",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0034",
+    "patient_id": "PAT-006",
+    "date": "2023-10-12",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0035",
+    "patient_id": "PAT-006",
+    "date": "2024-04-10",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0036",
+    "patient_id": "PAT-006",
+    "date": "2024-09-22",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0037",
+    "patient_id": "PAT-007",
+    "date": "2022-04-01",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 64 años en control de salud. IMC 23.6 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0038",
+    "patient_id": "PAT-007",
+    "date": "2022-09-17",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 80 mg/dL. HbA1c: 5.1 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0039",
+    "patient_id": "PAT-007",
+    "date": "2023-03-30",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0040",
+    "patient_id": "PAT-007",
+    "date": "2023-09-26",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0041",
+    "patient_id": "PAT-007",
+    "date": "2024-03-01",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0042",
+    "patient_id": "PAT-007",
+    "date": "2024-09-03",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0043",
+    "patient_id": "PAT-008",
+    "date": "2022-03-16",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 32 años en control de salud. IMC 24.0 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0044",
+    "patient_id": "PAT-008",
+    "date": "2022-09-07",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 87 mg/dL. HbA1c: 5.0 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0045",
+    "patient_id": "PAT-008",
+    "date": "2023-03-03",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0046",
+    "patient_id": "PAT-008",
+    "date": "2023-09-07",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0047",
+    "patient_id": "PAT-008",
+    "date": "2024-02-28",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0048",
+    "patient_id": "PAT-008",
+    "date": "2024-08-16",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0049",
+    "patient_id": "PAT-009",
+    "date": "2022-03-21",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 46 años en control de salud. IMC 20.7 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0050",
+    "patient_id": "PAT-009",
+    "date": "2022-09-16",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 98 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0051",
+    "patient_id": "PAT-009",
+    "date": "2023-03-11",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0052",
+    "patient_id": "PAT-009",
+    "date": "2023-09-04",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0053",
+    "patient_id": "PAT-009",
+    "date": "2024-03-14",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0054",
+    "patient_id": "PAT-009",
+    "date": "2024-09-09",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0055",
+    "patient_id": "PAT-010",
+    "date": "2022-02-22",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 35 años en control de salud. IMC 23.8 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0056",
+    "patient_id": "PAT-010",
+    "date": "2022-08-21",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 78 mg/dL. HbA1c: 4.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0057",
+    "patient_id": "PAT-010",
+    "date": "2023-02-24",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0058",
+    "patient_id": "PAT-010",
+    "date": "2023-08-18",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0059",
+    "patient_id": "PAT-010",
+    "date": "2024-02-16",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+  },
+  {
+    "note_id": "NOTE-0060",
+    "patient_id": "PAT-010",
+    "date": "2024-08-06",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0061",
+    "patient_id": "PAT-011",
+    "date": "2022-06-27",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 65 años en control de salud. IMC 33.9 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0062",
+    "patient_id": "PAT-011",
+    "date": "2022-12-30",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 85 mg/dL. HbA1c: 5.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0063",
+    "patient_id": "PAT-011",
+    "date": "2023-07-02",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0064",
+    "patient_id": "PAT-011",
+    "date": "2023-12-21",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0065",
+    "patient_id": "PAT-011",
+    "date": "2024-06-27",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0066",
+    "patient_id": "PAT-011",
+    "date": "2024-12-10",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0067",
+    "patient_id": "PAT-012",
+    "date": "2022-08-30",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 46 años en control de salud. IMC 34.8 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0068",
+    "patient_id": "PAT-012",
+    "date": "2023-02-13",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 97 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0069",
+    "patient_id": "PAT-012",
+    "date": "2023-08-10",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0070",
+    "patient_id": "PAT-012",
+    "date": "2024-02-13",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0071",
+    "patient_id": "PAT-012",
+    "date": "2024-08-24",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0072",
+    "patient_id": "PAT-012",
+    "date": "2025-02-01",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0073",
+    "patient_id": "PAT-013",
+    "date": "2022-06-14",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 64 años en control de salud. IMC 34.6 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0074",
+    "patient_id": "PAT-013",
+    "date": "2022-12-25",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 99 mg/dL. HbA1c: 5.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0075",
+    "patient_id": "PAT-013",
+    "date": "2023-06-07",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0076",
+    "patient_id": "PAT-013",
+    "date": "2023-12-02",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0077",
+    "patient_id": "PAT-013",
+    "date": "2024-05-24",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0078",
+    "patient_id": "PAT-013",
+    "date": "2024-11-26",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0079",
+    "patient_id": "PAT-014",
+    "date": "2022-09-23",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 66 años en control de salud. IMC 34.6 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0080",
+    "patient_id": "PAT-014",
+    "date": "2023-03-24",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 5.5 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0081",
+    "patient_id": "PAT-014",
+    "date": "2023-09-08",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0082",
+    "patient_id": "PAT-014",
+    "date": "2024-03-09",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0083",
+    "patient_id": "PAT-014",
+    "date": "2024-09-13",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0084",
+    "patient_id": "PAT-014",
+    "date": "2025-03-15",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0085",
+    "patient_id": "PAT-015",
+    "date": "2022-07-17",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 57 años en control de salud. IMC 34.7 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0086",
+    "patient_id": "PAT-015",
+    "date": "2023-01-12",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 99 mg/dL. HbA1c: 5.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0087",
+    "patient_id": "PAT-015",
+    "date": "2023-07-02",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0088",
+    "patient_id": "PAT-015",
+    "date": "2024-01-01",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0089",
+    "patient_id": "PAT-015",
+    "date": "2024-07-01",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0090",
+    "patient_id": "PAT-015",
+    "date": "2024-12-26",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0091",
+    "patient_id": "PAT-016",
+    "date": "2022-05-24",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 37 años en control de salud. IMC 29.0 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0092",
+    "patient_id": "PAT-016",
+    "date": "2022-12-10",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 5.3 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0093",
+    "patient_id": "PAT-016",
+    "date": "2023-06-06",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0094",
+    "patient_id": "PAT-016",
+    "date": "2023-11-14",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0095",
+    "patient_id": "PAT-016",
+    "date": "2024-05-18",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0096",
+    "patient_id": "PAT-016",
+    "date": "2024-11-09",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0097",
+    "patient_id": "PAT-017",
+    "date": "2022-07-14",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 32 años en control de salud. IMC 33.9 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0098",
+    "patient_id": "PAT-017",
+    "date": "2023-01-05",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 5.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0099",
+    "patient_id": "PAT-017",
+    "date": "2023-07-04",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0100",
+    "patient_id": "PAT-017",
+    "date": "2023-12-28",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0101",
+    "patient_id": "PAT-017",
+    "date": "2024-06-17",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0102",
+    "patient_id": "PAT-017",
+    "date": "2025-01-01",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0103",
+    "patient_id": "PAT-018",
+    "date": "2022-05-14",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 60 años en control de salud. IMC 33.5 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0104",
+    "patient_id": "PAT-018",
+    "date": "2022-10-19",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 88 mg/dL. HbA1c: 5.1 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0105",
+    "patient_id": "PAT-018",
+    "date": "2023-05-07",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0106",
+    "patient_id": "PAT-018",
+    "date": "2023-11-02",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0107",
+    "patient_id": "PAT-018",
+    "date": "2024-04-30",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0108",
+    "patient_id": "PAT-018",
+    "date": "2024-10-10",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0109",
+    "patient_id": "PAT-019",
+    "date": "2022-03-09",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 33 años en control de salud. IMC 30.2 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0110",
+    "patient_id": "PAT-019",
+    "date": "2022-09-14",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 90 mg/dL. HbA1c: 5.5 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0111",
+    "patient_id": "PAT-019",
+    "date": "2023-03-05",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0112",
+    "patient_id": "PAT-019",
+    "date": "2023-09-04",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0113",
+    "patient_id": "PAT-019",
+    "date": "2024-03-08",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0114",
+    "patient_id": "PAT-019",
+    "date": "2024-08-28",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0115",
+    "patient_id": "PAT-020",
+    "date": "2022-02-06",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 34 años en control de salud. IMC 30.5 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0116",
+    "patient_id": "PAT-020",
+    "date": "2022-07-19",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 98 mg/dL. HbA1c: 5.5 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0117",
+    "patient_id": "PAT-020",
+    "date": "2023-01-13",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0118",
+    "patient_id": "PAT-020",
+    "date": "2023-07-20",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0119",
+    "patient_id": "PAT-020",
+    "date": "2024-01-18",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se revisan factores de riesgo metabólico. Se planifica nuevo control de laboratorio."
+  },
+  {
+    "note_id": "NOTE-0120",
+    "patient_id": "PAT-020",
+    "date": "2024-07-16",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0121",
+    "patient_id": "PAT-021",
+    "date": "2022-05-02",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 43 años en control de salud. IMC 34.6 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0122",
+    "patient_id": "PAT-021",
+    "date": "2022-10-30",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 106 mg/dL. HbA1c: 5.8 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0123",
+    "patient_id": "PAT-021",
+    "date": "2023-04-30",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0124",
+    "patient_id": "PAT-021",
+    "date": "2023-10-19",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0125",
+    "patient_id": "PAT-021",
+    "date": "2024-04-20",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0126",
+    "patient_id": "PAT-021",
+    "date": "2024-10-18",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0127",
+    "patient_id": "PAT-022",
+    "date": "2022-06-08",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 61 años en control de salud. IMC 27.5 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0128",
+    "patient_id": "PAT-022",
+    "date": "2022-11-26",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 114 mg/dL. HbA1c: 5.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0129",
+    "patient_id": "PAT-022",
+    "date": "2023-05-25",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0130",
+    "patient_id": "PAT-022",
+    "date": "2023-12-08",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0131",
+    "patient_id": "PAT-022",
+    "date": "2024-06-02",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0132",
+    "patient_id": "PAT-022",
+    "date": "2024-11-30",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0133",
+    "patient_id": "PAT-023",
+    "date": "2022-01-30",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 63 años en control de salud. IMC 27.6 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0134",
+    "patient_id": "PAT-023",
+    "date": "2022-07-20",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 121 mg/dL. HbA1c: 5.8 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0135",
+    "patient_id": "PAT-023",
+    "date": "2023-01-31",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0136",
+    "patient_id": "PAT-023",
+    "date": "2023-07-19",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0137",
+    "patient_id": "PAT-023",
+    "date": "2024-01-26",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0138",
+    "patient_id": "PAT-023",
+    "date": "2024-07-25",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0139",
+    "patient_id": "PAT-024",
+    "date": "2022-06-05",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 32 años en control de salud. IMC 32.2 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0140",
+    "patient_id": "PAT-024",
+    "date": "2022-11-20",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 118 mg/dL. HbA1c: 6.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0141",
+    "patient_id": "PAT-024",
+    "date": "2023-05-16",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0142",
+    "patient_id": "PAT-024",
+    "date": "2023-11-13",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0143",
+    "patient_id": "PAT-024",
+    "date": "2024-05-15",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0144",
+    "patient_id": "PAT-024",
+    "date": "2024-11-03",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0145",
+    "patient_id": "PAT-025",
+    "date": "2022-01-05",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 72 años en control de salud. IMC 32.5 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0146",
+    "patient_id": "PAT-025",
+    "date": "2022-07-19",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 119 mg/dL. HbA1c: 5.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0147",
+    "patient_id": "PAT-025",
+    "date": "2023-01-04",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0148",
+    "patient_id": "PAT-025",
+    "date": "2023-07-13",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0149",
+    "patient_id": "PAT-025",
+    "date": "2024-01-01",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0150",
+    "patient_id": "PAT-025",
+    "date": "2024-06-25",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0151",
+    "patient_id": "PAT-026",
+    "date": "2022-05-18",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 52 años en control de salud. IMC 34.8 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0152",
+    "patient_id": "PAT-026",
+    "date": "2022-11-09",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 112 mg/dL. HbA1c: 6.0 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0153",
+    "patient_id": "PAT-026",
+    "date": "2023-05-04",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0154",
+    "patient_id": "PAT-026",
+    "date": "2023-10-15",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0155",
+    "patient_id": "PAT-026",
+    "date": "2024-05-03",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0156",
+    "patient_id": "PAT-026",
+    "date": "2024-10-26",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0157",
+    "patient_id": "PAT-027",
+    "date": "2022-03-13",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 49 años en control de salud. IMC 35.3 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0158",
+    "patient_id": "PAT-027",
+    "date": "2022-09-13",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 108 mg/dL. HbA1c: 6.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0159",
+    "patient_id": "PAT-027",
+    "date": "2023-03-13",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0160",
+    "patient_id": "PAT-027",
+    "date": "2023-09-19",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0161",
+    "patient_id": "PAT-027",
+    "date": "2024-03-04",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0162",
+    "patient_id": "PAT-027",
+    "date": "2024-09-16",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0163",
+    "patient_id": "PAT-028",
+    "date": "2022-08-28",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 51 años en control de salud. IMC 28.0 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0164",
+    "patient_id": "PAT-028",
+    "date": "2023-02-17",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 113 mg/dL. HbA1c: 6.1 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0165",
+    "patient_id": "PAT-028",
+    "date": "2023-08-15",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0166",
+    "patient_id": "PAT-028",
+    "date": "2024-02-21",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0167",
+    "patient_id": "PAT-028",
+    "date": "2024-09-02",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0168",
+    "patient_id": "PAT-028",
+    "date": "2025-02-09",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0169",
+    "patient_id": "PAT-029",
+    "date": "2022-07-02",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 70 años en control de salud. IMC 35.8 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0170",
+    "patient_id": "PAT-029",
+    "date": "2023-01-18",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 110 mg/dL. HbA1c: 6.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0171",
+    "patient_id": "PAT-029",
+    "date": "2023-06-29",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0172",
+    "patient_id": "PAT-029",
+    "date": "2024-01-08",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0173",
+    "patient_id": "PAT-029",
+    "date": "2024-06-20",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0174",
+    "patient_id": "PAT-029",
+    "date": "2024-12-27",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0175",
+    "patient_id": "PAT-030",
+    "date": "2022-04-11",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 67 años en control de salud. IMC 31.5 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0176",
+    "patient_id": "PAT-030",
+    "date": "2022-10-22",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 118 mg/dL. HbA1c: 5.8 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0177",
+    "patient_id": "PAT-030",
+    "date": "2023-04-02",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0178",
+    "patient_id": "PAT-030",
+    "date": "2023-10-07",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0179",
+    "patient_id": "PAT-030",
+    "date": "2024-04-17",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra antecedente de prediabetes en evaluación clínica. Se planifica seguimiento."
+  },
+  {
+    "note_id": "NOTE-0180",
+    "patient_id": "PAT-030",
+    "date": "2024-10-07",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0181",
+    "patient_id": "PAT-031",
+    "date": "2022-08-15",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 56 años en control de salud. IMC 35.7 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0182",
+    "patient_id": "PAT-031",
+    "date": "2023-03-01",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 182 mg/dL. HbA1c: 6.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0183",
+    "patient_id": "PAT-031",
+    "date": "2023-08-15",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0184",
+    "patient_id": "PAT-031",
+    "date": "2024-02-26",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0185",
+    "patient_id": "PAT-031",
+    "date": "2024-08-12",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0186",
+    "patient_id": "PAT-031",
+    "date": "2025-02-20",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0187",
+    "patient_id": "PAT-032",
+    "date": "2022-08-05",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 72 años en control de salud. IMC 34.5 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0188",
+    "patient_id": "PAT-032",
+    "date": "2023-01-24",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 186 mg/dL. HbA1c: 7.1 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0189",
+    "patient_id": "PAT-032",
+    "date": "2023-07-22",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0190",
+    "patient_id": "PAT-032",
+    "date": "2024-01-26",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0191",
+    "patient_id": "PAT-032",
+    "date": "2024-07-21",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0192",
+    "patient_id": "PAT-032",
+    "date": "2025-01-15",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0193",
+    "patient_id": "PAT-033",
+    "date": "2022-03-29",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 44 años en control de salud. IMC 27.5 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0194",
+    "patient_id": "PAT-033",
+    "date": "2022-09-21",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 177 mg/dL. HbA1c: 7.0 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0195",
+    "patient_id": "PAT-033",
+    "date": "2023-03-29",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0196",
+    "patient_id": "PAT-033",
+    "date": "2023-09-21",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0197",
+    "patient_id": "PAT-033",
+    "date": "2024-03-12",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0198",
+    "patient_id": "PAT-033",
+    "date": "2024-08-29",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0199",
+    "patient_id": "PAT-034",
+    "date": "2022-02-02",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 37 años en control de salud. IMC 34.6 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0200",
+    "patient_id": "PAT-034",
+    "date": "2022-08-03",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 151 mg/dL. HbA1c: 6.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0201",
+    "patient_id": "PAT-034",
+    "date": "2023-01-15",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0202",
+    "patient_id": "PAT-034",
+    "date": "2023-07-17",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0203",
+    "patient_id": "PAT-034",
+    "date": "2024-01-19",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0204",
+    "patient_id": "PAT-034",
+    "date": "2024-07-14",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0205",
+    "patient_id": "PAT-035",
+    "date": "2022-07-22",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 37 años en control de salud. IMC 29.2 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0206",
+    "patient_id": "PAT-035",
+    "date": "2023-01-20",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 171 mg/dL. HbA1c: 7.0 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0207",
+    "patient_id": "PAT-035",
+    "date": "2023-07-19",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0208",
+    "patient_id": "PAT-035",
+    "date": "2024-01-15",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0209",
+    "patient_id": "PAT-035",
+    "date": "2024-07-11",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0210",
+    "patient_id": "PAT-035",
+    "date": "2024-12-23",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0211",
+    "patient_id": "PAT-036",
+    "date": "2022-04-07",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 53 años en control de salud. IMC 29.7 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0212",
+    "patient_id": "PAT-036",
+    "date": "2022-09-27",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 177 mg/dL. HbA1c: 8.3 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0213",
+    "patient_id": "PAT-036",
+    "date": "2023-04-07",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0214",
+    "patient_id": "PAT-036",
+    "date": "2023-09-26",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0215",
+    "patient_id": "PAT-036",
+    "date": "2024-03-21",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0216",
+    "patient_id": "PAT-036",
+    "date": "2024-09-19",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0217",
+    "patient_id": "PAT-037",
+    "date": "2022-07-02",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 48 años en control de salud. IMC 31.1 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0218",
+    "patient_id": "PAT-037",
+    "date": "2023-01-01",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 147 mg/dL. HbA1c: 7.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0219",
+    "patient_id": "PAT-037",
+    "date": "2023-07-05",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0220",
+    "patient_id": "PAT-037",
+    "date": "2023-12-15",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0221",
+    "patient_id": "PAT-037",
+    "date": "2024-06-21",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0222",
+    "patient_id": "PAT-037",
+    "date": "2024-12-18",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0223",
+    "patient_id": "PAT-038",
+    "date": "2022-05-16",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 43 años en control de salud. IMC 29.7 kg/m². Refiere antecedente de diabetes tipo 2 en padre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0224",
+    "patient_id": "PAT-038",
+    "date": "2022-11-11",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 172 mg/dL. HbA1c: 7.8 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0225",
+    "patient_id": "PAT-038",
+    "date": "2023-05-20",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0226",
+    "patient_id": "PAT-038",
+    "date": "2023-11-16",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0227",
+    "patient_id": "PAT-038",
+    "date": "2024-05-12",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0228",
+    "patient_id": "PAT-038",
+    "date": "2024-10-21",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0229",
+    "patient_id": "PAT-039",
+    "date": "2022-04-03",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 72 años en control de salud. IMC 25.9 kg/m². Refiere antecedente de diabetes tipo 2 en hermana. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0230",
+    "patient_id": "PAT-039",
+    "date": "2022-10-18",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 167 mg/dL. HbA1c: 7.9 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0231",
+    "patient_id": "PAT-039",
+    "date": "2023-03-28",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza caminatas tres veces por semana."
+  },
+  {
+    "note_id": "NOTE-0232",
+    "patient_id": "PAT-039",
+    "date": "2023-09-22",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0233",
+    "patient_id": "PAT-039",
+    "date": "2024-03-16",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0234",
+    "patient_id": "PAT-039",
+    "date": "2024-09-13",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0235",
+    "patient_id": "PAT-040",
+    "date": "2022-05-19",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 45 años en control de salud. IMC 35.8 kg/m². Refiere antecedente de diabetes tipo 2 en madre. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0236",
+    "patient_id": "PAT-040",
+    "date": "2022-11-15",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 174 mg/dL. HbA1c: 8.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0237",
+    "patient_id": "PAT-040",
+    "date": "2023-05-04",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0238",
+    "patient_id": "PAT-040",
+    "date": "2023-11-03",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0239",
+    "patient_id": "PAT-040",
+    "date": "2024-04-28",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se documenta diabetes tipo 2 previamente confirmada por el profesional. Continúa seguimiento clínico."
+  },
+  {
+    "note_id": "NOTE-0240",
+    "patient_id": "PAT-040",
+    "date": "2024-10-20",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. Refiere tratamiento previo con metformina; dosis no consignada."
+  },
+  {
+    "note_id": "NOTE-0241",
+    "patient_id": "PAT-041",
+    "date": "2022-09-03",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 39 años en control de salud. IMC 28.2 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0242",
+    "patient_id": "PAT-041",
+    "date": "2023-02-27",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 78 mg/dL. HbA1c: 5.5 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0243",
+    "patient_id": "PAT-041",
+    "date": "2023-08-20",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0244",
+    "patient_id": "PAT-041",
+    "date": "2024-02-14",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0245",
+    "patient_id": "PAT-041",
+    "date": "2024-07-30",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0246",
+    "patient_id": "PAT-041",
+    "date": "2025-02-11",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0247",
+    "patient_id": "PAT-042",
+    "date": "2022-08-13",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 45 años en control de salud. IMC 31.1 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0248",
+    "patient_id": "PAT-042",
+    "date": "2023-01-31",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 81 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0249",
+    "patient_id": "PAT-042",
+    "date": "2023-08-13",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0250",
+    "patient_id": "PAT-042",
+    "date": "2024-01-30",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0251",
+    "patient_id": "PAT-042",
+    "date": "2024-08-02",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0252",
+    "patient_id": "PAT-042",
+    "date": "2025-02-02",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0253",
+    "patient_id": "PAT-043",
+    "date": "2022-03-06",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 62 años en control de salud. IMC 25.7 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0254",
+    "patient_id": "PAT-043",
+    "date": "2022-08-16",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 95 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0255",
+    "patient_id": "PAT-043",
+    "date": "2023-02-25",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0256",
+    "patient_id": "PAT-043",
+    "date": "2023-08-12",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0257",
+    "patient_id": "PAT-043",
+    "date": "2024-02-24",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0258",
+    "patient_id": "PAT-043",
+    "date": "2024-08-22",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0259",
+    "patient_id": "PAT-044",
+    "date": "2022-01-30",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 63 años en control de salud. IMC 26.3 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0260",
+    "patient_id": "PAT-044",
+    "date": "2022-07-29",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 85 mg/dL. HbA1c: 5.1 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0261",
+    "patient_id": "PAT-044",
+    "date": "2023-02-01",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0262",
+    "patient_id": "PAT-044",
+    "date": "2023-07-16",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0263",
+    "patient_id": "PAT-044",
+    "date": "2024-01-14",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0264",
+    "patient_id": "PAT-044",
+    "date": "2024-07-12",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0265",
+    "patient_id": "PAT-045",
+    "date": "2022-01-31",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 44 años en control de salud. IMC 25.2 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0266",
+    "patient_id": "PAT-045",
+    "date": "2022-07-29",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 82 mg/dL. HbA1c: 5.4 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0267",
+    "patient_id": "PAT-045",
+    "date": "2023-01-13",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0268",
+    "patient_id": "PAT-045",
+    "date": "2023-07-17",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0269",
+    "patient_id": "PAT-045",
+    "date": "2024-01-20",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0270",
+    "patient_id": "PAT-045",
+    "date": "2024-07-17",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0271",
+    "patient_id": "PAT-046",
+    "date": "2022-07-26",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 67 años en control de salud. IMC 31.4 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0272",
+    "patient_id": "PAT-046",
+    "date": "2023-01-20",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 78 mg/dL. HbA1c: 5.5 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0273",
+    "patient_id": "PAT-046",
+    "date": "2023-08-03",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0274",
+    "patient_id": "PAT-046",
+    "date": "2024-01-18",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0275",
+    "patient_id": "PAT-046",
+    "date": "2024-07-17",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0276",
+    "patient_id": "PAT-046",
+    "date": "2025-01-17",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere no conocer alergias medicamentosas. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0277",
+    "patient_id": "PAT-047",
+    "date": "2022-03-21",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 64 años en control de salud. IMC 29.8 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0278",
+    "patient_id": "PAT-047",
+    "date": "2022-09-28",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 85 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0279",
+    "patient_id": "PAT-047",
+    "date": "2023-03-27",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0280",
+    "patient_id": "PAT-047",
+    "date": "2023-09-27",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0281",
+    "patient_id": "PAT-047",
+    "date": "2024-03-12",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0282",
+    "patient_id": "PAT-047",
+    "date": "2024-09-19",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0283",
+    "patient_id": "PAT-048",
+    "date": "2022-06-07",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 40 años en control de salud. IMC 30.2 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0284",
+    "patient_id": "PAT-048",
+    "date": "2022-11-13",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 82 mg/dL. HbA1c: 5.6 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0285",
+    "patient_id": "PAT-048",
+    "date": "2023-05-14",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0286",
+    "patient_id": "PAT-048",
+    "date": "2023-11-28",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0287",
+    "patient_id": "PAT-048",
+    "date": "2024-05-19",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0288",
+    "patient_id": "PAT-048",
+    "date": "2024-11-06",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0289",
+    "patient_id": "PAT-049",
+    "date": "2022-03-04",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 59 años en control de salud. IMC 23.0 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0290",
+    "patient_id": "PAT-049",
+    "date": "2022-09-16",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 86 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0291",
+    "patient_id": "PAT-049",
+    "date": "2023-03-04",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere horarios de alimentación irregulares. Refiere escasa actividad física."
+  },
+  {
+    "note_id": "NOTE-0292",
+    "patient_id": "PAT-049",
+    "date": "2023-08-26",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0293",
+    "patient_id": "PAT-049",
+    "date": "2024-02-16",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0294",
+    "patient_id": "PAT-049",
+    "date": "2024-08-27",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0295",
+    "patient_id": "PAT-050",
+    "date": "2022-04-01",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Paciente de 31 años en control de salud. IMC 29.2 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+  },
+  {
+    "note_id": "NOTE-0296",
+    "patient_id": "PAT-050",
+    "date": "2022-10-21",
+    "note_type": "laboratory",
+    "specialty": "Laboratorio",
+    "synthetic": true,
+    "content": "Glucemia en ayunas: 79 mg/dL. HbA1c: 5.6 %. Resultados registrados para revisión médica."
+  },
+  {
+    "note_id": "NOTE-0297",
+    "patient_id": "PAT-050",
+    "date": "2023-03-26",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+  },
+  {
+    "note_id": "NOTE-0298",
+    "patient_id": "PAT-050",
+    "date": "2023-09-29",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+  },
+  {
+    "note_id": "NOTE-0299",
+    "patient_id": "PAT-050",
+    "date": "2024-03-26",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Consulta por cefalea ocasional. No se registra diagnóstico de diabetes."
+  },
+  {
+    "note_id": "NOTE-0300",
+    "patient_id": "PAT-050",
+    "date": "2024-09-16",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  }
+]
