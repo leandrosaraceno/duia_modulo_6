@@ -1,7 +1,10 @@
 import logging
 from collections.abc import Callable
 from math import isfinite
-from textwrap import shorten
+from os import getenv
+
+from httpx import ReadTimeout
+from ollama import Client
 from typing import TypedDict
 
 from langchain_core.documents import Document
@@ -59,17 +62,15 @@ class Estado(TypedDict, total=False):
     antecedentes: dict
     pregunta_guias: str
     guias: list[FragmentoGuia] | None
+    error_sintesis: str
+    sintesis_guias: str | None
     resumen: str
 
 
 class Agente:
-    def __init__(
-        self,
-        modelo,
-        rag,
-        *,
-        recuperar_guias: Callable[[str], list[Document]] | None = None,
-    ):
+    
+    def __init__(self, modelo, rag, *, recuperar_guias: Callable[[str], list[Document]] | None = None,):
+        
         self.modelo = modelo
         self.rag = rag
         self.recuperar_guias = recuperar_guias
@@ -79,6 +80,7 @@ class Agente:
         grafo.add_node("consultar", self.consultar)
         grafo.add_node("reintentar", self.reintentar)
         grafo.add_node("consultar_guias", self.consultar_guias)
+        grafo.add_node("sintetizar_guias", self.sintetizar_guias)
         grafo.add_node("resumir", self.resumir)
 
         grafo.add_edge(START, "validar")
@@ -88,7 +90,8 @@ class Agente:
         grafo.add_conditional_edges("consultar", self.despues_de_consultar,
                                     {"ampliar": "reintentar", "cerrar": "consultar_guias"})
         grafo.add_edge("reintentar", "consultar_guias")
-        grafo.add_edge("consultar_guias", "resumir")
+        grafo.add_edge("consultar_guias", "sintetizar_guias")
+        grafo.add_edge("sintetizar_guias", "resumir")
         grafo.add_edge("resumir", END)
         self.grafo = grafo.compile()
 
@@ -97,8 +100,7 @@ class Agente:
             raise ValueError("Seleccioná un paciente.")
         if not isinstance(formulario, dict):
             raise TypeError("El formulario debe ser un diccionario.")
-        return self.grafo.invoke({"paciente_id": paciente_id.strip(),
-                                  "formulario": formulario.copy(), "prediccion": None})
+        return self.grafo.invoke({"paciente_id": paciente_id.strip(), "formulario": formulario.copy(), "prediccion": None})
 
     def validar(self, estado):
         faltantes, errores, campos_validos = [], [], []
@@ -185,6 +187,63 @@ class Agente:
             return {"pregunta_guias": pregunta, "guias": None}
         return {"pregunta_guias": pregunta, "guias": guias}
 
+    
+    def sintetizar_guias(self, estado: Estado) -> Estado:
+        guias = estado.get("guias")
+        if not guias:
+            return {}
+        pregunta = estado["pregunta_guias"]
+        contexto = "\n\n".join(
+            f"[{i}] {guia['fuente']} · p. {guia['pagina']}\n{guia['texto']}"
+            for i, guia in enumerate(guias, start=1)
+        )
+
+        try:
+            cliente = Client(host=getenv("RAG_OLLAMA_BASE_URL") or "http://127.0.0.1:11434", timeout=300)
+            
+            flujo = cliente.chat(
+                stream=True,
+                model=getenv("RAG_LLM_MODEL") or "qwen3:4b",
+                messages=[
+                    {
+                        "role": "system",
+                        "content": (
+                            "Respondé en español usando exclusivamente los fragmentos "
+                            "de las guías. Integrá la información relevante y citá cada "
+                            "afirmación con el número de su fragmento, por ejemplo [2]. "
+                            "Distinguí el tratamiento inicial de la intensificación posterior. "
+                            "Si los fragmentos no alcanzan para responder algún punto, "
+                            "indicalo. Presentá lo que dicen las guías sin formular "
+                            "una indicación individual para el paciente."
+                        ),
+                    },
+                    {
+                        "role": "user",
+                        "content": f"Pregunta:\n{pregunta}\n\nFragmentos:\n{contexto}",
+                    },
+                ],
+            )
+
+            partes = []
+            completo = False
+            for bloque in flujo:
+                partes.append(bloque.message.content or "")
+                if bloque.done:
+                    completo = True
+                    break
+            if not completo:
+                return {"error_sintesis": "Ollama interrumpió la respuesta antes de completarla."}
+            texto = "".join(partes).strip()
+            if not texto:
+                return {"error_sintesis": "Ollama terminó sin devolver texto."}
+        except ReadTimeout:
+            logger.warning("Ollama superó los 300 segundos de espera de lectura.")
+            return {"error_sintesis": "Se agotó la espera de lectura de Ollama (300 segundos)."}
+        except Exception:
+            logger.exception("Falló la generación de la síntesis de guías")
+            return {"sintesis_guias": None}
+        return {"sintesis_guias": texto}
+
     def resumir(self, estado):
         lineas = [f"Preconsulta simulada de {estado['paciente_id']}", "", "Formulario"]
         for campo in self.modelo.variables:
@@ -209,10 +268,11 @@ class Agente:
             lineas.extend(["", "Guías de referencia sobre tratamiento", estado["pregunta_guias"]])
             guias = estado["guias"]
             if guias:
-                lineas.append("Opciones de referencia para revisión con el equipo de salud.")
-                for guia in guias:
-                    extracto = shorten(guia["texto"], width=300, placeholder="…")
-                    lineas.append(f"  [{guia['fuente']} · p. {guia['pagina']}] «{extracto}»")
+                sintesis = estado.get("sintesis_guias")
+                lineas.append(sintesis or estado.get("error_sintesis") or "Se recuperaron fragmentos, pero no se obtuvo una respuesta del LLM.")
+                lineas.append("Fragmentos recuperados:")
+                for i, guia in enumerate(guias, start=1):
+                    lineas.append(f"  [{i}] {guia['fuente']} · p. {guia['pagina']}")
             elif guias is None:
                 lineas.append("No se pudieron consultar las guías en esta preconsulta.")
             else:
