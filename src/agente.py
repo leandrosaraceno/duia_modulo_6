@@ -12,18 +12,29 @@ logger = logging.getLogger(__name__)
 
 # Cada pregunta alternativa se usa a lo sumo una vez.
 PREGUNTAS = {
+    "diagnostico_previo_diabetes": (
+        "¿Se documenta un diagnóstico previo de diabetes tipo 2 en el paciente?",
+        "¿Alguna nota confirma un diagnóstico personal previo de diabetes tipo 2 o registra que el paciente lo niega?",
+    ),
     "antecedente_familiar_diabetes": (
         "¿Se documenta un antecedente familiar de diabetes?",
         "¿Se menciona diabetes en padres, hermanos u otros familiares del paciente?",
     ),
     "fumador_actual": (
-        "¿Se documenta que el paciente fuma actualmente?",
+        "¿Se registra que el paciente haya fumado?",
         "¿Cuál es el último registro explícito de consumo actual o cese del tabaco del paciente?",
     ),
     "hipertension_previa": (
         "¿Se documenta un diagnóstico previo de hipertensión del paciente?",
         "¿Figura HTA personal entre los antecedentes médicos del paciente?",
     ),
+}
+
+ETIQUETAS_ANTECEDENTES = {
+    "diagnostico_previo_diabetes": "Diagnóstico previo de diabetes tipo 2",
+    "antecedente_familiar_diabetes": "Antecedente familiar de diabetes",
+    "fumador_actual": "Fumador actual",
+    "hipertension_previa": "Hipertensión previa",
 }
 
 PREGUNTA_GUIAS = (
@@ -116,7 +127,8 @@ class Agente:
                     errores.append(f"{campo}: ingresá un número positivo y finito.")
                     continue
             elif str(valor).strip().lower() not in {"sí", "si", "no"}:
-                errores.append(f"{campo}: elegí sí o no.")
+                etiqueta = ETIQUETAS_ANTECEDENTES.get(campo, campo)
+                errores.append(f"{etiqueta}: elegí sí o no.")
                 continue
             campos_validos.append(campo)
         return {"faltantes": faltantes, "errores": errores, "campos_validos": campos_validos}
@@ -185,25 +197,78 @@ class Agente:
             return {"pregunta_guias": pregunta, "guias": None}
         return {"pregunta_guias": pregunta, "guias": guias}
 
+    @staticmethod
+    def resumir_antecedentes(paciente_id, antecedentes, *, sintetizar=None):
+        hallazgos = []
+        avisos = []
+        sin_evidencia = []
+        notas = {}
+        for campo, lectura in antecedentes.items():
+            etiqueta = ETIQUETAS_ANTECEDENTES.get(campo, campo)
+            if not lectura["citas"]:
+                if lectura.get("historial_disponible", True):
+                    sin_evidencia.append(etiqueta.lower())
+                else:
+                    aviso = lectura.get("detalle") or "El historial clínico no está disponible para esta consulta."
+                    if aviso not in avisos:
+                        avisos.append(aviso)
+                continue
+
+            evidencia = []
+            for cita in lectura["citas"]:
+                if cita["paciente_id"] != paciente_id:
+                    raise ValueError("La cita corresponde a otro paciente.")
+                pasaje = cita["cita_literal"]
+                pasajes = notas.setdefault((cita["nota_id"], cita["fecha"]), [])
+                if pasaje not in pasajes:
+                    pasajes.append(pasaje)
+                evidencia.append({"fecha": cita["fecha"], "texto": pasaje})
+            hallazgos.append({"antecedente": etiqueta, "estado": lectura["estado"], "evidencia": evidencia})
+
+        if sin_evidencia:
+            avisos.append(f"Sin evidencia suficiente en las notas ({', '.join(sin_evidencia)}).")
+
+        sintesis = ""
+        if hallazgos and sintetizar is not None:
+            try:
+                sintesis = sintetizar(hallazgos)
+            except Exception as exc:
+                logger.warning("No se pudo generar la síntesis de antecedentes (%s).", type(exc).__name__)
+        if hallazgos and not sintesis:
+            sintesis = " ".join(f"{item['antecedente']} ({item['estado']})." for item in hallazgos)
+
+        lineas = ["", "Síntesis de antecedentes"]
+        if sintesis:
+            lineas.append(sintesis)
+        lineas.extend(avisos)
+        if not sintesis and not avisos:
+            lineas.append("Sin antecedentes recuperados.")
+        if notas:
+            lineas.extend(["", "Notas utilizadas"])
+            for (nota_id, fecha), pasajes in notas.items():
+                lineas.append(f"  [{nota_id} · {fecha}]")
+                lineas.extend(f"    «{pasaje}»" for pasaje in pasajes)
+        return lineas
+
     def resumir(self, estado):
         lineas = [f"Preconsulta simulada de {estado['paciente_id']}", "", "Formulario"]
         for campo in self.modelo.variables:
+            etiqueta = ETIQUETAS_ANTECEDENTES.get(campo, campo)
             valor = estado["formulario"].get(campo)
-            lineas.append(f"  {campo}: {'sin declarar' if campo in estado['faltantes'] else valor}")
+            lineas.append(f"  {etiqueta}: {'sin declarar' if campo in estado['faltantes'] else valor}")
         lineas.extend(["", "Resultado del clasificador académico"])
         pred = estado["prediccion"]
         if pred is None:
             lineas.append("Score pendiente.")
         else:
             lineas.append(f"Clase: {pred['clase']} | Score: {pred['score']}")
-        lineas.extend(["", "Antecedentes documentados"])
-        for campo, lectura in estado["antecedentes"].items():
-            lineas.append(f"  {campo}: {lectura['estado']}")
-            for cita in lectura["citas"]:
-                if cita["paciente_id"] != estado["paciente_id"]:
-                    raise ValueError("La cita corresponde a otro paciente.")
-                lineas.append(f"    [{cita['nota_id']} · {cita['fecha']}] «{cita['cita_literal']}»")
-        lineas.extend(["", "Campos faltantes: " + (", ".join(estado["faltantes"]) or "ninguno")])
+        lineas.extend(self.resumir_antecedentes(
+            estado["paciente_id"],
+            estado["antecedentes"],
+            sintetizar=getattr(self.rag, "sintetizar_antecedentes", None),
+        ))
+        etiquetas_faltantes = [ETIQUETAS_ANTECEDENTES.get(campo, campo) for campo in estado["faltantes"]]
+        lineas.extend(["", "Campos faltantes: " + (", ".join(etiquetas_faltantes) or "ninguno")])
         lineas.extend(estado["errores"])
         if "guias" in estado:
             lineas.extend(["", "Guías de referencia sobre tratamiento", estado["pregunta_guias"]])

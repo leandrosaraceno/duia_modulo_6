@@ -17,9 +17,13 @@ BASE = Path(__file__).resolve().parent.parent
 
 
 class HistorialVacio:
-    
     def responder(self, paciente_id, pregunta):
-        return {"estado": "sin evidencia suficiente", "citas": []}
+        return {
+            "estado": "sin evidencia suficiente",
+            "detalle": "El historial clínico no está disponible para esta consulta.",
+            "citas": [],
+            "historial_disponible": False,
+        }
 
 
 def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):

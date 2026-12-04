@@ -18,7 +18,7 @@ class ClinicalNotesLoaderTests(unittest.TestCase):
     def test_loads_synthetic_dataset(self):
         notes = load_clinical_notes(self.notes_file)
 
-        self.assertEqual(len(notes), 300)
+        self.assertEqual(len(notes), 320)
         self.assertEqual(len({note.patient_id for note in notes}), 50)
         self.assertIsInstance(notes[0], ClinicalNote)
         self.assertEqual(notes[0].note_id, "NOTE-0001")

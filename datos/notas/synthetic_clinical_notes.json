@@ -2698,5 +2698,185 @@
     "specialty": "Clínica médica",
     "synthetic": true,
     "content": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+  },
+  {
+    "note_id": "NOTE-0301",
+    "patient_id": "PAT-001",
+    "date": "2025-02-12",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "En el control anual actualiza los antecedentes familiares. A su hija le diagnosticaron diabetes tipo 2 en enero de 2025."
+  },
+  {
+    "note_id": "NOTE-0302",
+    "patient_id": "PAT-001",
+    "date": "2025-04-03",
+    "note_type": "follow_up",
+    "specialty": "Cardiología",
+    "synthetic": true,
+    "content": "Trae un informe de su centro de salud que confirma el diagnóstico de hipertensión arterial en 2024. Se incorporan a la historia los registros domiciliarios de presión."
+  },
+  {
+    "note_id": "NOTE-0303",
+    "patient_id": "PAT-001",
+    "date": "2025-07-18",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "En la revisión de antecedentes, niega diagnóstico personal previo de diabetes tipo 2. Refiere que nunca fumó cigarrillos. Continúa con sus caminatas habituales."
+  },
+  {
+    "note_id": "NOTE-0304",
+    "patient_id": "PAT-001",
+    "date": "2025-09-02",
+    "note_type": "other_consultation",
+    "specialty": "Otorrinolaringología",
+    "synthetic": true,
+    "content": "Consulta por congestión nasal intermitente y estornudos al limpiar la casa. Refiere síntomas similares en la primavera anterior."
+  },
+  {
+    "note_id": "NOTE-0305",
+    "patient_id": "PAT-002",
+    "date": "2025-03-06",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Niega antecedentes familiares de diabetes. Niega haber recibido un diagnóstico de hipertensión arterial. Trae el registro de sus caminatas semanales."
+  },
+  {
+    "note_id": "NOTE-0306",
+    "patient_id": "PAT-002",
+    "date": "2025-08-21",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere consumo actual de cinco cigarrillos por día, principalmente durante la jornada laboral. Niega diagnóstico personal previo de diabetes tipo 2."
+  },
+  {
+    "note_id": "NOTE-0307",
+    "patient_id": "PAT-011",
+    "date": "2025-03-24",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Confirma que su madre tiene diabetes tipo 2. Refiere que nunca recibió un diagnóstico personal de diabetes tipo 2. Entrega el listado de medicación que había quedado pendiente en la consulta anterior."
+  },
+  {
+    "note_id": "NOTE-0308",
+    "patient_id": "PAT-011",
+    "date": "2025-06-17",
+    "note_type": "follow_up",
+    "specialty": "Cardiología",
+    "synthetic": true,
+    "content": "Seguimiento por HTA diagnosticada en 2023, según informe del consultorio previo. Presenta su cuaderno con registros de presión arterial de las últimas semanas."
+  },
+  {
+    "note_id": "NOTE-0309",
+    "patient_id": "PAT-021",
+    "date": "2025-01-28",
+    "note_type": "general_consultation",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Al momento de la consulta fuma ocho cigarrillos por día. Durante el control de prediabetes, niega haber recibido un diagnóstico previo de diabetes tipo 2."
+  },
+  {
+    "note_id": "NOTE-0310",
+    "patient_id": "PAT-021",
+    "date": "2025-05-14",
+    "note_type": "nutrition",
+    "specialty": "Nutrición",
+    "synthetic": true,
+    "content": "Organizó horarios más regulares para las comidas de los días laborales. Refiere que su madre tiene diabetes tipo 2 y que suelen compartir el almuerzo los fines de semana."
+  },
+  {
+    "note_id": "NOTE-0311",
+    "patient_id": "PAT-021",
+    "date": "2025-09-08",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Niega consumo actual de tabaco. Dejó de fumar cigarrillos en junio de 2025 y refiere que no volvió a fumar desde entonces."
+  },
+  {
+    "note_id": "NOTE-0312",
+    "patient_id": "PAT-031",
+    "date": "2025-04-09",
+    "note_type": "follow_up",
+    "specialty": "Endocrinología",
+    "synthetic": true,
+    "content": "En el control de endocrinología se confirma el diagnóstico previo de diabetes tipo 2. Se revisa el listado actualizado de medicación."
+  },
+  {
+    "note_id": "NOTE-0313",
+    "patient_id": "PAT-031",
+    "date": "2025-06-25",
+    "note_type": "medical_history",
+    "specialty": "Cardiología",
+    "synthetic": true,
+    "content": "En el resumen de atención aportado por el paciente consta hipertensión arterial diagnosticada en 2022. Refiere que nunca fumó ni consumió otros productos de tabaco."
+  },
+  {
+    "note_id": "NOTE-0314",
+    "patient_id": "PAT-031",
+    "date": "2025-09-19",
+    "note_type": "other_consultation",
+    "specialty": "Traumatología",
+    "synthetic": true,
+    "content": "Retoma la consulta por dolor de rodilla al subir escaleras. Refiere haber reducido las caminatas largas durante el último mes por la molestia."
+  },
+  {
+    "note_id": "NOTE-0315",
+    "patient_id": "PAT-038",
+    "date": "2025-02-05",
+    "note_type": "follow_up",
+    "specialty": "Endocrinología",
+    "synthetic": true,
+    "content": "Seguimiento de diabetes tipo 2 con diagnóstico previo confirmado. Refiere que su padre también tiene diabetes tipo 2. Trae estudios de un control anterior."
+  },
+  {
+    "note_id": "NOTE-0316",
+    "patient_id": "PAT-038",
+    "date": "2025-07-03",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Niega antecedentes personales de hipertensión arterial. Refiere que actualmente fuma unos diez cigarrillos al día y que el consumo es mayor durante el turno nocturno."
+  },
+  {
+    "note_id": "NOTE-0317",
+    "patient_id": "PAT-041",
+    "date": "2025-04-22",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Refiere diagnóstico previo de hipertensión arterial en su centro de salud en 2024. Quedó pendiente la copia del informe para incorporarla a la historia."
+  },
+  {
+    "note_id": "NOTE-0318",
+    "patient_id": "PAT-041",
+    "date": "2025-08-14",
+    "note_type": "follow_up",
+    "specialty": "Cardiología",
+    "synthetic": true,
+    "content": "El informe aportado confirma el diagnóstico de hipertensión arterial de 2024. Refiere que nunca fumó. Trae un registro de presión arterial de la última semana."
+  },
+  {
+    "note_id": "NOTE-0319",
+    "patient_id": "PAT-049",
+    "date": "2025-02-18",
+    "note_type": "medical_history",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Actualiza sus antecedentes familiares. A su hermano le confirmaron diabetes tipo 2 en diciembre de 2024. Niega diagnóstico personal previo de diabetes tipo 2."
+  },
+  {
+    "note_id": "NOTE-0320",
+    "patient_id": "PAT-049",
+    "date": "2025-07-29",
+    "note_type": "follow_up",
+    "specialty": "Clínica médica",
+    "synthetic": true,
+    "content": "Se registra como exfumador. Refiere que dejó el tabaco en 2022 y que no fuma desde entonces. En esta visita trae el listado de la medicación que usa habitualmente."
   }
 ]
