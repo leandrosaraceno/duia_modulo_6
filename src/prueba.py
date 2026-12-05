@@ -1,5 +1,6 @@
 from agente import Agente
 from modelo import ModeloDiabetes
+from rag.docs.recommendations import generar_recomendacion
 from rag.docs.retriever import retrieve_documents
 from rag.notas.clinical_rag import ClinicalRAG
 
@@ -11,7 +12,11 @@ rag = ClinicalRAG()
 # 1. Entrenar el clasificador y crear el agente.
 modelo = ModeloDiabetes("linear")
 modelo.entrenar_modelo()
-agente = Agente(modelo=modelo, rag=rag, recuperar_guias=retrieve_documents)
+agente = Agente(
+    modelo, rag,
+    recuperar_guias=retrieve_documents,
+    generar_recomendacion=generar_recomendacion,
+)
 
 # 2. Ejecutar la preconsulta usando una nota del corpus persistente.
 formulario = {

@@ -4,7 +4,14 @@
 <title>Formulario de preconsulta</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#203935;font:16px/1.5 "Source Sans 3","Segoe UI",sans-serif}header{padding:16px max(5vw,calc((100vw - 860px)/2));background:#173e37;color:white;font-weight:650}main{width:min(860px,92%);margin:34px auto 60px}h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:500}h1{font-size:clamp(32px,6vw,46px);margin:0}h2{margin:0 0 15px;font-size:25px}p{margin:6px 0 20px;color:#466259}section{margin-top:15px;padding:clamp(18px,3vw,30px);background:white;border:1px solid #cfdad2;border-radius:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}label{display:block;font-size:14px;font-weight:600}input,select,textarea{display:block;width:100%;margin-top:5px;padding:10px;border-radius:6px;border:1px solid #98aaa1;color:inherit;background:white;font:inherit}textarea{min-height:96px;resize:vertical}input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #66ae96;outline-offset:2px}.wide{margin-top:16px}button{cursor:pointer;background:#1b5346;color:white;padding:13px 24px;border:0;border-radius:7px;font:inherit;font-weight:650;margin:20px 0 6px}#estado{color:#1b5346}
-#salida{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}button:disabled{opacity:.65;cursor:wait}
+#salida{overflow-wrap:anywhere}
+#salida h3{margin:18px 0 6px;font:600 22px/1.25 "Source Serif 4",Georgia,serif}
+#salida .resumen-clasificador{font:inherit;font-weight:700}
+#salida h4{margin:14px 0 6px;font-size:16px;font-weight:650}
+#salida hr{margin:22px 0;border:0;border-top:1px solid #b9c9bf}
+#salida hr + h3{margin-top:0}
+.resumen-texto{white-space:pre-wrap}
+button:disabled{opacity:.65;cursor:wait}
 </style>
 <header>Preconsulta · Historias simuladas</header><main><h1>Ficha de preconsulta</h1>
 <p>Completá los datos disponibles. Los campos vacíos se guardan como pendientes.</p>
@@ -20,7 +27,7 @@
 <section><h2>Nota del historial clínico</h2><p>Si tenés una nota previa, copiá su texto e indicá su identificador y su fecha original.</p><div class="grid">
 <label>ID de la nota<input name="nota_id" placeholder="Ej. N001"></label><label>Fecha de la nota<input name="fecha_nota" type="date"></label></div>
 <label class="wide">Texto de la nota<textarea name="historia" placeholder="Pegá o escribí la nota clínica simulada…"></textarea></label></section>
-<button type="submit">Enviar datos</button><p id="estado" role="status"></p></form><section aria-labelledby="titulo"><h2 id="titulo">Diagnóstico</h2><pre id="salida" aria-live="polite">Pendiente de envío.</pre></section></main>
+<button type="submit">Enviar datos</button><p id="estado" role="status"></p></form><section aria-labelledby="titulo"><h2 id="titulo">Resultado de la preconsulta</h2><div id="salida" aria-live="polite">Pendiente de envío.</div></section></main>
 <script>
 const form = document.querySelector('#ficha');
 const campos = Object.entries({
@@ -47,6 +54,44 @@ form.addEventListener('input', () => {
   document.querySelector('#estado').textContent = '';
 });
 const salida = document.querySelector('#salida');
+function mostrarResumen(resumen) {
+  const encabezados = [
+    { titulo: 'Formulario', etiqueta: 'h3' },
+    { titulo: 'Resultado del clasificador académico', etiqueta: 'h3', clase: 'resumen-clasificador' },
+    { titulo: 'Síntesis de antecedentes', etiqueta: 'h3', divisor: true },
+    { titulo: 'Notas utilizadas', etiqueta: 'h4' },
+    {
+      titulo: 'Recomendación para conversar con tu equipo de salud', etiqueta: 'h3', divisor: true,
+      despuesDe: '\n\nCampos faltantes: '
+    }
+  ];
+  const contenido = document.createDocumentFragment();
+  const agregarTexto = texto => {
+    if (!texto) return;
+    const bloque = document.createElement('div');
+    bloque.className = 'resumen-texto';
+    bloque.textContent = texto;
+    contenido.append(bloque);
+  };
+  let inicio = 0;
+  for (const { titulo, etiqueta, clase, divisor, despuesDe } of encabezados) {
+    const marca = `\n\n${titulo}\n`;
+    const desde = despuesDe ? Math.max(inicio, resumen.lastIndexOf(despuesDe)) : inicio;
+    const posicion = resumen.indexOf(marca, desde);
+    if (posicion === -1) continue;
+
+    agregarTexto(resumen.slice(inicio, posicion));
+    if (divisor) contenido.append(document.createElement('hr'));
+    const encabezado = document.createElement(etiqueta);
+    if (clase) encabezado.className = clase;
+    encabezado.textContent = titulo;
+    contenido.append(encabezado);
+    inicio = posicion + marca.length;
+  }
+  agregarTexto(resumen.slice(inicio));
+  salida.replaceChildren(contenido);
+}
+
 form.addEventListener('input', () => { salida.textContent = 'Pendiente de envío.'; });
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -81,7 +126,7 @@ form.addEventListener('submit', async event => {
     });
     const resultado = await respuesta.json();
     if (!respuesta.ok) throw new Error(resultado.error);
-    salida.textContent = resultado.resumen;
+    mostrarResumen(resultado.resumen);
     estado.textContent = 'Preconsulta procesada.';
     salida.scrollIntoView({block:'nearest'});
   } catch (error) {

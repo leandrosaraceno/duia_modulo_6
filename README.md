@@ -1,9 +1,9 @@
 # Preconsulta de diabetes tipo 2
 
-Aplicación de preconsulta con dos fuentes RAG independientes:
+La aplicación de preconsulta combina dos fuentes RAG independientes.
 
-- guías clínicas en PDF, usadas como documentación de referencia;
-- notas clínicas sintéticas, recuperadas por `patient_id` y utilizadas para responder antecedentes con citas.
+- La aplicación hace una búsqueda en las guías clínicas en PDF y usa los fragmentos, el formulario, el resultado del clasificador y los antecedentes en un solo prompt. La recomendación para el paciente indica el PDF y la página consultada.
+- Las notas clínicas sintéticas se recuperan por `patient_id` y aportan citas para responder las preguntas sobre antecedentes.
 
 ## Preparar el entorno
 
@@ -56,7 +56,7 @@ Las notas ingresadas desde el formulario se guardan en `datos/preconsultas/`. Ac
 
 ## 3. Levantar el servidor
 
-Si vas a cargar notas clínicas, descargá también `qwen3:4b` con `ollama pull qwen3:4b`.
+Descargá `qwen3:4b` con `ollama pull qwen3:4b` para consultar las notas y generar las recomendaciones a partir de las guías.
 
 ```bash
 .venv/bin/python src/server.py

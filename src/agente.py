@@ -1,7 +1,6 @@
 import logging
 from collections.abc import Callable
 from math import isfinite
-from textwrap import shorten
 from typing import TypedDict
 
 from langchain_core.documents import Document
@@ -37,21 +36,14 @@ ETIQUETAS_ANTECEDENTES = {
     "hipertension_previa": "Hipertensión previa",
 }
 
-PREGUNTA_GUIAS = (
-    "¿Qué opciones de tratamiento inicial, farmacológico y no farmacológico, "
-    "describen las guías para diabetes tipo 2 confirmada y qué se debe evaluar para elegirlas?"
+CONSULTA_TRATAMIENTO = (
+    "Tratamiento de la diabetes tipo 2 en adultos. Alimentación y actividad física, tratamiento "
+    "farmacológico inicial, contraindicaciones y criterios para individualizar el tratamiento."
 )
-
-TEMAS_MEDICIONES = {
-    "glucosa": "evaluación y seguimiento de la glucemia",
-    "a1c": "control con hemoglobina glucosilada (HbA1c)",
-    "imc": "alimentación, actividad física y manejo del peso",
-}
-
-TEMAS_ANTECEDENTES = {
-    "hipertension_previa": "hipertensión arterial y manejo del riesgo cardiovascular",
-    "fumador_actual": "cesación tabáquica",
-}
+CONSULTA_PREVENCION = (
+    "Prevención de diabetes tipo 2 en adultos con factores de riesgo. Alimentación saludable, "
+    "actividad física y criterios para solicitar glucemia plasmática en ayunas para su detección."
+)
 
 
 class FragmentoGuia(TypedDict):
@@ -68,8 +60,7 @@ class Estado(TypedDict, total=False):
     campos_validos: list[str]
     prediccion: dict | None
     antecedentes: dict
-    pregunta_guias: str
-    guias: list[FragmentoGuia] | None
+    recomendacion: str
     resumen: str
 
 
@@ -80,10 +71,12 @@ class Agente:
         rag,
         *,
         recuperar_guias: Callable[[str], list[Document]] | None = None,
+        generar_recomendacion: Callable[[dict, list[FragmentoGuia]], str] | None = None,
     ):
         self.modelo = modelo
         self.rag = rag
         self.recuperar_guias = recuperar_guias
+        self.generar_recomendacion = generar_recomendacion
         grafo = StateGraph(Estado)
         grafo.add_node("validar", self.validar)
         grafo.add_node("predecir", self.predecir)
@@ -161,41 +154,51 @@ class Agente:
                 antecedentes[campo] = self.rag.responder(estado["paciente_id"], alternativa)
         return {"antecedentes": antecedentes}
 
-    @staticmethod
-    def pregunta_para_guias(estado: Estado) -> str:
-        campos_validos = estado["campos_validos"]
-        temas = [tema for campo, tema in TEMAS_MEDICIONES.items() if campo in campos_validos]
-        for campo, tema in TEMAS_ANTECEDENTES.items():
-            evidencia = estado["antecedentes"].get(campo, {}).get("estado")
-            declarado = (
-                campo in campos_validos
-                and str(estado["formulario"][campo]).strip().lower() in {"sí", "si"}
-            )
-            if evidencia == "sí" or (evidencia == "sin evidencia suficiente" and declarado):
-                temas.append(tema)
+    def contexto_para_guias(self, estado: Estado) -> dict:
+        formulario = {campo: estado["formulario"][campo] for campo in estado["campos_validos"]}
+        antecedentes = {}
+        for campo, lectura in estado["antecedentes"].items():
+            evidencia = []
+            for cita in lectura["citas"]:
+                if cita["paciente_id"] != estado["paciente_id"]:
+                    raise ValueError("La cita corresponde a otro paciente.")
+                evidencia.append({"fecha": cita["fecha"], "texto": cita["cita_literal"]})
+            antecedentes[campo] = {
+                "estado": lectura["estado"] if evidencia else "sin evidencia suficiente",
+                "evidencia": evidencia,
+            }
 
-        if temas:
-            return f"{PREGUNTA_GUIAS} Buscá referencias sobre {', '.join(temas)}."
-        return PREGUNTA_GUIAS
+        return {
+            "prediccion": estado["prediccion"],
+            "formulario": formulario,
+            "condicion_de_medicion_de_glucosa": "ayuno desconocido",
+            "campos_pendientes": [campo for campo in self.modelo.variables if campo not in formulario],
+            "antecedentes": antecedentes,
+        }
 
     def consultar_guias(self, estado: Estado) -> Estado:
-        if self.recuperar_guias is None:
+        if self.recuperar_guias is None or self.generar_recomendacion is None:
             return {}
-        pregunta = self.pregunta_para_guias(estado)
+
+        contexto = self.contexto_para_guias(estado)
+        diagnostico = contexto["antecedentes"]["diagnostico_previo_diabetes"]["estado"]
+        consulta = CONSULTA_TRATAMIENTO if diagnostico == "sí" else CONSULTA_PREVENCION
         try:
             guias = [
-                {
-                    "texto": doc.page_content,
-                    "fuente": doc.metadata["source"],
-                    "pagina": doc.metadata["page_number"],
-                }
-                for doc in self.recuperar_guias(pregunta)
+                {"texto": doc.page_content, "fuente": doc.metadata["source"], "pagina": doc.metadata["page_number"]}
+                for doc in self.recuperar_guias(consulta)
+                if doc.page_content.strip()
             ]
         except Exception as exc:
-            logger.warning("No se pudieron consultar las guías de referencia: %s", exc)
-            logger.debug("Detalle del error al consultar las guías", exc_info=True)
-            return {"pregunta_guias": pregunta, "guias": None}
-        return {"pregunta_guias": pregunta, "guias": guias}
+            logger.warning("No se pudieron consultar las guías (%s).", type(exc).__name__)
+            return {"recomendacion": ""}
+        if not guias:
+            return {"recomendacion": ""}
+        try:
+            return {"recomendacion": self.generar_recomendacion(contexto, guias)}
+        except Exception as exc:
+            logger.warning("No se pudo generar la recomendación (%s).", type(exc).__name__)
+            return {"recomendacion": ""}
 
     @staticmethod
     def resumir_antecedentes(paciente_id, antecedentes, *, sintetizar=None):
@@ -270,16 +273,9 @@ class Agente:
         etiquetas_faltantes = [ETIQUETAS_ANTECEDENTES.get(campo, campo) for campo in estado["faltantes"]]
         lineas.extend(["", "Campos faltantes: " + (", ".join(etiquetas_faltantes) or "ninguno")])
         lineas.extend(estado["errores"])
-        if "guias" in estado:
-            lineas.extend(["", "Guías de referencia sobre tratamiento", estado["pregunta_guias"]])
-            guias = estado["guias"]
-            if guias:
-                lineas.append("Opciones de referencia para revisión con el equipo de salud.")
-                for guia in guias:
-                    extracto = shorten(guia["texto"], width=300, placeholder="…")
-                    lineas.append(f"  [{guia['fuente']} · p. {guia['pagina']}] «{extracto}»")
-            elif guias is None:
-                lineas.append("No se pudieron consultar las guías en esta preconsulta.")
-            else:
-                lineas.append("La consulta no devolvió fragmentos de las guías.")
+        if "recomendacion" in estado:
+            lineas.extend([
+                "", "Recomendación para conversar con tu equipo de salud",
+                estado["recomendacion"] or "No hay una recomendación respaldada por las guías para mostrar.",
+            ])
         return {"resumen": "\n".join(lineas)}

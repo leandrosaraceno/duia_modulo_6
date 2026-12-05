@@ -10,6 +10,7 @@ from flask import Flask, jsonify, request, send_file
 
 from agente import Agente
 from modelo import ModeloDiabetes
+from rag.docs.recommendations import generar_recomendacion
 from rag.docs.retriever import retrieve_documents
 from rag.notas.clinical_rag import ClinicalRAG
 
@@ -73,7 +74,11 @@ def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
                     "la sincronización del índice clínico es independiente.",
                     nota["nota_id"],
                 )
-            agente = Agente(modelo, rag, recuperar_guias=retrieve_documents)
+            agente = Agente(
+                modelo, rag,
+                recuperar_guias=retrieve_documents,
+                generar_recomendacion=generar_recomendacion,
+            )
             resultado = agente.ejecutar(paciente, formulario)
             return jsonify(resumen=resultado["resumen"])
         except Exception as exc:
