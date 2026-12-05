@@ -1,21 +1,31 @@
-from agente import Agente
-from modelo import ModeloDiabetes
-from rag.docs.recommendations import generar_recomendacion
-from rag.docs.retriever import retrieve_documents
-from rag.notas.clinical_rag import ClinicalRAG
+import sys
+from functools import partial
+from pathlib import Path
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    __package__ = "src"
+
+from .agente import Agente
+from .clinical_notes_reader import ClinicalNotesReader
+from .llm import LLM
+from .modelo import ModeloDiabetes
+from .rag.docs.retriever import retrieve_documents
+from .recommendations import generar_recomendacion
 
 
 # El índice clínico debe generarse previamente con:
 # python -m src.rag.notas.ingest_clinical_notes
-rag = ClinicalRAG()
+llm = LLM()
+historial = ClinicalNotesReader(llm=llm)
 
 # 1. Entrenar el clasificador y crear el agente.
 modelo = ModeloDiabetes("linear")
 modelo.entrenar_modelo()
 agente = Agente(
-    modelo, rag,
+    modelo, historial,
     recuperar_guias=retrieve_documents,
-    generar_recomendacion=generar_recomendacion,
+    generar_recomendacion=partial(generar_recomendacion, llm=llm),
 )
 
 # 2. Ejecutar la preconsulta usando una nota del corpus persistente.

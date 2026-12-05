@@ -1,20 +1,27 @@
 """Servidor Flask para el formulario de preconsulta."""
 import json
 import re
+import sys
 from argparse import ArgumentParser
 from datetime import date
+from functools import partial
 from pathlib import Path
 from uuid import uuid4
 
 from flask import Flask, jsonify, request, send_file
 
-from agente import Agente
-from modelo import ModeloDiabetes
-from rag.docs.recommendations import generar_recomendacion
-from rag.docs.retriever import retrieve_documents
-from rag.notas.clinical_rag import ClinicalRAG
+BASE = Path(__file__).resolve().parents[1]
 
-BASE = Path(__file__).resolve().parent.parent
+if not __package__:
+    sys.path.insert(0, str(BASE))
+    __package__ = "src"
+
+from .agente import Agente
+from .clinical_notes_reader import ClinicalNotesReader
+from .llm import LLM
+from .modelo import ModeloDiabetes
+from .rag.docs.retriever import retrieve_documents
+from .recommendations import generar_recomendacion
 
 
 class HistorialVacio:
@@ -30,11 +37,13 @@ class HistorialVacio:
 def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
+    llm = LLM()
+    recomendacion = partial(generar_recomendacion, llm=llm)
     try:
-        rag = ClinicalRAG()
+        historial = ClinicalNotesReader(llm=llm)
     except (FileNotFoundError, ValueError) as exc:
         app.logger.warning("No se pudo abrir el índice clínico: %s", exc)
-        rag = HistorialVacio()
+        historial = HistorialVacio()
 
     @app.get("/")
     def pagina():
@@ -75,9 +84,9 @@ def crear_app(modelo, carpeta=BASE / "datos" / "preconsultas"):
                     nota["nota_id"],
                 )
             agente = Agente(
-                modelo, rag,
+                modelo, historial,
                 recuperar_guias=retrieve_documents,
-                generar_recomendacion=generar_recomendacion,
+                generar_recomendacion=recomendacion,
             )
             resultado = agente.ejecutar(paciente, formulario)
             return jsonify(resumen=resultado["resumen"])

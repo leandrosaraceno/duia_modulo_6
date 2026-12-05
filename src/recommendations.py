@@ -3,11 +3,11 @@
 import json
 import re
 from collections.abc import Mapping, Sequence
+from contextlib import closing, nullcontext
 
-from ollama import Client
 from pydantic import BaseModel, Field
 
-from ..config import OLLAMA_BASE_URL
+from .llm import LLM
 
 
 class Recomendacion(BaseModel):
@@ -17,7 +17,7 @@ class Recomendacion(BaseModel):
     proximo_paso: str = Field(min_length=12, max_length=280)
 
 
-PROMPT = (
+PROMPT_RECOMENDACION = (
     "Redactá un mensaje de unas 60 a 100 palabras para que la paciente sepa qué hablar con su "
     "equipo de salud. Hablale de vos y usá palabras cotidianas, como «azúcar en sangre».\n"
     "Elegí una medida que figure en un fragmento y devolvé su ID en fuente. En opcion, "
@@ -62,7 +62,12 @@ def parte_para_la_paciente(parte: str) -> str:
     return " ".join(oracion for oracion in oraciones if not DETALLES_PARA_LA_CONSULTA.search(oracion))
 
 
-def generar_recomendacion(contexto: dict, guias: Sequence[Mapping[str, object]]) -> str:
+def generar_recomendacion(
+    contexto: dict,
+    guias: Sequence[Mapping[str, object]],
+    *,
+    llm: LLM | None = None,
+) -> str:
     fragmentos = [
         {"id": indice, "texto": guia["texto"]}
         for indice, guia in enumerate(guias, start=1)
@@ -74,19 +79,15 @@ def generar_recomendacion(contexto: dict, guias: Sequence[Mapping[str, object]])
         "Elegí la fuente y explicale qué le sugerís, por qué y cómo prepararse para hablarlo en su próxima consulta. "
         "Explicá el motivo con antecedentes, sin copiar los resultados del laboratorio ni el score."
     )
-    with Client(host=OLLAMA_BASE_URL, timeout=300) as cliente:
-        salida = cliente.chat(
-            model="qwen3:4b",
-            think=False,
-            format=Recomendacion.model_json_schema(),
-            messages=[
-                {"role": "system", "content": PROMPT},
-                {"role": "user", "content": entrada},
-            ],
-            options={"temperature": 0.3, "num_ctx": 8192, "num_predict": 450},
+    with (closing(LLM()) if llm is None else nullcontext(llm)) as generador:
+        respuesta = generador.generar(
+            instrucciones=PROMPT_RECOMENDACION,
+            entrada=entrada,
+            esquema=Recomendacion,
+            temperatura=0.3,
+            max_tokens=450,
+            permitir_texto_final=True,
         )
-    objeto, _ = json.JSONDecoder().raw_decode(salida.message.content.lstrip())
-    respuesta = Recomendacion.model_validate(objeto)
     opcion = parte_para_la_paciente(respuesta.opcion)
     if not opcion or respuesta.fuente > len(guias):
         return ""

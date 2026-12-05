@@ -5,21 +5,22 @@ from unittest.mock import patch
 
 from langchain_core.documents import Document
 
-from src.agente import Agente, PREGUNTAS
-from . import clinical_rag
+from . import clinical_notes_reader, llm
+from .agente import Agente, PREGUNTAS
 
 
-class ClinicalRAGTests(unittest.TestCase):
+class ClinicalNotesReaderTests(unittest.TestCase):
     pregunta = "¿Se documenta un antecedente familiar de diabetes?"
     afirmacion = "Refiere antecedente de diabetes tipo 2 en la madre."
     negacion = "Niega antecedentes familiares de diabetes."
 
     def setUp(self):
-        with patch.object(clinical_rag, "Client"), patch.object(
-            clinical_rag, "ClinicalNotesRetriever"
+        with patch.object(llm, "Client") as cliente, patch.object(
+            clinical_notes_reader, "ClinicalNotesRetriever"
         ):
-            self.rag = clinical_rag.ClinicalRAG()
-        self.rag.retriever.retrieve.return_value = [
+            self.lector = clinical_notes_reader.ClinicalNotesReader()
+        self.ollama = cliente.return_value
+        self.lector.retriever.retrieve.return_value = [
             Document(
                 page_content=texto,
                 metadata={"patient_id": "PAT-1", "note_id": f"N-{numero}", "date": "2024-01-01"},
@@ -28,12 +29,12 @@ class ClinicalRAGTests(unittest.TestCase):
         ]
 
     def responder(self, estado, detalle, citas, pregunta=None):
-        self.rag.ollama.chat.return_value.message.content = json.dumps({
+        self.ollama.chat.return_value.message.content = json.dumps({
             "estado": estado,
             "detalle": detalle,
             "citas": citas,
         })
-        return self.rag.responder("PAT-1", pregunta or self.pregunta)
+        return self.lector.responder("PAT-1", pregunta or self.pregunta)
 
     def test_conserva_detalle_breve_y_cita_para_los_dos_sentidos(self):
         for estado, fuente, sentido, frase in (
@@ -58,7 +59,7 @@ class ClinicalRAGTests(unittest.TestCase):
 
     def test_descarta_un_pasaje_literal_de_otro_antecedente(self):
         pasaje_irrelevante = "No se documenta un diagnóstico personal de diabetes."
-        self.rag.retriever.retrieve.return_value[0].page_content += f" {pasaje_irrelevante}"
+        self.lector.retriever.retrieve.return_value[0].page_content += f" {pasaje_irrelevante}"
         resultado = self.responder("no", self.negacion, [
             {"fuente": "F1", "cita_literal": pasaje_irrelevante, "sentido": "ausencia"},
         ])
@@ -76,22 +77,22 @@ class ClinicalRAGTests(unittest.TestCase):
         self.assertEqual(self.responder("contradictorio", detalle, citas)["estado"], "sin evidencia suficiente")
 
     def test_sin_documentos_devuelve_una_frase_y_no_llama_al_modelo(self):
-        self.rag.retriever.retrieve.return_value = []
-        resultado = self.rag.responder("PAT-1", self.pregunta)
+        self.lector.retriever.retrieve.return_value = []
+        resultado = self.lector.responder("PAT-1", self.pregunta)
         self.assertEqual(resultado["estado"], "sin evidencia suficiente")
         self.assertIn("evidencia suficiente", resultado["detalle"])
         self.assertEqual(resultado["citas"], [])
-        self.rag.ollama.chat.assert_not_called()
+        self.ollama.chat.assert_not_called()
 
     def test_no_pasa_al_modelo_notas_de_otro_antecedente(self):
-        resultado = self.rag.responder("PAT-1", "¿Se documenta que el paciente fuma actualmente?")
+        resultado = self.lector.responder("PAT-1", "¿Se documenta que el paciente fuma actualmente?")
         self.assertEqual(resultado["estado"], "sin evidencia suficiente")
-        self.rag.ollama.chat.assert_not_called()
+        self.ollama.chat.assert_not_called()
 
     def test_diagnostico_sin_registro_no_es_evidencia_negativa(self):
         pregunta = "¿Se documenta un diagnóstico previo de diabetes tipo 2 en el paciente?"
         pasaje = "Sin diagnóstico de diabetes documentado en esta consulta."
-        self.rag.retriever.retrieve.return_value[0].page_content = pasaje
+        self.lector.retriever.retrieve.return_value[0].page_content = pasaje
         resultado = self.responder("no", pasaje, [
             {"fuente": "F1", "cita_literal": pasaje, "sentido": "ausencia"},
         ], pregunta=pregunta)
@@ -118,14 +119,16 @@ class ClinicalRAGTests(unittest.TestCase):
         }
         sin_evidencia = {"estado": "sin evidencia suficiente", "citas": []}
         sintesis = "La madre tiene diabetes tipo 2. El paciente refiere que nunca recibió ese diagnóstico."
-        self.rag.ollama.chat.return_value.message.content = json.dumps({"resumen": sintesis})
+        self.ollama.chat.return_value.message.content = json.dumps({"resumen": sintesis})
         modelo = SimpleNamespace(variables=["edad"], numericas={"edad"})
 
-        with patch.object(self.rag, "responder", side_effect=lambda _, pregunta: lecturas.get(pregunta, sin_evidencia)):
-            salida = Agente(modelo, self.rag).ejecutar("PAT-1", {})["resumen"]
+        with patch.object(
+            self.lector, "responder", side_effect=lambda _, pregunta: lecturas.get(pregunta, sin_evidencia)
+        ):
+            salida = Agente(modelo, self.lector).ejecutar("PAT-1", {})["resumen"]
 
-        self.rag.ollama.chat.assert_called_once()
-        entrada = json.loads(self.rag.ollama.chat.call_args.kwargs["messages"][-1]["content"])
+        self.ollama.chat.assert_called_once()
+        entrada = json.loads(self.ollama.chat.call_args.kwargs["messages"][-1]["content"])
         self.assertEqual([item["estado"] for item in entrada["hallazgos"]], ["no", "sí"])
         resumen, referencias = salida.split("\nNotas utilizadas\n", 1)
         self.assertIn(sintesis, resumen)
