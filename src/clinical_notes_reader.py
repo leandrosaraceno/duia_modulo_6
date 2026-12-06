@@ -102,6 +102,7 @@ class ClinicalNotesReader:
     """Responde preguntas binarias usando el índice clínico ya construido."""
 
     def __init__(self, *, llm: LLM | str = LLM_MODEL):
+        """Abre el índice clínico y reutiliza o crea el cliente del modelo de lenguaje."""
         self.llm = LLM(llm) if isinstance(llm, str) else llm
         self.retriever = ClinicalNotesRetriever()
 
@@ -117,6 +118,7 @@ class ClinicalNotesReader:
         return " ".join(sintesis.resumen.split())
 
     def responder(self, paciente_id: str, pregunta: str, k: int = 4) -> dict:
+        """Consulta las notas del paciente y valida las citas literales que respaldan la respuesta."""
         documents = self.retriever.retrieve(paciente_id, pregunta, k=k)
         pendiente = {
             "estado": "sin evidencia suficiente",

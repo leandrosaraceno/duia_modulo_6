@@ -13,10 +13,12 @@ Respuesta = TypeVar("Respuesta", bound=BaseModel)
 
 class LLM:
     def __init__(self, modelo: str = LLM_MODEL):
+        """Configura el modelo y crea su cliente de Ollama."""
         self.modelo = modelo
         self._cliente = Client(host=OLLAMA_BASE_URL, timeout=300)
 
     def close(self) -> None:
+        """Cierra el cliente de Ollama y libera sus conexiones."""
         self._cliente.close()
 
     def generar(

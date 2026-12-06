@@ -8,6 +8,7 @@ from .clinical_notes import ClinicalNote, load_clinical_notes
 
 class ClinicalNotesLoaderTests(unittest.TestCase):
     def setUp(self):
+        """Ubica el archivo de notas sintéticas usado en las pruebas."""
         self.notes_file = (
             Path(__file__).resolve().parents[3]
             / "datos"
@@ -16,6 +17,7 @@ class ClinicalNotesLoaderTests(unittest.TestCase):
         )
 
     def test_loads_synthetic_dataset(self):
+        """Comprueba la cantidad de notas y pacientes, y el contenido del primer registro."""
         notes = load_clinical_notes(self.notes_file)
 
         self.assertEqual(len(notes), 320)
@@ -25,6 +27,7 @@ class ClinicalNotesLoaderTests(unittest.TestCase):
         self.assertEqual(notes[0].patient_id, "PAT-001")
 
     def test_rejects_duplicate_note_id(self):
+        """Comprueba que un ID de nota repetido se rechace incluso entre pacientes distintos."""
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "notes.json"
             records = [
@@ -53,6 +56,7 @@ class ClinicalNotesLoaderTests(unittest.TestCase):
                 load_clinical_notes(path)
 
     def test_rejects_invalid_date(self):
+        """Comprueba que una fecha escrita como día, mes y año se rechace."""
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "notes.json"
             record = {

@@ -3,6 +3,7 @@ from argparse import ArgumentParser, Namespace
 
 
 def parse_args(parser: ArgumentParser) -> Namespace:
+    """Procesa los argumentos de consola y configura el nivel de registro del RAG."""
     parser.add_argument(
         "--log-level",
         choices=("DEBUG", "INFO", "WARNING", "ERROR"),

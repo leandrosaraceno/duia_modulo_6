@@ -73,6 +73,7 @@ class Agente:
         recuperar_guias: Callable[[str], list[Document]] | None = None,
         generar_recomendacion: Callable[[dict, list[FragmentoGuia]], str] | None = None,
     ):
+        """Configura las dependencias y compila el grafo de preconsulta."""
         self.modelo = modelo
         self.rag = rag
         self.recuperar_guias = recuperar_guias
@@ -97,6 +98,7 @@ class Agente:
         self.grafo = grafo.compile()
 
     def ejecutar(self, paciente_id, formulario):
+        """Ejecuta el grafo para el paciente indicado y devuelve su estado final."""
         if not isinstance(paciente_id, str) or not paciente_id.strip():
             raise ValueError("Seleccioná un paciente.")
         if not isinstance(formulario, dict):
@@ -108,6 +110,7 @@ class Agente:
         return resultado
 
     def validar(self, estado):
+        """Identifica los campos válidos, faltantes e inválidos del formulario."""
         logger.info("Validando el formulario.")
         faltantes, errores, campos_validos = [], [], []
         for campo in self.modelo.variables:
@@ -133,18 +136,21 @@ class Agente:
 
     @staticmethod
     def despues_de_validar(estado):
+        """Determina si el formulario permite ejecutar la predicción."""
         if estado["faltantes"] or estado["errores"]:
             logger.info("Predicción omitida porque hay campos faltantes o inválidos.")
             return "pendiente"
         return "listo"
 
     def predecir(self, estado):
+        """Obtiene la clase y el puntaje del clasificador para el formulario."""
         logger.info("Prediciendo resultados con el modelo de machine learning.")
         prediccion = self.modelo.predecir(estado["formulario"])
         logger.info("Predicción del modelo finalizada.")
         return {"prediccion": prediccion}
 
     def consultar(self, estado):
+        """Consulta las notas del paciente con la pregunta inicial de cada antecedente."""
         logger.info("Iniciando el RAG de antecedentes.")
         antecedentes = {}
         for campo, (pregunta, _) in PREGUNTAS.items():
@@ -156,12 +162,14 @@ class Agente:
 
     @staticmethod
     def despues_de_consultar(estado):
+        """Indica si algún antecedente requiere ampliar la búsqueda."""
         for lectura in estado["antecedentes"].values():
             if lectura["estado"] == "sin evidencia suficiente":
                 return "ampliar"
         return "cerrar"
 
     def reintentar(self, estado):
+        """Usa preguntas alternativas para los antecedentes sin evidencia suficiente."""
         logger.info("Ampliando la búsqueda del RAG de antecedentes por falta de evidencia.")
         antecedentes = estado["antecedentes"].copy()
         for campo, lectura in antecedentes.items():
@@ -174,6 +182,7 @@ class Agente:
         return {"antecedentes": antecedentes}
 
     def contexto_para_guias(self, estado: Estado) -> dict:
+        """Prepara la predicción, los campos válidos y las citas del paciente para la recomendación."""
         formulario = {campo: estado["formulario"][campo] for campo in estado["campos_validos"]}
         antecedentes = {}
         for campo, lectura in estado["antecedentes"].items():
@@ -196,6 +205,7 @@ class Agente:
         }
 
     def consultar_guias(self, estado: Estado) -> Estado:
+        """Busca guías de prevención o tratamiento y genera una recomendación si hay fragmentos."""
         if self.recuperar_guias is None or self.generar_recomendacion is None:
             logger.info("Consulta de guías omitida porque el RAG de guías no está configurado.")
             return {}
@@ -229,6 +239,7 @@ class Agente:
 
     @staticmethod
     def resumir_antecedentes(paciente_id, antecedentes, *, sintetizar=None):
+        """Arma la síntesis de antecedentes con avisos y citas agrupadas por nota."""
         hallazgos = []
         avisos = []
         sin_evidencia = []
@@ -284,6 +295,7 @@ class Agente:
         return lineas
 
     def resumir(self, estado):
+        """Reúne el formulario, la predicción, los antecedentes y la recomendación en un resumen."""
         logger.info("Armando el resumen de la preconsulta.")
         lineas = [f"Preconsulta simulada de {estado['paciente_id']}", "", "Formulario"]
         for campo in self.modelo.variables:

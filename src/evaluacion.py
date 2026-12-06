@@ -24,15 +24,18 @@ from .rag.docs.retriever import get_retriever, retrieve_documents
 from .rag.config import DOCUMENTS_CHROMA_DIR, COLLECTION_NAME, EMBEDDING_MODEL, TOP_K
 
 def normalizar(texto):
+    """Normaliza Unicode, espacios y mayúsculas para comparar pasajes."""
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', texto)).strip().casefold()
 
 
 def id_fragmento(texto, metadata):
+    """Genera un identificador SHA-256 a partir de la fuente, la página y el texto."""
     payload = [metadata.get('source'), metadata.get('page_number'), texto]
     return sha256(json.dumps(payload, ensure_ascii=False).encode('utf-8')).hexdigest()
 
 
 def calcular_metricas(recuperados, relevantes, k):
+    """Calcula precisión, exhaustividad y rango recíproco para los primeros k resultados."""
     if k < 1:
         raise ValueError('k debe ser positivo')
     relevantes = set(relevantes)
@@ -48,6 +51,7 @@ def calcular_metricas(recuperados, relevantes, k):
 
 
 def cargar_casos_rag(ruta):
+    """Lee y valida los casos de recuperación y los valores de k del archivo JSON."""
     datos = json.loads(ruta.read_text(encoding='utf-8'))
     ks = sorted(set(datos['valores_k']))
     casos = datos['casos']
@@ -59,6 +63,7 @@ def cargar_casos_rag(ruta):
 
 
 def corpus_documental():
+    """Devuelve los fragmentos del corpus activo como textos normalizados por identificador."""
     cliente = PersistentClient(path=DOCUMENTS_CHROMA_DIR)
     coleccion = cliente.get_collection(COLLECTION_NAME)
     corpus = (coleccion.metadata or {}).get('active_corpus_id')
@@ -69,6 +74,7 @@ def corpus_documental():
 
 
 def referencias_documentales(caso, corpus):
+    """Identifica los fragmentos del índice que contienen los pasajes de referencia del caso."""
     # Etiquetas de referencia por pasajes, no por resultados recuperados.
     relevantes = set()
     for pasaje in caso['pasajes_relevantes']:
@@ -80,6 +86,7 @@ def referencias_documentales(caso, corpus):
 
 
 def ejecutar_caso_rag(caso, ks, clinico, documental, corpus):
+    """Mide la recuperación clínica o documental de un caso para cada valor de k."""
     tipo = caso['tipo']
     pregunta = caso['pregunta']
     if tipo == 'clinico':
@@ -126,6 +133,7 @@ def ejecutar_caso_rag(caso, ks, clinico, documental, corpus):
 
 
 def agregar(resultados, ks):
+    """Promedia las métricas de casos con referencias por tipo de RAG y valor de k."""
     salida = {}
     for tipo in ('clinico', 'documental'):
         grupo = [r for r in resultados if r['entrada_y_esperado']['tipo'] == tipo]
@@ -143,6 +151,7 @@ def agregar(resultados, ks):
 
 # ML: no requiere cambiar modelo.py.
 def evaluar_ml(modelo):
+    """Entrena el clasificador y calcula sus métricas y matriz de confusión en la partición de prueba."""
     X_train, X_test, y_train, y_test = modelo.particionar_datos()
     modelo.modelo.fit(X_train, y_train)
     pred = modelo.predecir(X_test)
@@ -161,10 +170,12 @@ def evaluar_ml(modelo):
 class LLMRegistrado(LLM):
     """Registra las entradas y salidas estructuradas del LLM real."""
     def __init__(self, modelo=LLM_MODEL):
+        """Inicializa el cliente de generación y su registro de llamadas."""
         super().__init__(modelo)
         self.llamadas = []
 
     def generar(self, **kwargs):
+        """Genera una respuesta y registra la entrada, el resultado o error y el tiempo empleado."""
         esquema = kwargs['esquema']
         registro = {k: v for k, v in kwargs.items() if k != 'esquema'}
         registro.update(esquema=esquema.__name__, modelo=self.modelo)
@@ -183,6 +194,7 @@ class LLMRegistrado(LLM):
 
 class RAGPacienteIncorrecto:
     def responder(self, paciente_id, pregunta):
+        """Simula una cita de otro paciente para probar el aislamiento de las notas."""
         return {'estado': 'sí', 'detalle': 'Prueba de aislamiento.', 'citas': [{
             'paciente_id': 'OTRO-PACIENTE', 'nota_id': 'TEST-001',
             'fecha': '2024-01-01', 'cita_literal': 'Antecedente documentado de prueba.'}]}
@@ -190,24 +202,29 @@ class RAGPacienteIncorrecto:
 
 class RAGRegistrado:
     def __init__(self, rag):
+        """Envuelve el lector de notas y prepara el registro de consultas."""
         self.rag = rag
         self.consultas = []
 
     def responder(self, paciente_id, pregunta):
+        """Delega la consulta clínica y registra la pregunta y su respuesta por paciente."""
         respuesta = self.rag.responder(paciente_id, pregunta)
         self.consultas.append(dict(paciente_id=paciente_id, pregunta=pregunta, respuesta=respuesta))
         return respuesta
 
     def __getattr__(self, nombre):
+        """Delega al lector de notas el acceso a los atributos que ofrece su interfaz."""
         # Conserva sintetizar_antecedentes y cualquier otra interfaz del lector.
         return getattr(self.rag, nombre)
 
 
 class GuiasRegistradas:
     def __init__(self):
+        """Inicializa el registro de búsquedas en las guías clínicas."""
         self.consultas = []
 
     def __call__(self, pregunta):
+        """Busca fragmentos de las guías y registra los resultados o el error."""
         registro = {'pregunta': pregunta}
         self.consultas.append(registro)
         try:
@@ -220,6 +237,7 @@ class GuiasRegistradas:
 
 
 def cargar_casos_agente(ruta):
+    """Carga los casos del agente y valida sus campos obligatorios e identificadores únicos."""
     casos = json.loads(ruta.read_text(encoding='utf-8'))
     obligatorios = {'id', 'nombre', 'paciente', 'formulario', 'predecir', 'faltantes', 'error'}
     if not isinstance(casos, list) or not casos or any(not isinstance(c, dict) or not obligatorios <= c.keys() for c in casos):
@@ -230,6 +248,7 @@ def cargar_casos_agente(ruta):
 
 
 def validar_agente(caso, resultado, modelo, consultas, guias):
+    """Compara la predicción, las consultas, las citas y el resumen con lo esperado en el caso."""
     pred = resultado.get('prediccion')
     resumen = resultado['resumen']
     antecedentes = resultado.get('antecedentes', {})
@@ -275,6 +294,7 @@ def validar_agente(caso, resultado, modelo, consultas, guias):
 
 
 def ejecutar_agente(caso, modelo, lector, llm):
+    """Ejecuta un caso del agente y registra las consultas, las verificaciones y su aprobación."""
     mock = caso.get('rechazar_cita', False)
     historial = RAGRegistrado(RAGPacienteIncorrecto() if mock else lector)
     guias = GuiasRegistradas()
@@ -307,6 +327,7 @@ RUBRICA = {
 
 
 def evaluar_generacion(registros):
+    """Calcula la validez y latencia por esquema y la exactitud del lector de notas."""
     llamadas = [l for r in registros for l in r['llamadas_llm']]
     grupos = {}
     for esquema in sorted({l['esquema'] for l in llamadas}):
@@ -328,12 +349,14 @@ def evaluar_generacion(registros):
 
 
 def guardar(ruta, informe):
+    """Escribe el informe en JSON mediante un archivo temporal y reemplaza el destino."""
     temporal = ruta.with_suffix('.tmp')
     temporal.write_text(json.dumps(informe, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
     temporal.replace(ruta)
 
 
 def imprimir_rag(globales):
+    """Imprime las métricas globales de recuperación por tipo de RAG y valor de k."""
     for tipo, datos in globales.items():
         print(f"\nRAG {tipo}: {datos['casos_con_referencias_evaluados']}/{datos['casos']} casos con referencias; errores={datos['errores']}")
         print(f"{'k':<6}{'Precision@k':<16}{'Recall@k':<16}{'MRR@k':<12}")
@@ -343,6 +366,7 @@ def imprimir_rag(globales):
 
 
 def resumir_revision(ruta, informe):
+    """Valida la revisión manual de la ejecución y promedia las evaluaciones completas por esquema."""
     revision = json.loads(ruta.read_text(encoding='utf-8'))
     if revision.get('ejecucion_id') != informe.get('ejecucion_id'):
         raise ValueError('La revisión corresponde a otra ejecución.')
@@ -361,6 +385,7 @@ def resumir_revision(ruta, informe):
 
 
 def main():
+    """Ejecuta las evaluaciones solicitadas o incorpora la revisión manual a un informe existente."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--modelo', choices=['linear','forest'], default='linear')
     parser.add_argument('--parte', choices=['todo','ml','rag','agente'], default='todo')

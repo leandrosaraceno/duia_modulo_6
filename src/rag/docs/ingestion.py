@@ -24,6 +24,7 @@ logger = logging.getLogger(__name__)
 
 
 def load_chunks(documents_dir: Path) -> list[Document]:
+    """Extrae y divide el texto de los PDFs en fragmentos con su fuente y número de página."""
     logger.info("Buscando PDFs en %s", documents_dir)
     pdfs = sorted(
         path for path in documents_dir.rglob("*")

@@ -11,10 +11,12 @@ _DOTENV = dotenv_values(BASE_DIR / ".env")
 
 
 def setting(name: str, default: str) -> str:
+    """Lee un ajuste del entorno, del archivo .env o del valor predeterminado, en ese orden."""
     return getenv(name) or _DOTENV.get(name) or default
 
 
 def configurar_logs_consola() -> None:
+    """Configura el formato de consola y el nivel INFO para los mensajes de la aplicación."""
     logging.basicConfig(
         level=logging.WARNING,
         format="%(asctime)s %(levelname)s %(name)s | %(message)s",

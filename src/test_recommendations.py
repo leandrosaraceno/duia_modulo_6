@@ -8,6 +8,7 @@ from .recommendations import Recomendacion, generar_recomendacion
 
 class RecomendacionTests(unittest.TestCase):
     def test_valida_el_json_y_cita_la_guia_con_cliente_propio_o_compartido(self):
+        """Verifica la cita y el cierre del cliente de Ollama según quién lo haya creado."""
         respuesta = {
             "fuente": 1,
             "opcion": "Consultá con tu equipo sobre tu alimentación",

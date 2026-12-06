@@ -44,8 +44,7 @@ const form = document.querySelector('#ficha');
         String(hoy.getDate()).padStart(2, '0')
     ].join('-');
 
-    // Limpiar resultados cuando se modifica el formulario
-
+    // Restablece los mensajes y oculta los resultados al editar el formulario.
     form.addEventListener('input', () => {
 
         for (const campo of form.querySelectorAll('input')) {
@@ -58,8 +57,7 @@ const form = document.querySelector('#ficha');
 
     });
 
-    // Mostrar resultados del modelo predictivo
-
+    /** Muestra la clase y el puntaje del clasificador o el estado pendiente. */
     function mostrarResultadosModelo(resultado) {
 
         const prediccion = resultado.prediccion;
@@ -99,6 +97,7 @@ const form = document.querySelector('#ficha');
 
     }
 
+    /** Convierte los campos del formulario en una lista de etiquetas y valores. */
     function crearListaFormulario(texto) {
         const filas = texto.trim().split(/\r?\n/).map(linea => linea.match(/^\s*([^:]+):\s*(.*)$/));
         if (filas.some(fila => !fila)) return null;
@@ -120,6 +119,7 @@ const form = document.querySelector('#ficha');
         return lista;
     }
 
+    /** Presenta el resumen del agente con encabezados, separadores y campos del formulario. */
     function mostrarResumen(resumen) {
         const encabezados = [
             { titulo: 'Formulario', etiqueta: 'h3' },
@@ -135,6 +135,7 @@ const form = document.querySelector('#ficha');
         ];
         const contenido = document.createDocumentFragment();
         let seccion = '';
+        /** Agrega el contenido de la sección como lista del formulario o bloque de texto. */
         const agregarTexto = texto => {
             if (!texto) return;
             const lista = seccion === 'Formulario' ? crearListaFormulario(texto) : null;
@@ -172,8 +173,7 @@ const form = document.querySelector('#ficha');
         salida.replaceChildren(contenido);
     }
 
-    // Enviar formulario al servidor Flask
-
+    // Valida y envía la preconsulta a Flask, y muestra el resultado o el error.
     form.addEventListener('submit', async event => {
 
         event.preventDefault();
@@ -288,6 +288,7 @@ const form = document.querySelector('#ficha');
 // Panel independiente de evaluación: solo métricas agregadas.
 // Navegación: conservar el estado de ambos paneles.
 for (const nombre of ['preconsulta', 'evaluacion']) {
+    // Activa la pestaña elegida y actualiza su estado de accesibilidad.
     document.getElementById('tab-' + nombre).addEventListener('click', () => {
         for (const otro of ['preconsulta', 'evaluacion']) {
             document.getElementById('panel-' + otro).hidden = otro !== nombre;
@@ -298,8 +299,10 @@ for (const nombre of ['preconsulta', 'evaluacion']) {
 const estadoEval = document.querySelector('#estado-evaluacion');
 const botonEval = document.querySelector('#ejecutar-evaluacion');
 const botonActualizar = document.querySelector('#actualizar-evaluacion');
+/** Formatea una métrica como decimal o porcentaje y marca los valores indisponibles. */
 const formato = (v, porcentaje = false) => Number.isFinite(v)
     ? (porcentaje ? `${(100*v).toFixed(2)}%` : v.toFixed(4)) : 'No disponible';
+/** Reemplaza las tarjetas de métricas con las etiquetas y valores recibidos. */
 function tarjetas(id, filas) {
     const nodo = document.getElementById(id);
     nodo.replaceChildren();
@@ -310,6 +313,7 @@ function tarjetas(id, filas) {
         card.append(label, num); nodo.append(card);
     }
 }
+/** Agrega una tabla con título, encabezados y filas al panel de evaluación. */
 function tabla(nodo, titulo, columnas, filas) {
     const h = document.createElement('h4'); h.textContent = titulo;
     const wrapper = document.createElement('div'); wrapper.className = 'table-scroll';
@@ -320,6 +324,7 @@ function tabla(nodo, titulo, columnas, filas) {
     wrapper.append(t); nodo.append(h,wrapper);
 }
 // SVG local: sin CDN ni dependencias. Las tablas conservan los valores exactos.
+/** Grafica la precisión, la exhaustividad y el MRR del RAG para cada valor de k. */
 function graficoRag(nodo, datos, tipo) {
     const filas = Object.entries(datos || {}).sort((a,b) => Number(a[0])-Number(b[0]));
     if (!filas.length) return;
@@ -329,13 +334,16 @@ function graficoRag(nodo, datos, tipo) {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', 'Precision, Recall y MRR por k del RAG ' + tipo);
     svg.classList.add('rag-chart');
+    /** Crea y agrega al gráfico un elemento SVG con sus atributos y texto opcional. */
     function elemento(tag, attrs, texto) {
         const el = document.createElementNS(ns, tag);
         for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
         if (texto !== undefined) el.textContent = texto;
         svg.append(el); return el;
     }
+    /** Ubica horizontalmente cada valor de k y centra un punto único. */
     const x = i => filas.length === 1 ? 335 : 55 + i * 560/(filas.length-1);
+    /** Convierte el valor de una métrica en una coordenada vertical del SVG. */
     const y = v => 215 - v*185;
     for (const v of [0,.25,.5,.75,1]) {
         elemento('line',{x1:55,x2:615,y1:y(v),y2:y(v),class:'chart-grid'});
@@ -357,6 +365,7 @@ function graficoRag(nodo, datos, tipo) {
     }
     nodo.append(leyenda,svg);
 }
+/** Actualiza el panel con las métricas agregadas del clasificador, el RAG, el agente y el LLM. */
 function mostrarEvaluacion(datos) {
     const ml=datos.ml || {}, a=datos.agente || {}, g=datos.generacion || {};
     tarjetas('metricas-ml-global', Object.entries({accuracy:'Accuracy',precision:'Precision',recall:'Recall',specificity:'Specificity',f1:'F1-score',roc_auc:'ROC-AUC'}).map(([k,v])=>[v,formato(ml[k],true)]));
@@ -386,18 +395,22 @@ function mostrarEvaluacion(datos) {
     document.querySelector('#config-evaluacion').textContent = `Clasificador: ${datos.modelo_actual || '—'} · LLM del reporte: ${c.llm || '—'} · Embeddings: ${c.embedding || '—'} · Fecha del archivo: ${datos.fecha_reporte || '—'}`;
     estadoEval.textContent = datos.estado_reporte === 'finalizado' ? 'Último benchmark completo disponible.' : 'No hay benchmark completo compatible. Se muestran las métricas de ML disponibles.';
 }
+/** Consulta las métricas vigentes al servidor y actualiza el panel. */
 async function cargarEvaluacion() {
     const respuesta=await fetch('/api/evaluacion',{cache:'no-store'});
     const datos=await respuesta.json(); if(!respuesta.ok) throw new Error(datos.error||'Error al consultar evaluación.');
     mostrarEvaluacion(datos);
 }
+// Recarga las métricas al pulsar Actualizar y muestra los errores de consulta.
 botonActualizar.addEventListener('click',async()=>{try{await cargarEvaluacion();}catch(e){estadoEval.textContent=e.message;}});
+// Solicita el benchmark completo y recarga el panel al finalizar.
 botonEval.addEventListener('click',async()=>{
     if(!confirm('¿Ejecutar el benchmark completo con los casos simulados? Puede tardar y usa Ollama.')) return;
     botonEval.disabled=true;botonActualizar.disabled=true;
     estadoEval.textContent='Ejecutando benchmark completo… No cierres esta página.';
     const reloj=document.querySelector('#tiempo-evaluacion');
     const inicio=Date.now(); reloj.hidden=false;
+    /** Muestra el tiempo transcurrido desde que se inició el benchmark. */
     const actualizarReloj=()=>{const s=Math.floor((Date.now()-inicio)/1000); reloj.textContent=`Tiempo transcurrido: ${Math.floor(s/60)} min ${s%60} s. El servidor no informa progreso por caso.`;};
     actualizarReloj(); const timer=setInterval(actualizarReloj,1000);
     try {

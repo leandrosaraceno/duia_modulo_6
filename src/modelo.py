@@ -22,7 +22,7 @@ class ModeloDiabetes:
     variables = numericas + categoricas
 
     def __init__(self, modelo="linear", random_state=42):
-        
+        """Carga los datos y prepara el clasificador con su preprocesamiento."""
         self.random_state = random_state
 
         ruta_datos = Path(__file__).resolve().parent.parent / "datos" / "diabetes.csv"
@@ -51,6 +51,7 @@ class ModeloDiabetes:
         ])
 
     def particionar_datos(self):
+        """Separa los datos en 70 % para entrenamiento y 30 % para prueba, estratificados por clase."""
         X = self.data[self.numericas + self.categoricas]
         y = self.data["diabetes"]
 
@@ -62,11 +63,13 @@ class ModeloDiabetes:
         )
 
     def entrenar_modelo(self):
+        """Ajusta el clasificador con la partición de entrenamiento."""
         X_train, X_test, y_train, y_test = self.particionar_datos()
         self.modelo.fit(X_train, y_train)
         return self
 
     def predecir(self, X):
+        """Devuelve la clase y el puntaje de un formulario, o las clases de un lote."""
         if isinstance(X, dict):
             fila = pd.DataFrame([X], columns=self.variables)
             clase = int(self.modelo.predict(fila)[0])
@@ -78,7 +81,7 @@ class ModeloDiabetes:
         return self.modelo.predict(X)
 
     def testear_modelo(self):
-    
+        """Calcula las métricas del clasificador entrenado sobre la partición de prueba."""
         X_train, X_test, y_train, y_test = self.particionar_datos()
         y_hat = self.modelo.predict(X_test)
         y_prob = self.modelo.predict_proba(X_test)[:, 1]
@@ -96,6 +99,7 @@ class ModeloDiabetes:
 
 
     def probabilidades(self, X):
+        """Devuelve la probabilidad de la clase positiva para cada fila."""
         return self.modelo.predict_proba(X)[:, 1]
                         
 

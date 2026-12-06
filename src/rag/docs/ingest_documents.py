@@ -10,6 +10,7 @@ logger = logging.getLogger(__package__)
 
 
 def main() -> None:
+    """Ejecuta la ingesta de PDFs desde la consola e informa cuántos fragmentos quedaron indexados."""
     parser = ArgumentParser(description="Indexa los PDFs de referencia en Chroma.")
     parser.add_argument("--documents-dir", type=Path, default=DOCUMENTS_DIR)
     parser.add_argument("--chroma-dir", type=Path, default=DOCUMENTS_CHROMA_DIR)

@@ -28,6 +28,7 @@ class ClinicalNotesRetriever:
         *,
         ollama: Client | None = None,
     ):
+        """Abre la colección clínica, valida su modelo de embeddings y prepara el cliente de Ollama."""
         self.chroma_dir = chroma_dir
         self.client = PersistentClient(path=chroma_dir)
         try:

@@ -10,6 +10,7 @@ logger = logging.getLogger(__package__)
 
 
 def main() -> None:
+    """Ejecuta la ingesta de notas clínicas desde la consola e informa cuántas quedaron indexadas."""
     parser = ArgumentParser(description="Indexa notas clínicas estructuradas en Chroma.")
     parser.add_argument("--notes-file", type=Path, default=CLINICAL_NOTES_FILE)
     parser.add_argument("--chroma-dir", type=Path, default=CLINICAL_NOTES_CHROMA_DIR)

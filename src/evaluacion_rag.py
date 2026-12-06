@@ -17,14 +17,17 @@ BASE = Path(__file__).resolve().parent.parent
 
 
 def normalizar(texto):
+    """Normaliza Unicode, espacios y mayúsculas para comparar pasajes."""
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', texto)).strip().casefold()
 
 
 def id_fragmento(texto):
+    """Genera un identificador SHA-256 a partir del texto normalizado del fragmento."""
     return sha256(normalizar(texto).encode('utf-8')).hexdigest()
 
 
 def calcular_metricas(recuperados, relevantes, k):
+    """Calcula precisión, exhaustividad y rango recíproco para los primeros k resultados."""
     if k < 1:
         raise ValueError('k debe ser positivo')
     relevantes = set(relevantes)
@@ -40,6 +43,7 @@ def calcular_metricas(recuperados, relevantes, k):
 
 
 def cargar_casos(ruta):
+    """Lee y valida los casos de recuperación y los valores de k del archivo JSON."""
     datos = json.loads(ruta.read_text(encoding='utf-8'))
     ks = sorted(set(datos['valores_k']))
     casos = datos['casos']
@@ -51,6 +55,7 @@ def cargar_casos(ruta):
 
 
 def corpus_documental():
+    """Devuelve los fragmentos del corpus activo como textos normalizados por identificador."""
     cliente = PersistentClient(path=DOCUMENTS_CHROMA_DIR)
     coleccion = cliente.get_collection(COLLECTION_NAME)
     corpus = (coleccion.metadata or {}).get('active_corpus_id')
@@ -61,6 +66,7 @@ def corpus_documental():
 
 
 def referencias_documentales(caso, corpus):
+    """Identifica los fragmentos del índice que contienen los pasajes de referencia del caso."""
     # Etiquetas de referencia por pasajes, no por resultados recuperados.
     relevantes = set()
     for pasaje in caso['pasajes_relevantes']:
@@ -72,6 +78,7 @@ def referencias_documentales(caso, corpus):
 
 
 def ejecutar_caso(caso, ks, clinico, documental, corpus):
+    """Mide la recuperación clínica o documental de un caso para cada valor de k."""
     tipo = caso['tipo']
     pregunta = caso['pregunta']
     if tipo == 'clinico':
@@ -118,6 +125,7 @@ def ejecutar_caso(caso, ks, clinico, documental, corpus):
 
 
 def agregar(resultados, ks):
+    """Promedia las métricas de casos con referencias por tipo de RAG y valor de k."""
     salida = {}
     for tipo in ('clinico', 'documental'):
         grupo = [r for r in resultados if r['entrada_y_esperado']['tipo'] == tipo]
@@ -134,6 +142,7 @@ def agregar(resultados, ks):
 
 
 def main():
+    """Ejecuta el benchmark de recuperación, guarda el informe e imprime las métricas globales."""
     carpeta = BASE / 'benchmark'
     ks, casos = cargar_casos(carpeta / 'casos_rag.json')
     clinico = ClinicalNotesRetriever()

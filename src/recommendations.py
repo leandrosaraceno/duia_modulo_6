@@ -58,6 +58,7 @@ MOTIVOS_DOCUMENTADOS = {
 
 
 def parte_para_la_paciente(parte: str) -> str:
+    """Filtra las oraciones con detalles técnicos reservados para la consulta."""
     oraciones = re.split(r"(?<=[.!?])\s+", " ".join(parte.split()))
     return " ".join(oracion for oracion in oraciones if not DETALLES_PARA_LA_CONSULTA.search(oracion))
 
@@ -68,6 +69,7 @@ def generar_recomendacion(
     *,
     llm: LLM | None = None,
 ) -> str:
+    """Redacta una recomendación con el contexto de la preconsulta y cita la guía usada."""
     fragmentos = [
         {"id": indice, "texto": guia["texto"]}
         for indice, guia in enumerate(guias, start=1)

@@ -43,6 +43,7 @@ def build_note_documents(notes: list[ClinicalNote]) -> list[Document]:
 
 
 def _corpus_id(notes: list[ClinicalNote]) -> str:
+    """Genera una huella SHA-256 del conjunto de notas y del modelo de embeddings."""
     payload = [
         EMBEDDING_MODEL,
         [

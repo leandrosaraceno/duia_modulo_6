@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def get_retriever(chroma_dir: Path = DOCUMENTS_CHROMA_DIR) -> VectorStoreRetriever:
+    """Configura la búsqueda por similitud sobre el corpus documental activo en Chroma."""
     logger.info("Buscando el índice en %s (colección %s)", chroma_dir, COLLECTION_NAME)
     message = f"No hay una ingesta completa en {chroma_dir}. Ejecutá primero ingest_documents."
     if not (chroma_dir / "chroma.sqlite3").is_file():
@@ -41,6 +42,7 @@ def get_retriever(chroma_dir: Path = DOCUMENTS_CHROMA_DIR) -> VectorStoreRetriev
 
 
 def retrieve_documents(query: str, chroma_dir: Path = DOCUMENTS_CHROMA_DIR) -> list[Document]:
+    """Devuelve los fragmentos de las guías más similares a una consulta."""
     query = query.strip()
     if not query:
         raise ValueError("La consulta está vacía.")

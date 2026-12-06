@@ -15,6 +15,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
     negacion = "Niega antecedentes familiares de diabetes."
 
     def setUp(self):
+        """Prepara un lector simulado con una nota afirmativa y otra negativa del mismo paciente."""
         with patch.object(llm, "Client") as cliente, patch.object(
             clinical_notes_reader, "ClinicalNotesRetriever"
         ):
@@ -29,6 +30,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         ]
 
     def responder(self, estado, detalle, citas, pregunta=None):
+        """Simula la salida JSON de Ollama y devuelve la respuesta validada por el lector."""
         self.ollama.chat.return_value.message.content = json.dumps({
             "estado": estado,
             "detalle": detalle,
@@ -37,6 +39,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         return self.lector.responder("PAT-1", pregunta or self.pregunta)
 
     def test_conserva_detalle_breve_y_cita_para_los_dos_sentidos(self):
+        """Comprueba que el lector conserve la cita y el detalle de una afirmación o negación."""
         for estado, fuente, sentido, frase in (
             ("sí", "F1", "presencia", self.afirmacion),
             ("no", "F2", "ausencia", self.negacion),
@@ -50,6 +53,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
                 self.assertEqual(resultado["citas"][0]["cita_literal"], frase)
 
     def test_descarta_el_detalle_si_la_cita_no_es_literal(self):
+        """Comprueba que una cita alterada produzca una respuesta sin evidencia."""
         resultado = self.responder("sí", self.afirmacion, [
             {"fuente": "F1", "cita_literal": "La madre y el padre tienen diabetes.", "sentido": "presencia"},
         ])
@@ -58,6 +62,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         self.assertEqual(resultado["citas"], [])
 
     def test_descarta_un_pasaje_literal_de_otro_antecedente(self):
+        """Comprueba que un pasaje sobre un diagnóstico personal no respalde un antecedente familiar."""
         pasaje_irrelevante = "No se documenta un diagnóstico personal de diabetes."
         self.lector.retriever.retrieve.return_value[0].page_content += f" {pasaje_irrelevante}"
         resultado = self.responder("no", self.negacion, [
@@ -67,6 +72,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         self.assertEqual(resultado["citas"], [])
 
     def test_contradiccion_requiere_citas_con_respaldo_opuesto(self):
+        """Comprueba que una contradicción requiera una cita afirmativa y otra negativa."""
         citas = [
             {"fuente": "F1", "cita_literal": self.afirmacion, "sentido": "presencia"},
             {"fuente": "F2", "cita_literal": self.negacion, "sentido": "ausencia"},
@@ -77,6 +83,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         self.assertEqual(self.responder("contradictorio", detalle, citas)["estado"], "sin evidencia suficiente")
 
     def test_sin_documentos_devuelve_una_frase_y_no_llama_al_modelo(self):
+        """Comprueba que una búsqueda vacía produzca un aviso de falta de evidencia sin llamar al LLM."""
         self.lector.retriever.retrieve.return_value = []
         resultado = self.lector.responder("PAT-1", self.pregunta)
         self.assertEqual(resultado["estado"], "sin evidencia suficiente")
@@ -85,11 +92,13 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         self.ollama.chat.assert_not_called()
 
     def test_no_pasa_al_modelo_notas_de_otro_antecedente(self):
+        """Comprueba que las notas de diabetes familiar se filtren antes de responder sobre tabaquismo."""
         resultado = self.lector.responder("PAT-1", "¿Se documenta que el paciente fuma actualmente?")
         self.assertEqual(resultado["estado"], "sin evidencia suficiente")
         self.ollama.chat.assert_not_called()
 
     def test_diagnostico_sin_registro_no_es_evidencia_negativa(self):
+        """Comprueba que la falta de un diagnóstico documentado produzca un estado de evidencia insuficiente."""
         pregunta = "¿Se documenta un diagnóstico previo de diabetes tipo 2 en el paciente?"
         pasaje = "Sin diagnóstico de diabetes documentado en esta consulta."
         self.lector.retriever.retrieve.return_value[0].page_content = pasaje
@@ -100,6 +109,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         self.assertEqual(resultado["citas"], [])
 
     def test_detalle_incompleto_usa_pasaje_validado(self):
+        """Comprueba que una cita literal validada sustituya un detalle incompleto."""
         resultado = self.responder("sí", "Se documenta diabetes ... (cita: F1)", [
             {"fuente": "F1", "cita_literal": self.afirmacion, "sentido": "presencia"},
         ])
@@ -107,6 +117,7 @@ class ClinicalNotesReaderTests(unittest.TestCase):
         self.assertEqual(resultado["detalle"], self.afirmacion)
 
     def test_agente_muestra_la_sintesis_antes_de_las_citas_textuales(self):
+        """Comprueba el orden de la síntesis y las citas agrupadas por nota en el resumen."""
         negacion_personal = "Niega diagnóstico previo personal de diabetes tipo 2."
         nota = {"paciente_id": "PAT-1", "nota_id": "N-1", "fecha": "2024-01-01"}
         lecturas = {

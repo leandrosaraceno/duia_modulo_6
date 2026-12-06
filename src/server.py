@@ -29,10 +29,12 @@ from .rag.config import EMBEDDING_MODEL, TOP_K
 
 class HistorialVacio:
     def responder(self, paciente_id, pregunta):
+        """Informa que el historial clínico está indisponible y devuelve una respuesta sin citas."""
         return {'estado': 'sin evidencia suficiente', 'detalle': 'El historial clínico no está disponible para esta consulta.', 'citas': [], 'historial_disponible': False}
 
 
 def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='linear'):
+    """Prepara el clasificador y el historial clínico, y registra las rutas de Flask."""
     configurar_logs_consola()
     app = Flask(__name__, static_folder=str(BASE / 'templates'), static_url_path='/static')
     app.logger.setLevel('INFO')
@@ -55,10 +57,12 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
 
     @app.get('/')
     def pagina():
+        """Entrega la página de preconsulta al navegador."""
         return send_file(BASE / 'templates' / 'preconsulta.html')
 
     @app.get('/api/evaluacion')
     def consultar_evaluacion():
+        """Devuelve las métricas del clasificador y agrega las del benchmark si el informe es válido."""
         # No se envían historias, prompts, fragmentos ni resultados individuales del benchmark.
         respuesta = {'ml': metricas_ml, 'modelo_actual': tipo_modelo, 'estado_reporte': 'no disponible'}
         try:
@@ -114,6 +118,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
 
     @app.post('/api/evaluacion/ejecutar')
     def ejecutar_evaluacion():
+        """Ejecuta el benchmark completo en un subproceso con acceso exclusivo."""
         # Operación costosa, solo para esta aplicación local. No acepta comandos del navegador.
         if not bloqueo.acquire(blocking=False):
             return jsonify(error='Hay otra operación en curso.'), 409
@@ -128,6 +133,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
 
     @app.post('/api/preconsulta')
     def consultar():
+        """Valida y guarda el formulario, ejecuta el agente y devuelve el resultado en JSON."""
         datos = request.get_json(silent=True)
         try:
             if not isinstance(datos, dict):
@@ -165,6 +171,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
 
     @app.errorhandler(413)
     def demasiado_grande(error):
+        """Devuelve un error 413 en JSON si la solicitud supera el límite de tamaño."""
         return jsonify(error='El formulario supera los 2 MB.'), 413
     return app
 

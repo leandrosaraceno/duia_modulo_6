@@ -15,6 +15,7 @@ def get_vector_store(
     *,
     create: bool = True,
 ) -> Chroma:
+    """Abre o crea la colección documental y comprueba su modelo de embeddings."""
     if client is None:
         client = PersistentClient(path=DOCUMENTS_CHROMA_DIR)
     store = Chroma(

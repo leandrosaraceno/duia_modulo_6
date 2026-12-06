@@ -10,6 +10,7 @@ logger = logging.getLogger(__package__)
 
 
 def main() -> None:
+    """Prueba la recuperación de guías e imprime el texto, la fuente y la página de cada resultado."""
     parser = ArgumentParser(description="Consulta las guías indexadas en Chroma.")
     parser.add_argument("--chroma-dir", type=Path, default=DOCUMENTS_CHROMA_DIR)
     parser.add_argument(

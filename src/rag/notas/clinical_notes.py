@@ -21,6 +21,7 @@ class ClinicalNote:
 
 
 def _required_text(record: dict, field: str, position: int) -> str:
+    """Lee un campo obligatorio de texto y recorta sus espacios externos."""
     value = record.get(field)
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"Registro {position}: {field} debe ser texto no vacío.")
@@ -28,6 +29,7 @@ def _required_text(record: dict, field: str, position: int) -> str:
 
 
 def _parse_record(record: object, position: int, source_file: Path) -> ClinicalNote:
+    """Valida los campos de un registro JSON y construye la nota clínica con su archivo de origen."""
     if not isinstance(record, dict):
         raise ValueError(f"Registro {position}: se esperaba un objeto JSON.")
 
