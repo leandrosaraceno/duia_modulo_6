@@ -29,10 +29,9 @@ class ClinicalNotesRetriever:
         ollama: Client | None = None,
     ):
         """Abre la colección clínica, valida su modelo de embeddings y prepara el cliente de Ollama."""
-        self.chroma_dir = chroma_dir
-        self.client = PersistentClient(path=chroma_dir)
+        client = PersistentClient(path=chroma_dir)
         try:
-            self.collection = self.client.get_collection(CLINICAL_NOTES_COLLECTION)
+            self.collection = client.get_collection(CLINICAL_NOTES_COLLECTION)
         except NotFoundError as exc:
             raise FileNotFoundError(
                 f"No existe la colección clínica en {chroma_dir}. "
@@ -108,14 +107,3 @@ class ClinicalNotesRetriever:
             len(documents),
         )
         return documents
-
-
-def retrieve_clinical_notes(
-    patient_id: str,
-    query: str,
-    *,
-    k: int = 4,
-    chroma_dir: Path = CLINICAL_NOTES_CHROMA_DIR,
-) -> list[Document]:
-    """Atajo para consultar notas clínicas sin conservar el retriever."""
-    return ClinicalNotesRetriever(chroma_dir).retrieve(patient_id, query, k=k)

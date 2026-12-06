@@ -16,8 +16,6 @@ DOCUMENTS_CHROMA_DIR = BASE_DIR / Path(
 CLINICAL_NOTES_CHROMA_DIR = BASE_DIR / Path(
     setting("RAG_CLINICAL_NOTES_CHROMA_DIR", "datos/chroma_notas")
 ).expanduser()
-# Alias de compatibilidad para código que todavía consulta el RAG de guías.
-CHROMA_DIR = DOCUMENTS_CHROMA_DIR
 COLLECTION_NAME = setting("RAG_COLLECTION_NAME", "diabetes_knowledge")
 CLINICAL_NOTES_COLLECTION = setting("RAG_CLINICAL_NOTES_COLLECTION", "clinical_notes")
 

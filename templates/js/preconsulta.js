@@ -339,7 +339,7 @@ function graficoRag(nodo, datos, tipo) {
         const el = document.createElementNS(ns, tag);
         for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
         if (texto !== undefined) el.textContent = texto;
-        svg.append(el); return el;
+        svg.append(el);
     }
     /** Ubica horizontalmente cada valor de k y centra un punto único. */
     const x = i => filas.length === 1 ? 335 : 55 + i * 560/(filas.length-1);

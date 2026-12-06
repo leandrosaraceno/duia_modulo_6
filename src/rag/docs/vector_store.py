@@ -1,23 +1,20 @@
-from chromadb import ClientAPI, PersistentClient
+from chromadb import ClientAPI
 from langchain_chroma import Chroma
 
 from ..config import (
     COLLECTION_NAME,
     DEFAULT_EMBEDDING_MODEL,
-    DOCUMENTS_CHROMA_DIR,
     EMBEDDING_MODEL,
 )
 from .embeddings import get_embeddings
 
 
 def get_vector_store(
-    client: ClientAPI | None = None,
+    client: ClientAPI,
     *,
     create: bool = True,
 ) -> Chroma:
     """Abre o crea la colección documental y comprueba su modelo de embeddings."""
-    if client is None:
-        client = PersistentClient(path=DOCUMENTS_CHROMA_DIR)
     store = Chroma(
         client=client,
         collection_name=COLLECTION_NAME,

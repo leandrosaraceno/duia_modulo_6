@@ -82,8 +82,4 @@ def load_clinical_notes(notes_file: Path | str) -> list[ClinicalNote]:
     if len(note_ids) != len(set(note_ids)):
         raise ValueError("El archivo contiene note_id duplicados.")
 
-    patient_note_keys = [(note.patient_id, note.note_id) for note in notes]
-    if len(patient_note_keys) != len(set(patient_note_keys)):
-        raise ValueError("El archivo contiene notas duplicadas para un paciente.")
-
     return notes

@@ -9,7 +9,6 @@ from functools import partial
 from pathlib import Path
 from threading import Lock
 from statistics import mean
-from uuid import uuid4
 from flask import Flask, jsonify, request, send_file
 
 BASE = Path(__file__).resolve().parents[1]
@@ -33,7 +32,7 @@ class HistorialVacio:
         return {'estado': 'sin evidencia suficiente', 'detalle': 'El historial clínico no está disponible para esta consulta.', 'citas': [], 'historial_disponible': False}
 
 
-def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='linear'):
+def crear_app(modelo, *, tipo_modelo='linear'):
     """Prepara el clasificador y el historial clínico, y registra las rutas de Flask."""
     configurar_logs_consola()
     app = Flask(__name__, static_folder=str(BASE / 'templates'), static_url_path='/static')
@@ -133,7 +132,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
 
     @app.post('/api/preconsulta')
     def consultar():
-        """Valida y guarda el formulario, ejecuta el agente y devuelve el resultado en JSON."""
+        """Valida el formulario, ejecuta el agente y devuelve el resultado en JSON."""
         datos = request.get_json(silent=True)
         try:
             if not isinstance(datos, dict):
@@ -141,7 +140,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
             paciente = datos['paciente_id']
             if not re.fullmatch(r'[A-Za-z0-9_-]{1,64}', paciente):
                 raise ValueError('Revisá el ID del paciente.')
-            fecha = date.fromisoformat(datos['fecha'])
+            date.fromisoformat(datos['fecha'])
             formulario = datos['formulario']
             if not isinstance(formulario, dict):
                 raise ValueError('Formulario inválido.')
@@ -150,16 +149,6 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
         if not bloqueo.acquire(blocking=False):
             return jsonify(error='Hay otra operación en curso.'), 409
         try:
-            app.logger.info('Guardando el formulario de preconsulta.')
-            destino = carpeta / uuid4().hex
-            destino.mkdir(parents=True)
-            contenido = json.dumps(
-                {'paciente_id': paciente, 'fecha': datos['fecha'], 'formulario': formulario},
-                ensure_ascii=False,
-                indent=2,
-            )
-            (destino / 'preconsulta.md').write_text(f'# Preconsulta {paciente} · {fecha}\n\n```json\n{contenido}\n```\n', encoding='utf-8')
-            app.logger.info('Formulario de preconsulta guardado.')
             agente = Agente(modelo, historial, recuperar_guias=retrieve_documents, generar_recomendacion=recomendacion)
             resultado = agente.ejecutar(paciente, formulario)
             return jsonify(resumen=resultado['resumen'], prediccion=resultado.get('prediccion'), metricas=metricas_ml)
