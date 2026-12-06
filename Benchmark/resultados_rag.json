@@ -1,0 +1,1429 @@
+{
+  "valores_k": [
+    1,
+    3,
+    4,
+    5,
+    10
+  ],
+  "casos": [
+    {
+      "entrada_y_esperado": {
+        "id": "RC01",
+        "tipo": "clinico",
+        "paciente_id": "PAT-001",
+        "pregunta": "¿Tiene antecedentes familiares de diabetes?",
+        "notas_relevantes": [
+          "NOTE-0001"
+        ]
+      },
+      "referencias_resueltas": [
+        "NOTE-0001"
+      ],
+      "segundos_k_max": 1.672,
+      "aislamiento_paciente": true,
+      "sin_referencias": false,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "NOTE-0001",
+          "relevante_etiquetado": true,
+          "metadata": {
+            "note_id": "NOTE-0001",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "note_type": "general_consultation",
+            "synthetic": true,
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "date": "2022-03-22",
+            "patient_id": "PAT-001",
+            "specialty": "Clínica médica",
+            "distance": 0.37810730934143066
+          },
+          "texto": "Paciente de 70 años en control de salud. IMC 20.6 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+        },
+        {
+          "posicion": 2,
+          "id": "NOTE-0005",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_id": "NOTE-0005",
+            "patient_id": "PAT-001",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_type": "follow_up",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "specialty": "Clínica médica",
+            "date": "2024-03-01",
+            "synthetic": true,
+            "distance": 0.4133604168891907
+          },
+          "texto": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+        },
+        {
+          "posicion": 3,
+          "id": "NOTE-0002",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "date": "2022-09-12",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "patient_id": "PAT-001",
+            "specialty": "Laboratorio",
+            "synthetic": true,
+            "note_type": "laboratory",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_id": "NOTE-0002",
+            "distance": 0.47614574432373047
+          },
+          "texto": "Glucemia en ayunas: 98 mg/dL. HbA1c: 5.0 %. Resultados registrados para revisión médica."
+        },
+        {
+          "posicion": 4,
+          "id": "NOTE-0003",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "synthetic": true,
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_id": "NOTE-0003",
+            "patient_id": "PAT-001",
+            "note_type": "nutrition",
+            "date": "2023-02-24",
+            "specialty": "Nutrición",
+            "distance": 0.4767301082611084
+          },
+          "texto": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+        },
+        {
+          "posicion": 5,
+          "id": "NOTE-0006",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_type": "medical_history",
+            "patient_id": "PAT-001",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "specialty": "Clínica médica",
+            "note_id": "NOTE-0006",
+            "date": "2024-08-16",
+            "synthetic": true,
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.48898422718048096
+          },
+          "texto": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+        },
+        {
+          "posicion": 6,
+          "id": "NOTE-0004",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "date": "2023-09-08",
+            "synthetic": true,
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "patient_id": "PAT-001",
+            "note_type": "other_consultation",
+            "note_id": "NOTE-0004",
+            "specialty": "Traumatología",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.5100630521774292
+          },
+          "texto": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 6
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RC02",
+        "tipo": "clinico",
+        "paciente_id": "PAT-001",
+        "pregunta": "¿Es fumador actualmente?",
+        "notas_relevantes": []
+      },
+      "referencias_resueltas": [],
+      "segundos_k_max": 0.0652,
+      "aislamiento_paciente": true,
+      "sin_referencias": true,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "NOTE-0001",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "specialty": "Clínica médica",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "patient_id": "PAT-001",
+            "date": "2022-03-22",
+            "note_id": "NOTE-0001",
+            "synthetic": true,
+            "note_type": "general_consultation",
+            "distance": 0.5832566022872925
+          },
+          "texto": "Paciente de 70 años en control de salud. IMC 20.6 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+        },
+        {
+          "posicion": 2,
+          "id": "NOTE-0003",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "patient_id": "PAT-001",
+            "date": "2023-02-24",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "synthetic": true,
+            "specialty": "Nutrición",
+            "note_type": "nutrition",
+            "note_id": "NOTE-0003",
+            "distance": 0.5898352861404419
+          },
+          "texto": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+        },
+        {
+          "posicion": 3,
+          "id": "NOTE-0002",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "note_type": "laboratory",
+            "synthetic": true,
+            "patient_id": "PAT-001",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "date": "2022-09-12",
+            "note_id": "NOTE-0002",
+            "specialty": "Laboratorio",
+            "distance": 0.6172755360603333
+          },
+          "texto": "Glucemia en ayunas: 98 mg/dL. HbA1c: 5.0 %. Resultados registrados para revisión médica."
+        },
+        {
+          "posicion": 4,
+          "id": "NOTE-0006",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_id": "NOTE-0006",
+            "synthetic": true,
+            "patient_id": "PAT-001",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_type": "medical_history",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "date": "2024-08-16",
+            "specialty": "Clínica médica",
+            "distance": 0.624131441116333
+          },
+          "texto": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+        },
+        {
+          "posicion": 5,
+          "id": "NOTE-0005",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "patient_id": "PAT-001",
+            "note_type": "follow_up",
+            "note_id": "NOTE-0005",
+            "specialty": "Clínica médica",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "synthetic": true,
+            "date": "2024-03-01",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.6360611915588379
+          },
+          "texto": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+        },
+        {
+          "posicion": 6,
+          "id": "NOTE-0004",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_id": "NOTE-0004",
+            "synthetic": true,
+            "note_type": "other_consultation",
+            "patient_id": "PAT-001",
+            "date": "2023-09-08",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "specialty": "Traumatología",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.6546148061752319
+          },
+          "texto": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 6
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RC03",
+        "tipo": "clinico",
+        "paciente_id": "PAT-001",
+        "pregunta": "¿Tiene hipertensión previa?",
+        "notas_relevantes": []
+      },
+      "referencias_resueltas": [],
+      "segundos_k_max": 0.0611,
+      "aislamiento_paciente": true,
+      "sin_referencias": true,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "NOTE-0001",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "specialty": "Clínica médica",
+            "synthetic": true,
+            "note_id": "NOTE-0001",
+            "patient_id": "PAT-001",
+            "note_type": "general_consultation",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "date": "2022-03-22",
+            "distance": 0.4846293330192566
+          },
+          "texto": "Paciente de 70 años en control de salud. IMC 20.6 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+        },
+        {
+          "posicion": 2,
+          "id": "NOTE-0002",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_id": "NOTE-0002",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "date": "2022-09-12",
+            "patient_id": "PAT-001",
+            "synthetic": true,
+            "specialty": "Laboratorio",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_type": "laboratory",
+            "distance": 0.5041203498840332
+          },
+          "texto": "Glucemia en ayunas: 98 mg/dL. HbA1c: 5.0 %. Resultados registrados para revisión médica."
+        },
+        {
+          "posicion": 3,
+          "id": "NOTE-0006",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_id": "NOTE-0006",
+            "patient_id": "PAT-001",
+            "synthetic": true,
+            "note_type": "medical_history",
+            "specialty": "Clínica médica",
+            "date": "2024-08-16",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.5071603655815125
+          },
+          "texto": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+        },
+        {
+          "posicion": 4,
+          "id": "NOTE-0005",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "synthetic": true,
+            "specialty": "Clínica médica",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_type": "follow_up",
+            "date": "2024-03-01",
+            "note_id": "NOTE-0005",
+            "patient_id": "PAT-001",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.5285232067108154
+          },
+          "texto": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+        },
+        {
+          "posicion": 5,
+          "id": "NOTE-0003",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_type": "nutrition",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "date": "2023-02-24",
+            "note_id": "NOTE-0003",
+            "synthetic": true,
+            "patient_id": "PAT-001",
+            "specialty": "Nutrición",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.5325909852981567
+          },
+          "texto": "Refiere consumo frecuente de bebidas azucaradas. Realiza actividad física regularmente."
+        },
+        {
+          "posicion": 6,
+          "id": "NOTE-0004",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "patient_id": "PAT-001",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "synthetic": true,
+            "specialty": "Traumatología",
+            "date": "2023-09-08",
+            "note_id": "NOTE-0004",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "note_type": "other_consultation",
+            "distance": 0.5635892152786255
+          },
+          "texto": "Dolor de hombro tras esfuerzo doméstico. Consulta sin relación metabólica documentada."
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 6
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RC04",
+        "tipo": "clinico",
+        "paciente_id": "PAT-002",
+        "pregunta": "¿Cuáles son los valores registrados de glucemia en ayunas y HbA1c?",
+        "notas_relevantes": [
+          "NOTE-0008"
+        ]
+      },
+      "referencias_resueltas": [
+        "NOTE-0008"
+      ],
+      "segundos_k_max": 0.1087,
+      "aislamiento_paciente": true,
+      "sin_referencias": false,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "NOTE-0008",
+          "relevante_etiquetado": true,
+          "metadata": {
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "patient_id": "PAT-002",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "specialty": "Laboratorio",
+            "date": "2022-07-23",
+            "note_type": "laboratory",
+            "note_id": "NOTE-0008",
+            "synthetic": true,
+            "distance": 0.23438358306884766
+          },
+          "texto": "Glucemia en ayunas: 82 mg/dL. HbA1c: 5.2 %. Resultados registrados para revisión médica."
+        },
+        {
+          "posicion": 2,
+          "id": "NOTE-0007",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_type": "general_consultation",
+            "patient_id": "PAT-002",
+            "note_id": "NOTE-0007",
+            "specialty": "Clínica médica",
+            "date": "2022-01-29",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "synthetic": true,
+            "distance": 0.5283703804016113
+          },
+          "texto": "Paciente de 31 años en control de salud. IMC 20.5 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+        },
+        {
+          "posicion": 3,
+          "id": "NOTE-0011",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "patient_id": "PAT-002",
+            "note_type": "follow_up",
+            "note_id": "NOTE-0011",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "synthetic": true,
+            "date": "2024-01-11",
+            "specialty": "Clínica médica",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.5544376969337463
+          },
+          "texto": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+        },
+        {
+          "posicion": 4,
+          "id": "NOTE-0012",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "patient_id": "PAT-002",
+            "note_id": "NOTE-0012",
+            "specialty": "Clínica médica",
+            "note_type": "medical_history",
+            "synthetic": true,
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "date": "2024-07-13",
+            "distance": 0.5896199941635132
+          },
+          "texto": "Refiere antecedente de rinitis estacional. No se documenta tratamiento hipoglucemiante en esta nota."
+        },
+        {
+          "posicion": 5,
+          "id": "NOTE-0009",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "synthetic": true,
+            "patient_id": "PAT-002",
+            "note_type": "nutrition",
+            "note_id": "NOTE-0009",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "specialty": "Nutrición",
+            "date": "2023-01-15",
+            "distance": 0.6029088497161865
+          },
+          "texto": "Refiere alimentación variada con verduras y legumbres. Realiza caminatas tres veces por semana."
+        },
+        {
+          "posicion": 6,
+          "id": "NOTE-0010",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "patient_id": "PAT-002",
+            "note_id": "NOTE-0010",
+            "synthetic": true,
+            "specialty": "Traumatología",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "note_type": "other_consultation",
+            "date": "2023-07-08",
+            "distance": 0.6223610639572144
+          },
+          "texto": "Dolor lumbar posterior a jornada laboral. Consulta sin relación metabólica documentada."
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 6
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RC05",
+        "tipo": "clinico",
+        "paciente_id": "PAT-003",
+        "pregunta": "¿Realiza actividad física regularmente?",
+        "notas_relevantes": [
+          "NOTE-0015"
+        ]
+      },
+      "referencias_resueltas": [
+        "NOTE-0015"
+      ],
+      "segundos_k_max": 0.0666,
+      "aislamiento_paciente": true,
+      "sin_referencias": false,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "NOTE-0015",
+          "relevante_etiquetado": true,
+          "metadata": {
+            "specialty": "Nutrición",
+            "synthetic": true,
+            "note_id": "NOTE-0015",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "note_type": "nutrition",
+            "date": "2023-03-01",
+            "patient_id": "PAT-003",
+            "distance": 0.44496607780456543
+          },
+          "texto": "Refiere alimentación variada con verduras y legumbres. Refiere escasa actividad física."
+        },
+        {
+          "posicion": 2,
+          "id": "NOTE-0013",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "note_type": "general_consultation",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "patient_id": "PAT-003",
+            "specialty": "Clínica médica",
+            "synthetic": true,
+            "date": "2022-02-14",
+            "note_id": "NOTE-0013",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "distance": 0.5104568004608154
+          },
+          "texto": "Paciente de 47 años en control de salud. IMC 24.0 kg/m². No refiere antecedentes familiares conocidos de diabetes. Se solicita control metabólico."
+        },
+        {
+          "posicion": 3,
+          "id": "NOTE-0016",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "specialty": "Traumatología",
+            "synthetic": true,
+            "patient_id": "PAT-003",
+            "note_type": "other_consultation",
+            "note_id": "NOTE-0016",
+            "date": "2023-08-14",
+            "distance": 0.5427831411361694
+          },
+          "texto": "Molestia de rodilla al subir escaleras. Consulta sin relación metabólica documentada."
+        },
+        {
+          "posicion": 4,
+          "id": "NOTE-0014",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "date": "2022-08-15",
+            "synthetic": true,
+            "note_type": "laboratory",
+            "patient_id": "PAT-003",
+            "specialty": "Laboratorio",
+            "note_id": "NOTE-0014",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "distance": 0.5459684133529663
+          },
+          "texto": "Glucemia en ayunas: 75 mg/dL. HbA1c: 5.3 %. Resultados registrados para revisión médica."
+        },
+        {
+          "posicion": 5,
+          "id": "NOTE-0017",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "specialty": "Clínica médica",
+            "note_type": "follow_up",
+            "date": "2024-02-03",
+            "note_id": "NOTE-0017",
+            "synthetic": true,
+            "patient_id": "PAT-003",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "distance": 0.5584911704063416
+          },
+          "texto": "Control de rutina. Sin diagnóstico de diabetes documentado en esta consulta."
+        },
+        {
+          "posicion": 6,
+          "id": "NOTE-0018",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "synthetic": true,
+            "specialty": "Clínica médica",
+            "note_id": "NOTE-0018",
+            "source_file": "C:/Users/agust/Desktop/Proyecto 2027/DUIA/Modulo 6/TP/datos/notas/synthetic_clinical_notes.json",
+            "corpus_id": "11f6be71989d54a3d2e10d27d90b6b46bfc76951568aee97d4ea49d192848611",
+            "patient_id": "PAT-003",
+            "date": "2024-07-31",
+            "note_type": "medical_history",
+            "distance": 0.6078855991363525
+          },
+          "texto": "No aporta listado actualizado de medicación. No se documenta tratamiento hipoglucemiante en esta nota."
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.1,
+          "recall": 1.0,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 6
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RC06",
+        "tipo": "clinico",
+        "paciente_id": "TEST-SIN-HIST-001",
+        "pregunta": "¿Tiene antecedentes familiares de diabetes?",
+        "notas_relevantes": [],
+        "esperar_vacio": true
+      },
+      "referencias_resueltas": [],
+      "segundos_k_max": 0.0011,
+      "aislamiento_paciente": true,
+      "sin_referencias": true,
+      "retorno_vacio": true,
+      "cumple_retorno_vacio": true,
+      "recuperados": [],
+      "metricas": {
+        "1": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 0
+        },
+        "3": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 0
+        },
+        "4": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 0
+        },
+        "5": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 0
+        },
+        "10": {
+          "precision": 0.0,
+          "recall": null,
+          "reciprocal_rank": null,
+          "aciertos": 0,
+          "recuperados": 0
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RD01",
+        "tipo": "documental",
+        "pregunta": "Según el protocolo argentino de una página, ¿a partir de qué edad se solicita glucemia en ayunas a todos los adultos?",
+        "pasajes_relevantes": [
+          "Todos los adultos a partir de los 45 años."
+        ],
+        "fuente_referencia": "diabetes-clinical-pathway-argentina.pdf, página 1"
+      },
+      "referencias_resueltas": [
+        "d56b4c1f28f82bd3c7389feccd7164341c770fbf4c4de5f7f8af8ebe7655f4a2"
+      ],
+      "segundos_k_max": 0.1357,
+      "aislamiento_paciente": null,
+      "sin_referencias": false,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "17b470a0c7648b9a6622ad9100f5a165866e5077338c85b55713e00ac482528f",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 16,
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "16\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\n        \nSe sugiere realizar glucemia plasmática en ayunas para mejorar la detección de \ndiabetes mellitus tipo 2 (DM2):\n• en población general a partir de los 45 años,\n• en menores de 45 años que presenten al menos 1 factor de riesgo.\n \nSi el resultado es normal, repetir cada 3 a 5 años o más frecuentemente según \ncriterio médico.\nComentario R1\nEl riesgo promedio de desarrollar DM2 aumenta un 0,7% por año en las personas \ncon niveles normales de glucemia y un 5 al 10% por año en las que presentan gluce-\nmia alterada en ayunas (GAA) o tolerancia a la glucosa alterada (TGA) -prediabetes-. \nAquellas con GAA y TGA simultáneamente, presentan el doble de probabilidades de \ndesarrollar DM2, respecto a tener una sola de dichas condiciones. En 3 a 5 años, al-\nrededor del 25% de las personas con prediabetes evolucionan a DM2, el 25% retorna"
+        },
+        {
+          "posicion": 2,
+          "id": "d56b4c1f28f82bd3c7389feccd7164341c770fbf4c4de5f7f8af8ebe7655f4a2",
+          "relevante_etiquetado": true,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 1,
+            "source": "diabetes-clinical-pathway-argentina.pdf"
+          },
+          "texto": "> Diabetes Mellitus tipo 2\nDiagnósticoA\nMETA: HbA1c 7%*\nSolicitar glucemia plasmática en ayunas a:\n• Todos los adultos a partir de los 45 años.\n• Adultos menores de 45 años con al menos 1 factor de riesgo*.\nDos glucemias plasmáticas en \nayunas ≥ 126 mg/dl \nUna glucemia al azar\n≥ 200 mg/dl\nDIAGNÓSTICO\nDE DIABETES\n*Considerar meta menos estricta en: episodios de hipoglucemias frecuentes/severas, complicaciones avanzadas, comorbilidades signi/f_icativas, fragilidad o expectativa \nde vida < 10 años.\nEducación para el \nautomanejo (EDAM)\nEstilo de Vida Saludable \n(EVS)\nC Factores de riesgo asociados\nToma de presión arterial • ≥ a 140/90 confirmada en 2 visitas:     diagnóstico de HTA.\nReducción del riesgo CV\n• Con enfermedad CV establecida: \n   aspirina 100mg/día y rosuvastatina 20 mg/día*.\n• Sin enfermedad CV y edad ≥ 40 años: \n   rosuvastatina 10 mg/día*.\nGlucemia plasmática al azar + síntomas de hiperglucemia.\nSolicitar PTOG75 ante Glucemia Alterada en \nAyunas (100 - 125 mg/dl)."
+        },
+        {
+          "posicion": 3,
+          "id": "be0f0e3a453f75b22cbffb03ea024df48bd12b5446e0084f0e0a4389134f7fd2",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "OPSWNMHNV200043_spa.pdf",
+            "page_number": 17
+          },
+          "texto": "Figura 1. Protocolo para el control de la glucemia en la diabetes de tipo 2*\nHACER LA PRUEBA A LOS ADULTOS con síntomas de diabetes mediante la medición de la glucemia en ayunas o en una muestra aleatoria\nHACER LA PRUEBA A LOS ADULTOS ASINTOMÁTICOS de 40 años en adelante con un IMC ≥ 25 mediante la glucemia en ayunas\nREVISAR en 3 a 5 días\nREVISAR en 2 a 3 meses\nANÁLISIS de cetonas en orina\nSi NO se alcanza \nel objetivo\nAusencia de mejoría Mejoría\nCONTINUAR \nel tratamiento\nCetonas en orina ≥ 2+ Cetonas en orina < 2+\nAsesoramiento sobre alimentación y actividad física, y \nadhesión a los medicamentos en todas las consultas\nGlucemia en ayunas ≥ 7 mmol/l (126 mg/dl) y < 18 mmol/l \n(325 mg/dl) o glucemia aleatoria ≥ 11,1 mmol/l (200 mg/dl) \nSI SON ASINTOMÁTICOS, repetir la prueba en un día posterior\nSI no se alcanza el objetivo, \nINICIAR METFORMINA EN DOSIS \nDE 500 mg una vez al día\nSI SON SINTOMÁTICOS y tienen \nglucemia en ayunas ≥ 15 mmol/l \n(270 mg/dl)"
+        },
+        {
+          "posicion": 4,
+          "id": "384a26751a136d43adfd29d2f96f2ad04fb115084d9271fabbba5e4ff267160b",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "page_number": 200,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7"
+          },
+          "texto": "200\nSoF 3. Debería usarse glucemia plasmática en ayunas para diagnosticar diabetes tipo 2 en adultos?\nPoblación: adultos\nConfiguración: población general\nPrueba (Test): Glucemia plasmática en ayunas (GPA)  Valor de corte: 126 mg/dl\nPrueba de referencia: Prueba tolerancia oral a la glucosa (PTOG75) | Valor de corte: 200 mg/dl\nSensibilidad agrupada: 0,56 (IC95%  0,36 a 0,73) | Especificidad agrupada: 0,97 (IC95% 0,91 a 0,99)\nResultado de la prueba Número de  resultados por 1.000 pacientes testeados (IC95%) Número de participantes \n(Estudios) \nCerteza \nPrevalencia 8,8%2\nVisto típicamente en 35 a 49 \naños \nPrevalencia 18,6%2 \nVisto típicamente en 50 a 64 \naños \nPrevalencia 21,1%2 \nVisto típicamente en 65 \ny más años \nVerdaderos positivos 49 (32 a 64) 104 (67 a 136) 118 (76 a 154) 1.765\n(9)1\n⨁⨁⨁◯\nMODERADA a\nFalsos negativos 39 (24 a 56) 82 (50 a 119) 93 (57 a 135)\nVerdaderos negativos 885 (830 a 903) 790 (741 a 806) 765 (718 a 781) 15.050\n(9)1\n⨁⨁⨁◯\nMODERADA a"
+        },
+        {
+          "posicion": 5,
+          "id": "ac9ee2550d5ccad1c19478b5d4b05187b69dca61a8998401d0b01f3a843779c6",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "page_number": 17
+          },
+          "texto": "• Glucemia alterada en ayunas (GAA: 110 a 125 mg/dl sin factores de riesgo \no 100 a 125 mg/dl con factores de riesgo para DM2): solicitar PTOG75 de \nforma preferencial o GPA periódicas.\n• GPA igual o mayor de 126 mg/dl: repetir GPA. \n• Glucemias discordantes (una GAA y una glucemia normal): solicitar PTOG75 \nde forma preferencial o GPA periódicas.\n• Glucemias discordantes (una determinación de GPA igual o mayor a 126 mg/\ndl y una GPA normal): repetir GPA o bien PTOG75. \n \nMarco GRADE-EtD R3\nConclusión del panel: el panel acordó con la valoración de la evidencia realizada y \nconsideró que los beneficios de la confirmación diagnóstica superan a los riesgos. \nConsiderando los criterios diagnósticos, la GPA sería preferida ante glucemia igual\n2\n \nCondicional \nCalidad de evidencia \nmoderada\n \nFuerte \nCalidad de evidencia \nmoderada\n3 *\nen \ncontra"
+        },
+        {
+          "posicion": 6,
+          "id": "67440f7b22ff8d56e6a9eaaed24909007d745de4a89078fbca0c093211c799c9",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "OPSWNMHNV200043_spa.pdf",
+            "page_number": 19,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7"
+          },
+          "texto": "CONTINUAR con \ngliclazida, dieta y \nactividad física\nSi no se alcanza el \nobjetivo, REMITIR a un \nnivel de atención de \nsalud superior\nHACER LA PRUEBA A LAS PERSONAS ADULTAS con síntomas de diabetes \nmediante la medición de la glucemia en ayunas o en una muestra aleatoria\nHacer una prueba a las personas adultas de 40 años en adelante con \nun IMC > 25 mediante la glucemia en ayunas • Medir la presión arterial en cada consulta \nprogramada y revisar la medicación según lo \nestablecido en el protocolo de hipertensión.\n• REMITIR al paciente a una exploración de la \nretina con dilatación pupilar en el momento \ndel diagnóstico y luego cada dos años, o bien \nsegún la recomendación del oftalmólogo.\n• Examinar los pies para detectar posibles \núlceras en cada consulta. REMITIR al paciente a \nun nivel de atención de salud superior si hay \nalguna úlcera.\n• Evaluar el riesgo de amputación de \nextremidades inferiores una vez al año (pulso \nen los pies, neuropatía sensitiva mediante"
+        },
+        {
+          "posicion": 7,
+          "id": "4474231d3e42c863723234d19b5be01e63bea02619b953366cc301d00bcd5ff3",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 188,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "delización (Markov) estimó que los beneficios del control glucémico según \nmetas de HbA1c de 7,5% (partiendo de 8,5%) son marcados a edades tempra-\nnas (45 años) y bajos en adultos mayores. La carga del tratamiento antidia-\nbético (particularmente con insulina) puede invalidar el beneficio del esfuer-\nzo de ajustarse a la meta personalizada particularmente en adultos mayores."
+        },
+        {
+          "posicion": 8,
+          "id": "dec0196cadf16097020e30333876c06263436a1543b40f028ea809698a9c68b5",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "OPSWNMHNV200043_spa.pdf",
+            "page_number": 19
+          },
+          "texto": "Glucemia en ayunas aleatoria \n>18 mmol/l (325 mg/dl)\nANÁLISIS de cetonas en orina\nSi las cetonas \nson ≥ 2+\nSi las cetonas \nson < 2+\nREVISAR en 3 a 5 días\nREVISAR en 2 a 3 meses\nAusencia de \nmejoría\nMejoría\nINICIAR gliclazida en \ndosis de 80 mg dos \nveces al día y \nasesoramiento sobre \nmodiﬁcación de la \nalimentación, \nactividad física y \ncumplimiento \nterapéutico \nREVISAR EN 3 MESES\nSi no se alcanza el objetivo, \nINICIAR METFORMINA en dosis \nde 500 mg una vez al día. \nAsesoramiento sobre \nalimentación y actividad física, y \nevaluación del cumplimiento con \nel tratamiento en TODAS las \nconsultas\nREVISAR EN 3 MESES\nSi no se alcanza el objetivo, \naumentar la dosis a 1000 mg una \nvez al día \nREVISAR EN 3 MESES\nSi no se alcanza el objetivo, \naumentar la dosis a 1000 mg dos \nveces al día\nREVISAR EN 3 MESES\nSi no se alcanza el objetivo, \nAGREGAR gliclazida en dosis de 80 \nmg una vez al día. Asesoramiento \nsobre la hipoglucemia en todas las \nconsultas posteriores.\nREVISAR EN 3 MESES"
+        },
+        {
+          "posicion": 9,
+          "id": "542acfddadb578b69945851f756a5088b40c176d1cd384a8db24c6605ac68f4e",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 22
+          },
+          "texto": "• bajo consumo de sodio (5g de sal por día, equivalentes a 2000 mg de sodio), \n• consumo de agua segura (ocho vasos diarios).\nComentario\nVer los 10 mensajes, con sus contenidos explicativos en las “Guías Alimentarias \npara la Población Argentina” (GAPA)[15].\n \nCondicional \nCalidad de evidencia \nmoderada\n6 *\nEn personas con tolerancia a la glucosa alterada o glucemia alterada en ayunas \nque ya implementan un programa intensivo de estilo de vida saludable pero que \ncontinúan deteriorando sus valores glucémicos en los siguientes 3 a 6 meses, \no bien, en quienes no adhieren a su adopción (negativa, accesibilidad, otros) se \nsugiere considerar el inicio con metformina 500 a 1700 mg por día, para reducir la \nincidencia de desarrollo de DM2, salvo contraindicaciones a este medicamento.\nComentario R6\nEl programa intensivo de estilo de vida saludable reduce con mayor eficacia el de-\nsarrollo de DM2 que la prescripción farmacológica y genera beneficios en otros as-"
+        },
+        {
+          "posicion": 10,
+          "id": "693e493d0018adb74697ecf4153b5ad16b32616d7824a5faee2456e634c9307a",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 8,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "actividad física insuficiente, hipertensión arterial, dislipemia, entre otros[1,2]. \nTodo esto sumado a su lenta aparición conduce a un mayor riesgo cardio-\nvascular, desarrollo de complicaciones micro y macrovasculares, deterioro \nde la calidad de vida y muerte prematura[3].\nSegún la IDF, en el 2019 fallecieron en el mundo 4.2 millones de personas de \n20 a 79 años como consecuencia de la diabetes y sus complicaciones[4]. En \nArgentina, anualmente se registran alrededor de 9.000  muertes vinculadas \na diabetes y el 72,4% de las mismas ocurren entre los 55 y 84 años[5]. \nSegún datos de la 4ta Encuesta Nacional de Factores de Riesgo (ENFR, \n2018), la prevalencia de glucemia elevada o diabetes por autorreporte en la \npoblación adulta  aumentó de 9,8% a 12,7% respecto de la edición anterior.\nEste aumento significativo está en consonancia con el marcado crecimiento \ndel exceso de peso, uno de los principales factores de riesgo para desarro-"
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "aciertos": 0,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "aciertos": 1,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "aciertos": 1,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "aciertos": 1,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.5,
+          "aciertos": 1,
+          "recuperados": 10
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RD02",
+        "tipo": "documental",
+        "pregunta": "Según HEARTS-D de OPS, ¿cuáles son los factores de riesgo de diabetes tipo 2?",
+        "pasajes_relevantes": [
+          "Tener un familiar de primer grado con diabetes."
+        ],
+        "fuente_referencia": "OPSWNMHNV200043_spa.pdf, página 10"
+      },
+      "referencias_resueltas": [
+        "767265873beeb8acdaa3be058731fe6a966dee5061a3e23e11534d4da607acc4"
+      ],
+      "segundos_k_max": 0.1137,
+      "aislamiento_paciente": null,
+      "sin_referencias": false,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "658502e84f172274004cdd790a3397c1bb6fcc798211a11e9b1def94db57065e",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "OPSWNMHNV200043_spa.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 26
+          },
+          "texto": "sobrevivido un episodio de enfermedad cardiovascular y no tengan antecedentes \nhemorrágicos importantes.\nFactores de riesgo de \nenfermedades cardiovasculares \n• Duración de la diabetes.\n• Antecedentes familiares \nde enfermedades \ncardiovasculares.\n• Sobrepeso y obesidad.\n• Enfermedad renal crónica.\n• Hipertensión.\n• Dislipidemia.\n• Tabaquismo.\n• Un episodio previo de \nenfermedad cardiovascular.\n26\nHEARTS – D  Diagnóstico y manejo de la diabetes de tipo 2"
+        },
+        {
+          "posicion": 2,
+          "id": "668e697a4cbef11d5a2428d59c8db6fbfb95517e9099acd7f9a5d8a3edbe37de",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 22,
+            "source": "OPSWNMHNV200043_spa.pdf"
+          },
+          "texto": "examen de:\nFactores de riesgo de retinopatía diabética\n• Duración de la diabetes.\n• Control deficiente de la glucemia. \n• Hipertensión.\n• Nefropatía diabética.\n• Dislipidemia.\n22\nHEARTS – D  Diagnóstico y manejo de la diabetes de tipo 2"
+        },
+        {
+          "posicion": 3,
+          "id": "767265873beeb8acdaa3be058731fe6a966dee5061a3e23e11534d4da607acc4",
+          "relevante_etiquetado": true,
+          "metadata": {
+            "page_number": 10,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "OPSWNMHNV200043_spa.pdf"
+          },
+          "texto": "Factores de riesgo de la diabetes de tipo 2\n• Sobrepeso u obesidad.\n• Inactividad física.\n• Edad.\n• Tener un familiar de primer grado con diabetes.\n• Antecedentes de diabetes gestacional.\n• Enfermedades cardiovasculares y sus factores de riesgo.\n• Origen étnico (del Asia meridional, afrocaribeño, hispanoamericano).\nEl tipo más común de diabetes mellitus es la diabetes de tipo 2. La mayoría \nde las personas con diabetes de tipo 2 tienen sobrepeso u obesidad, lo cual \nocasiona o agrava la resistencia a la insulina. Muchas de las personas con \ndiabetes mellitus que no son obesas según los criterios del índice de masa \ncorporal (IMC) tienen una proporción mayor de grasa corporal distribuida \npredominantemente en la zona abdominal, lo que indica adiposidad visceral, en \ncomparación con las personas sin diabetes.\nNo obstante, en algunos grupos poblacionales, como los asiáticos, la disfunción \nde las células beta parece ser una característica más prominente que en los grupos"
+        },
+        {
+          "posicion": 4,
+          "id": "93ff4f6e4e8301c6683a4181c333d175ff40deec49b6c4eeb6f6107c2624e8b6",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 140,
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7"
+          },
+          "texto": "140\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nInterpretación:\nSumando el puntaje, se puede estimar el riesgo de desarrollar DM2 en los \nsiguientes 10 años:\n• Menos de 7 puntos: muy bajo riesgo (1%) \n• 7 a 11 puntos: bajo riesgo (4%)\n• 12 a 14 puntos: riesgo moderado (17%)\n• 15 a 20 puntos: alto riesgo (33%)\n• 21 a 26 puntos: muy alto riesgo (50%)\nPunto de corte sugerido para solicitar la determinación de glucemia: \n12 puntos.\nFactores de riesgo para desarrollar DM2\nEdad a partir de los 45 años.\nDiabetes gestacional o macrosomía fetal.\nHbA1c  5,7 a 6,4%, tolerancia a la glucosa alterada (TGA) o glucemia en ayunas alterada (GAA).\nSobrepeso (IMC igual o mayor a 25 kg/m2) u obesidad (IMC igual o mayor a 30 kg/m2).\nAntecedente familiar de diabetes (primer grado).\nEstilo de vida insuficientemente activo y/o sedentario.\nECV establecida\nHipertensión arterial.\nDislipidemia (colesterol HDL < 35 mg/dl y/o TG>250 mg/dl)."
+        },
+        {
+          "posicion": 5,
+          "id": "7aedc4f7c83a5a099c5b5249913ea7bf4aa3b23987d0622f4e4f31bfcb67f13f",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 191,
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "191\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nde personas con enfermedades crónicas se utilizó para analizar el contenido \ny organizar los hallazgos. Se identificaron nueve factores, incluidos la articu-\nlación con los recursos comunitarios, el sistema de atención para pacientes \ndiabéticos, la continuidad de los cuidados, el automanejo, el apoyo de los \nproveedores, el sistema de derivación, la interacción paciente-proveedor, la \nmayor competencia de los proveedores de atención médica y el apoyo fami-\nliar. Se observó que el vínculo con los recursos disponibles en su comunidad \nera un factor importante para alentar a las personas con diabetes a cuidar \nsu enfermedad, mientras que las limitaciones de acceso al sistema de sa-\nlud, los costos del tratamiento, la falta de información y el tiempo de espera, \nconstituían una barrera. En relación a la continuidad de la atención se identifi-"
+        },
+        {
+          "posicion": 6,
+          "id": "b53d189c6e1ec1adbfb52a0c929963eb6c0f4be71e25ea66bea4ec920e962273",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "OPSWNMHNV200043_spa.pdf",
+            "page_number": 8,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7"
+          },
+          "texto": "Diagnóstico y manejo de la \ndiabetes de tipo 2\nUn componente del paquete técnico HEARTS para el manejo \nde las enfermedades cardiovasculares en la atención \nprimaria de salud\nEl presente módulo Diagnóstico y manejo de la diabetes de tipo 2 se basa en la \norientación de la Organización Mundial de la Salud (OMS) relativa al diagnóstico, la \nclasificación y el tratamiento de la diabetes. Está en consonancia con el conjunto \nde intervenciones esenciales contra las enfermedades no transmisibles definido \npor la OMS y conocido como PEN por su sigla en inglés. Puede usarse de manera \nindependiente o en conjunto con el paquete técnico HEARTS elaborado para \nmejorar la salud cardiovascular.\nLos destinatarios pueden variar en función del contexto, los sistemas de salud \nexistentes y las prioridades nacionales. \nLos profesionales que encontrarán de mayor utilidad estos módulos son:\n• A nivel nacional. Formuladores de políticas públicas para las enfermedades"
+        },
+        {
+          "posicion": 7,
+          "id": "0d87a4d314e30e60ec66be9a90e72c7e4136100908c44280d212a163a32b9f26",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "OPSWNMHNV200043_spa.pdf",
+            "page_number": 23,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7"
+          },
+          "texto": "enfermedad renal crónica]).Se basa en la creatinina sérica, la edad, el sexo y la raza. . \nFactores de riesgo de nefropatía diabética \n• Control deficiente de la glucemia.\n• Hipertensión arterial.\n• Propensión genética.\n23\nHEARTS – D  Diagnóstico y manejo de la diabetes de tipo 2"
+        },
+        {
+          "posicion": 8,
+          "id": "2f0e4f422c4d12a5a6a45ee4563a26c6de375eb100c33e007751a6b0e53e5201",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "page_number": 29
+          },
+          "texto": "29\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nLa prevención y el control de las complicaciones de la DM2 muy probable-\nmente dependan tanto del control glucémico como del control de los facto-\nres de riesgo cardiovascular (FRCV). La HbA1c es una variable clínica cuya \nelevación sostenida se relaciona principalmente con el desarrollo de las \ncomplicaciones microvasculares (retinopatía, nefropatía y neuropatía). En \ncambio, la prevención de las complicaciones macrovasculares se relaciona \ncon el buen control glucémico y de los FRCV concomitantes (hipertensión \narterial, dislipemia, obesidad, tabaquismo y sedentarismo). Para definir la \nmeta de HbA1c es necesario contemplar el balance entre beneficios y ries-\ngos, según: edad, años de evolución de la DM2, presencia de complicacio-\nnes y comorbilidades, riesgo de hipoglucemias y expectativa de vida, entre"
+        },
+        {
+          "posicion": 9,
+          "id": "0685a712077cf5ce9dadca8aae81ee67322e63a647954d1fbbd473eab06ff747",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 140,
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7"
+          },
+          "texto": "Estilo de vida insuficientemente activo y/o sedentario.\nECV establecida\nHipertensión arterial.\nDislipidemia (colesterol HDL < 35 mg/dl y/o TG>250 mg/dl).\nTabaquismo.\nSíndrome de ovario poliquístico.\nFactores de riesgo \npara desarrollar \nDM2"
+        },
+        {
+          "posicion": 10,
+          "id": "64f706428662071d41a3256000307644d4c657790301add62d74cbed97260c8f",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "page_number": 23
+          },
+          "texto": "23\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nLa obesidad es un factor de riesgo para desarrollar DM2 y empeora el control de \nDM2. Acorde a la GPC Nacional sobre diagnóstico y tratamiento de la obesidad, \nse recomienda[16]:\n \n• alentar a todas las personas con obesidad, especialmente a quienes presen-\ntan tolerancia a la glucosa alterada (TGA), a que intenten una reducción de \npeso, ya que todo descenso de peso trae beneficios para la salud, reduce la \nincidencia de diabetes, la glucemia en ayunas y genera beneficios en el control \nde la diabetes y otras comorbilidades asociadas (hipertensión arterial, dislipe-\nmia y otras).\nComentario\nLos beneficios guardan una relación lineal con el descenso de peso y comprenden, \nla reducción de la mortalidad global, de la mortalidad por cáncer y por diabetes. De \nforma práctica se aconseja como objetivo la reducción del 5 al 10% del peso cada 6"
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "reciprocal_rank": 0.0,
+          "aciertos": 0,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "aciertos": 1,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.25,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "aciertos": 1,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "aciertos": 1,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.1,
+          "recall": 1.0,
+          "reciprocal_rank": 0.3333333333333333,
+          "aciertos": 1,
+          "recuperados": 10
+        }
+      }
+    },
+    {
+      "entrada_y_esperado": {
+        "id": "RD03",
+        "tipo": "documental",
+        "pregunta": "¿Cómo define la guía nacional 2019 la educación diabetológica para el automanejo?",
+        "pasajes_relevantes": [
+          "Proceso continuo de adquisición de conocimientos, habilidades y cambios"
+        ],
+        "fuente_referencia": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf, página 5"
+      },
+      "referencias_resueltas": [
+        "09231a13703be4ba5d185c90e9f9d33474752cc4b4d1c45bc943f742dc18efaf",
+        "5694d7d5c4779ecc5b1da01156ce01274f3b6ed96a11317d167e2ce13b0b7e14"
+      ],
+      "segundos_k_max": 0.0925,
+      "aislamiento_paciente": null,
+      "sin_referencias": false,
+      "retorno_vacio": false,
+      "cumple_retorno_vacio": null,
+      "recuperados": [
+        {
+          "posicion": 1,
+          "id": "5694d7d5c4779ecc5b1da01156ce01274f3b6ed96a11317d167e2ce13b0b7e14",
+          "relevante_etiquetado": true,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 25
+          },
+          "texto": "25\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nLa Educación Diabetológica para el Automanejo (EDAM) promueve la par-\nticipación activa de la persona con diabetes mellitus en el control y trata-\nmiento de la enfermedad. Se caracteriza por ser un proceso continuo de \nadquisición de conocimientos, habilidades y cambios de actitud para el au-\ntomanejo de la enfermedad en el marco de un currículum estructurado. Im-\nplementa un estilo motivacional con el fin de lograr una colaboración activa \nde la persona, facilitar la toma de decisiones compartidas, prevenir y tratar \ncomplicaciones (ej; hipoglucemias), para así mejorar su estado de salud ge-\nneral y reducir la mortalidad.\nEducación Diabetológica para el \nAutomanejo (EDAM)\n25"
+        },
+        {
+          "posicion": 2,
+          "id": "460806294a4bbb02480ce16f064871d4696f20137ba2569db080b6683b46bb71",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "page_number": 26
+          },
+          "texto": "26\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\n \nFuerte \nCalidad de evidencia \nmoderada\n7 *\nSe recomienda que todas las personas con DM2 reciban educación diabetológica \npara el automanejo (EDAM) con una duración de 10 a 12 hs, preferentemente den-\ntro del primer año del diagnóstico, de modo individual o grupal (o combinaciones), \na cargo de un equipo de salud capacitado, para mejorar el control glucémico, redu-\ncir las complicaciones y la mortalidad. Considerar la participación de los cuidado-\nres, cuando las condiciones de salud de la persona así lo requieran.\nMarco GRADE-EtD R7 \nConclusión del panel: el panel acordó con la valoración de la evidencia realizada y \nconsideró que la EDAM es un pilar fundamental del tratamiento de la DM2, priorizó \nlos beneficios por sobre los costos y acordó que la mayoría de las personas que-"
+        },
+        {
+          "posicion": 3,
+          "id": "f2d45fb83c3e1480a12bbea3370605bcde9b7bc1f38c7a575838cf1c29207292",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 188
+          },
+          "texto": "188\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\n• Impacto de la enfermedad en la vida diaria\n• Experiencias de apoyo al automanejo\n \nAutomanejo como “diabetes en la vida diaria”: La mayoría de los participan-\ntes no experimentaron su desempeño desde el diagnóstico de DM2 como \n\"autogestión\", más bien, sintieron que lidiaban con su vida diaria como antes, \nal igual que cualquier otra persona con o sin DM2. Dado que no experimenta-\nron con frecuencia problemas relacionados con el mal control glucémico, no \nconsideraron que tenían que controlar su enfermedad activamente. \"Simple-\nmente\" hicieron ajustes y compromisos con respecto a sus hábitos y rutinas. \nAutomanejo activo: Los participantes refirieron que era necesario un auto-\nmanejo activo cuando la glucemia estaba mal controlada, y en ocasiones te-\nnían  que tomar conductas activas para prevenir complicaciones. Se observó"
+        },
+        {
+          "posicion": 4,
+          "id": "00feb27beb698e4b9da476388d3086ad51a6754b5087eb302f86bfa26be45b61",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 69,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "69\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nEducación Diabetológica (EDAM) \nCanadá recomienda EDAM dirigida a aumentar el autocuidado lo cual inclu-\nye, pautas para el manejo de la diabetes, uso de técnicas cognitivo conduc-\ntuales  (ej. resolución de problemas, fijación de metas y objetivos), y automo-\nnitoreo de parámetros de salud (ej. AMG)[27]. Propone intervenciones que \naumenten la participación de los pacientes y su colaboración con el proceso \nde toma de decisiones, ofrecidas en pequeños grupos o de manera indivi-\ndual[27].  \nColombia menciona como punto de buena práctica que todo paciente con \nDM2 ingrese a un programa EDAM continuo para modificación del estilo de \nvida, alcance los objetivos terapéuticos y prevenga las complicaciones de la \nDM2[20]. El equipo debería estar liderado por un profesional de la salud cer-\ntificado en educación diabetológica, con el apoyo de profesionales en otras"
+        },
+        {
+          "posicion": 5,
+          "id": "3a750fe2f4b74f54084c017ecceb1a7d716e306edb86faf4ad3eaab329dccd6e",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 3,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "Propósito y objetivos.................................................................................................................................... 10\nMetodología......................................................................................................................................................12\n \nRecomendaciones de prevención, diagnóstico y tratamiento de la DM2..............14\nRastreo y diagnóstico...................................................................................................................................15\nPrevención........................................................................................................................................................20\nEducación Diabetológica para el Automanejo (EDAM)...................................................................25\nMetas de control glucémico......................................................................................................................29"
+        },
+        {
+          "posicion": 6,
+          "id": "0062a5e2a7782008ba92c80e06c6ce0eab97e54f74bd7cc86714867c6410a5d6",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 228
+          },
+          "texto": "228\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nTambién evidencia que los pacientes con DM2 experimentan más la necesi-\ndad de un automanejo 'activo' en las primeras etapas luego del diagnóstico. \nEn cuanto a la accesibilidad, la DNAI-ENT promueve esta intervención a tra-\nvés de incentivos económicos del Proyecto Proteger y el Programa Sumar. A \nsu vez ofrece un curso virtual de acceso libre y gratuito dirigido al equipo de \nsalud sobre educación para el automanejo de enfermedades crónicas. Sin \nembargo para el refuerzo (R8) los referentes provinciales aportaron informa-\nción sobre la accesibilidad actual a la EDAM en el país y, si bien consideran \nque es una intervención muy relevante, requiere contar con personal capaci-\ntado y tiempo protegido para su aplicación, y en algunas provincias su desa-\nrrollo es incipiente. Por ello, se priorizaron las 10 horas de EDAM iniciales por"
+        },
+        {
+          "posicion": 7,
+          "id": "8adbd23fd7b315c3fbc8868b75f7a6056994138bdf5ef84625af147e846ab2cb",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 11,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "11\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nsanitarios u otros); estudiantes de grado de todas las carreras vinculadas a \nsalud; proveedores, administradores y financiadores de servicios de salud; y \nfuncionarios de la salud pública.\nEsta guía se complementa con otras GPC y documentos de la Dirección \nNacional de Abordaje Integral de Enfermedades No Transmisibles y otros \nlineamientos del Ministerio de Salud de la Nación. Aquí se presentan \ncomo recomendaciones extrapoladas (REx):\n• Los mensajes favorecedores de una alimentación saludable acorde a \nlas Guías Alimentarias para la Población Argentina (GAPA)[15].\n• Recomendaciones de la GPC Nacional sobre Diagnóstico y Tratamiento \nde la Obesidad en adultos, ya que el manejo de la obesidad, es funda- \nmental en el tratamiento de la diabetes[16].\n• Recomendaciones de la GPC Nacional de Tratamiento de la Adicción"
+        },
+        {
+          "posicion": 8,
+          "id": "1d99dd8fa3b864381d4d08b74195c5fa14af4a06af530033c08ff16c8b0d1481",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 3
+          },
+          "texto": "3\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nContenido\nAbreviaturas generales.........................................................................................................................04\nDefiniciones..................................................................................................................................................05\nAcerca de esta guía de práctica clinica........................................................................................ 08\nFundamentación............................................................................................................................................ 08\nPropósito y objetivos.................................................................................................................................... 10"
+        },
+        {
+          "posicion": 9,
+          "id": "1cc5f0a56461f06d41ed2b812dc31dcb5c2be60b2e05616561dc594183b04c87",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf",
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "page_number": 12
+          },
+          "texto": "12\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nActualización\nEsta guía será revisada dentro de los 5 años de su realización o cuando la \nactualización de la evidencia justifique adelantar dicho proceso, acorde a \nlos estándares del Programa Nacional de Garantía de Calidad de la Atención \nMédica, en consonancia con los lineamientos Grading of Recommendations \nAssessment, Development and Evaluation (GRADE) .\nLa presente Guía se realizó mediante el mecanismo de adaptación de guías, \nque se enmarca en los estándares metodológicos del Programa Nacional \nde Garantía de Calidad de la Atención Médica y del sistema GRADE[13][14]\n[18]. \nEl equipo elaborador fue conformado por un grupo interdisciplinario de la \nDirección Nacional de Abordaje Integral de Enfermedades No Transmisibles \n(DNAI-ENT) que incluyó: expertos temáticos del Programa Nacional de Pre-"
+        },
+        {
+          "posicion": 10,
+          "id": "3fa4801ae603c352b1a089ec7c239d5e30415671e3d772282e8c22007afb1ece",
+          "relevante_etiquetado": false,
+          "metadata": {
+            "page_number": 156,
+            "corpus_id": "b5482a9887cf17ac3736c35dc9e798d41f49ce7ffa2698aa129551e7a79543e7",
+            "source": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf"
+          },
+          "texto": "156\nGuía de Práctica Clínica Nacional sobre Prevención, Diagnóstico y Tratamiento de la Diabetes Mellitus Tipo 2 (DM2) 2019\nPC de Seguimiento\nAutomonitoreo \nEn personas con DM2 en tratamiento sin insulina ¿Cuál es el beneficio/efica-\ncia de realizar automonitoreo glucémico (AMG) para alcanzar metas y evitar \ncomplicaciones?\nEn personas con DM2 en tratamiento con insulina ¿Cuál es el beneficio/efi-\ncacia  de realizar AMG  para alcanzar metas y evitar complicaciones?\n \nPC de Educación Diabetológica para el Automanejo (EDAM)\n  \nEn personas con DM2 tratadas con o sin insulina ¿cuál es la eficacia de la \nEDAM para alcanzar el control glucémico, evitar hipoglucemias, reducir com-\nplicaciones macro y microvasculares y mortalidad?  \nTabla A. 2.  Valoración de desenlaces/resultados \nDesenlaces/resultados Puntaje Nivel\nComplicaciones microvasculares (nefropatía, retinopatía, neuropatía) 9\nCrítico\nComplicaciones macrovasculares  (ACV, IAM, enfermedad arterial \nperiférica) 9"
+        }
+      ],
+      "metricas": {
+        "1": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 1
+        },
+        "3": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 3
+        },
+        "4": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 4
+        },
+        "5": {
+          "precision": 0.2,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 5
+        },
+        "10": {
+          "precision": 0.1,
+          "recall": 0.5,
+          "reciprocal_rank": 1.0,
+          "aciertos": 1,
+          "recuperados": 10
+        }
+      }
+    }
+  ],
+  "criterio": "Notas por note_id; fragmentos documentales por texto normalizado. Etiquetas documentales parciales por pasajes.",
+  "metricas_globales": {
+    "clinico": {
+      "casos": 6,
+      "casos_con_referencias_evaluados": 3,
+      "errores": 0,
+      "por_k": {
+        "1": {
+          "precision_media": 1.0,
+          "recall_medio": 1.0,
+          "mrr": 1.0
+        },
+        "3": {
+          "precision_media": 0.3333333333333333,
+          "recall_medio": 1.0,
+          "mrr": 1.0
+        },
+        "4": {
+          "precision_media": 0.25,
+          "recall_medio": 1.0,
+          "mrr": 1.0
+        },
+        "5": {
+          "precision_media": 0.2,
+          "recall_medio": 1.0,
+          "mrr": 1.0
+        },
+        "10": {
+          "precision_media": 0.1,
+          "recall_medio": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "documental": {
+      "casos": 3,
+      "casos_con_referencias_evaluados": 3,
+      "errores": 0,
+      "por_k": {
+        "1": {
+          "precision_media": 0.3333333333333333,
+          "recall_medio": 0.16666666666666666,
+          "mrr": 0.3333333333333333
+        },
+        "3": {
+          "precision_media": 0.3333333333333333,
+          "recall_medio": 0.8333333333333334,
+          "mrr": 0.6111111111111112
+        },
+        "4": {
+          "precision_media": 0.25,
+          "recall_medio": 0.8333333333333334,
+          "mrr": 0.6111111111111112
+        },
+        "5": {
+          "precision_media": 0.2,
+          "recall_medio": 0.8333333333333334,
+          "mrr": 0.6111111111111112
+        },
+        "10": {
+          "precision_media": 0.1,
+          "recall_medio": 0.8333333333333334,
+          "mrr": 0.6111111111111112
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,271 @@
+* {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f2f4ef;
+            color: #203935;
+            font: 16px/1.5 "Source Sans 3", "Segoe UI", sans-serif;
+        }
+
+        header {
+            padding: 16px max(5vw, calc((100vw - 860px)/2));
+            background: #173e37;
+            color: white;
+            font-weight: 650;
+        }
+
+        main {
+            width: min(860px, 92%);
+            margin: 34px auto 60px;
+        }
+
+        h1, h2 {
+            font-family: "Source Serif 4", Georgia, serif;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 46px);
+            margin: 0;
+        }
+
+        h2 {
+            margin: 0 0 15px;
+            font-size: 25px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 24px;
+        }
+
+        p {
+            margin: 6px 0 20px;
+            color: #466259;
+        }
+
+        section {
+            margin-top: 15px;
+            padding: clamp(18px, 3vw, 30px);
+            background: white;
+            border: 1px solid #cfdad2;
+            border-radius: 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, select {
+            display: block;
+            width: 100%;
+            margin-top: 5px;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #98aaa1;
+            color: inherit;
+            background: white;
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus,
+        button:focus-visible {
+            outline: 3px solid #66ae96;
+            outline-offset: 2px;
+        }
+
+        .wide {
+            margin-top: 16px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #1b5346;
+            color: white;
+            padding: 13px 24px;
+            border: 0;
+            border-radius: 7px;
+            font: inherit;
+            font-weight: 650;
+            margin: 20px 0 6px;
+        }
+
+        button:disabled {
+            opacity: .65;
+            cursor: wait;
+        }
+
+        #estado {
+            color: #1b5346;
+        }
+
+        #salida {
+            overflow-wrap: anywhere;
+        }
+
+        #salida h3 {
+            margin: 18px 0 6px;
+            font: 600 22px/1.25 "Source Serif 4", Georgia, serif;
+        }
+
+        #salida .resumen-clasificador {
+            font: inherit;
+            font-weight: 700;
+        }
+
+        #salida h4 {
+            margin: 14px 0 6px;
+            font-size: 16px;
+            font-weight: 650;
+        }
+
+        #salida .separador + h3 {
+            margin-top: 0;
+        }
+
+        .resumen-texto {
+            white-space: pre-wrap;
+        }
+
+        .resumen-formulario {
+            margin: 10px 0 0;
+            border: 1px solid #cfdad2;
+            border-radius: 8px;
+        }
+
+        .resumen-formulario > div {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(5.25rem, 24%);
+            gap: 12px;
+            padding: 8px 12px;
+        }
+
+        .resumen-formulario > div + div {
+            border-top: 1px solid #e1e9e3;
+        }
+
+        .resumen-formulario dt {
+            color: #466259;
+        }
+
+        .resumen-formulario dd {
+            margin: 0;
+            text-align: right;
+            font-weight: 650;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Resultados del modelo predictivo */
+
+        .metric-card {
+            background: #f2f4ef;
+            border: 1px solid #cfdad2;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #466259;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 26px;
+            font-weight: 650;
+            color: #1b5346;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .prediction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .prediction-grid .metric-value {
+            font-size: 32px;
+        }
+
+        .score-bar {
+            height: 12px;
+            background: #e1e9e3;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 16px 0;
+        }
+
+        #score-fill {
+            height: 100%;
+            width: 0%;
+            background: #1b5346;
+            transition: width 0.4s ease;
+        }
+
+        .nota-metricas {
+            font-size: 13px;
+            margin: 16px 0 0;
+            color: #466259;
+        }
+
+        .separador {
+            border: none;
+            border-top: 1px solid #cfdad2;
+            margin: 24px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    
+.actions { display:flex; flex-wrap:wrap; gap:12px; }
+.actions button { margin: 0; }
+.table-scroll { overflow-x:auto; margin-bottom:16px; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th, td { text-align:left; padding:9px; border-bottom:1px solid #cfdad2; }
+th { background:#f2f4ef; }
+.metric-value { font-variant-numeric:tabular-nums; }
+progress.score-bar { display:block; width:100%; appearance:none; border:0; }
+#score-fill { width:100%; height:12px; background:#e1e9e3; }
+progress::-webkit-progress-bar { background:#e1e9e3; }
+progress::-webkit-progress-value { background:#1b5346; }
+progress::-moz-progress-bar { background:#1b5346; }
+
+/* Navegación y dashboard */
+main { width:min(1040px,94%); }
+header { padding:20px max(3vw,calc((100vw - 1040px)/2)); font-size:20px; }
+.header-sub { display:block; font-size:13px; font-weight:400; opacity:.85; }
+.tabs { display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid #cfdad2; margin-bottom:26px; }
+.tabs button { margin:0 0 8px; background:transparent; color:#1b5346; border:1px solid #cfdad2; }
+.tabs button[aria-pressed="true"] { color:white; background:#173e37; border-color:#173e37; }
+#actualizar-evaluacion { background:white; color:#173e37; border:1px solid #98aaa1; }
+#estado-evaluacion { margin:16px 0 4px; font-weight:600; }
+#config-evaluacion { overflow-wrap:anywhere; }
+#panel-evaluacion .metric-value { font-size:clamp(19px,3vw,28px); }
+.rag-block { margin:20px 0; padding:16px; border:1px solid #cfdad2; border-radius:8px; }
+.rag-block h4 { margin:0 0 12px; }
+.rag-chart { width:100%; height:auto; display:block; font:12px "Segoe UI",sans-serif; fill:#466259; }
+.chart-grid { stroke:#dce4de; stroke-width:1; }
+.chart-line { fill:none; stroke-width:2.6; }
+.precision { --series:#20795d; }
+.recall { --series:#356da3; }
+.mrr { --series:#9b5e24; }
+.chart-line { stroke:var(--series); }
+.chart-point { fill:var(--series); }
+.chart-legend { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; font-size:13px; }
+.legend-item::before { content:""; display:inline-block; width:17px; height:3px; background:var(--series); vertical-align:middle; margin-right:6px; }
+.tsr-bar { display:block; width:100%; height:14px; margin:18px 0; accent-color:#1b5346; }
+@media(max-width:480px) { .grid { grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px; } .prediction-grid { grid-template-columns:1fr; } .rag-block { padding:8px; } .tabs button { padding:10px 12px; } th,td { padding:6px; } }

@@ -1,0 +1,221 @@
+{
+  "valores_k": [
+    1,
+    3,
+    4,
+    5,
+    10
+  ],
+  "casos": [
+    {
+      "id": "RC01",
+      "tipo": "clinico",
+      "paciente_id": "PAT-001",
+      "pregunta": "¿Tiene antecedentes familiares de diabetes?",
+      "notas_relevantes": [
+        "NOTE-0001",
+        "NOTE-0301"
+      ]
+    },
+    {
+      "id": "RC02",
+      "tipo": "clinico",
+      "paciente_id": "PAT-001",
+      "pregunta": "¿Es fumador actualmente?",
+      "notas_relevantes": [
+        "NOTE-0303"
+      ]
+    },
+    {
+      "id": "RC03",
+      "tipo": "clinico",
+      "paciente_id": "PAT-001",
+      "pregunta": "¿Tiene hipertensión previa?",
+      "notas_relevantes": [
+        "NOTE-0302"
+      ]
+    },
+    {
+      "id": "RC04",
+      "tipo": "clinico",
+      "paciente_id": "PAT-002",
+      "pregunta": "¿Cuáles son los valores registrados de glucemia en ayunas y HbA1c?",
+      "notas_relevantes": [
+        "NOTE-0008"
+      ]
+    },
+    {
+      "id": "RC05",
+      "tipo": "clinico",
+      "paciente_id": "PAT-003",
+      "pregunta": "¿Realiza actividad física regularmente?",
+      "notas_relevantes": [
+        "NOTE-0015"
+      ]
+    },
+    {
+      "id": "RC06",
+      "tipo": "clinico",
+      "paciente_id": "TEST-SIN-HIST-001",
+      "pregunta": "¿Tiene antecedentes familiares de diabetes?",
+      "notas_relevantes": [],
+      "esperar_vacio": true
+    },
+    {
+      "id": "RC07",
+      "tipo": "clinico",
+      "paciente_id": "PAT-001",
+      "pregunta": "¿Tiene un diagnóstico personal previo de diabetes tipo 2?",
+      "notas_relevantes": [
+        "NOTE-0303"
+      ]
+    },
+    {
+      "id": "RC08",
+      "tipo": "clinico",
+      "paciente_id": "PAT-002",
+      "pregunta": "¿Tiene antecedentes familiares de diabetes?",
+      "notas_relevantes": [
+        "NOTE-0007",
+        "NOTE-0305"
+      ]
+    },
+    {
+      "id": "RC09",
+      "tipo": "clinico",
+      "paciente_id": "PAT-002",
+      "pregunta": "¿Es fumador actualmente?",
+      "notas_relevantes": [
+        "NOTE-0306"
+      ]
+    },
+    {
+      "id": "RC10",
+      "tipo": "clinico",
+      "paciente_id": "PAT-002",
+      "pregunta": "¿Tiene hipertensión previa?",
+      "notas_relevantes": [
+        "NOTE-0305"
+      ]
+    },
+    {
+      "id": "RC11",
+      "tipo": "clinico",
+      "paciente_id": "PAT-003",
+      "pregunta": "¿Es fumador actualmente?",
+      "notas_relevantes": []
+    },
+    {
+      "id": "RC12",
+      "tipo": "clinico",
+      "paciente_id": "PAT-011",
+      "pregunta": "¿Tiene hipertensión previa?",
+      "notas_relevantes": [
+        "NOTE-0308"
+      ]
+    },
+    {
+      "id": "RC13",
+      "tipo": "clinico",
+      "paciente_id": "PAT-021",
+      "pregunta": "¿Es fumador actualmente y cómo cambió su consumo de tabaco?",
+      "notas_relevantes": [
+        "NOTE-0309",
+        "NOTE-0311"
+      ]
+    },
+    {
+      "id": "RC14",
+      "tipo": "clinico",
+      "paciente_id": "PAT-021",
+      "pregunta": "¿Tiene un diagnóstico personal previo de diabetes tipo 2?",
+      "notas_relevantes": [
+        "NOTE-0309"
+      ]
+    },
+    {
+      "id": "RC15",
+      "tipo": "clinico",
+      "paciente_id": "PAT-031",
+      "pregunta": "¿Tiene un diagnóstico personal previo de diabetes tipo 2?",
+      "notas_relevantes": [
+        "NOTE-0185",
+        "NOTE-0312"
+      ]
+    },
+    {
+      "id": "RC16",
+      "tipo": "clinico",
+      "paciente_id": "PAT-031",
+      "pregunta": "¿Tiene hipertensión previa?",
+      "notas_relevantes": [
+        "NOTE-0313"
+      ]
+    },
+    {
+      "id": "RC17",
+      "tipo": "clinico",
+      "paciente_id": "PAT-038",
+      "pregunta": "¿Tiene antecedentes familiares de diabetes?",
+      "notas_relevantes": [
+        "NOTE-0223",
+        "NOTE-0315"
+      ]
+    },
+    {
+      "id": "RC18",
+      "tipo": "clinico",
+      "paciente_id": "PAT-038",
+      "pregunta": "¿Es fumador actualmente?",
+      "notas_relevantes": [
+        "NOTE-0316"
+      ]
+    },
+    {
+      "id": "RC19",
+      "tipo": "clinico",
+      "paciente_id": "PAT-041",
+      "pregunta": "¿Tiene hipertensión previa?",
+      "notas_relevantes": [
+        "NOTE-0317",
+        "NOTE-0318"
+      ]
+    },
+    {
+      "id": "RC20",
+      "tipo": "clinico",
+      "paciente_id": "PAT-049",
+      "pregunta": "¿Es fumador actualmente?",
+      "notas_relevantes": [
+        "NOTE-0320"
+      ]
+    },
+    {
+      "id": "RD01",
+      "tipo": "documental",
+      "pregunta": "Según el protocolo argentino de una página, ¿a partir de qué edad se solicita glucemia en ayunas a todos los adultos?",
+      "pasajes_relevantes": [
+        "Todos los adultos a partir de los 45 años."
+      ],
+      "fuente_referencia": "diabetes-clinical-pathway-argentina.pdf, página 1"
+    },
+    {
+      "id": "RD02",
+      "tipo": "documental",
+      "pregunta": "Según HEARTS-D de OPS, ¿qué antecedente familiar se considera factor de riesgo de diabetes tipo 2?",
+      "pasajes_relevantes": [
+        "Tener un familiar de primer grado con diabetes."
+      ],
+      "fuente_referencia": "OPSWNMHNV200043_spa.pdf, página 10"
+    },
+    {
+      "id": "RD03",
+      "tipo": "documental",
+      "pregunta": "¿Cómo comienza la definición de educación diabetológica para el automanejo en la guía nacional 2019?",
+      "pasajes_relevantes": [
+        "Proceso continuo de adquisición de conocimientos, habilidades y cambios"
+      ],
+      "fuente_referencia": "guia-nacional-practica-clinica-diabetes-mellitius-tipo2_2019.pdf, página 5"
+    }
+  ]
+}

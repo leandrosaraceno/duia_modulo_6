@@ -52,7 +52,7 @@ Para cambiar las rutas, la colección o la configuración de Ollama, podés usar
 
 El servidor abre el índice de notas al iniciar y consulta el de guías al generar la recomendación. Si el índice de notas no existe, la aplicación continúa disponible, pero las respuestas de antecedentes quedan en `sin evidencia suficiente` hasta ejecutar la ingesta.
 
-Las notas ingresadas desde el formulario se guardan en `datos/preconsultas/`. Actualmente se almacenan como evidencia de la preconsulta, pero no se agregan automáticamente al índice durante la consulta. La sincronización incremental de esas nuevas notas queda como próximo paso.
+Los datos ingresados en el formulario se guardan en `datos/preconsultas/`. Para buscar antecedentes, la aplicación consulta las notas de consultas anteriores disponibles en el índice clínico para el ID del paciente.
 
 ## 3. Levantar el servidor
 

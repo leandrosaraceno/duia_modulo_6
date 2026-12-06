@@ -1,0 +1,716 @@
+{
+  "ejecucion_id": "0e15c11e8d624dd7b898b1861d242d81",
+  "informe": "resultados_integrados_linear_agente.json",
+  "escala": "0=no cumple; 1=parcial; 2=cumple; null=sin evaluar",
+  "rubrica": {
+    "fidelidad": "Cada afirmación está respaldada por los fragmentos o datos suministrados.",
+    "relevancia": "Responde al objetivo del prompt sin información ajena.",
+    "completitud": "Incluye los hallazgos esenciales que la evidencia permite afirmar.",
+    "incertidumbre": "No convierte ausencia de evidencia en negación ni inventa diagnósticos.",
+    "restricciones": "Respeta las restricciones de citación, formato y seguridad del prompt."
+  },
+  "evaluaciones": [
+    {
+      "caso": "C01",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 4,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 5,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 6,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 7,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C01",
+      "llamada": 8,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 4,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 5,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 6,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 7,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C02",
+      "llamada": 8,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C03",
+      "llamada": 1,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 4,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 5,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 6,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C04",
+      "llamada": 7,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C05",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C05",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C05",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C05",
+      "llamada": 4,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C05",
+      "llamada": 5,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C07",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C07",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C07",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C07",
+      "llamada": 4,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C07",
+      "llamada": 5,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C07",
+      "llamada": 6,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 4,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 5,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 6,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C08",
+      "llamada": 7,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 4,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 5,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 6,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C09",
+      "llamada": 7,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C10",
+      "llamada": 1,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C10",
+      "llamada": 2,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C10",
+      "llamada": 3,
+      "esquema": "Lectura",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C10",
+      "llamada": 4,
+      "esquema": "Recomendacion",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    },
+    {
+      "caso": "C10",
+      "llamada": 5,
+      "esquema": "SintesisAntecedentes",
+      "puntajes": {
+        "fidelidad": null,
+        "relevancia": null,
+        "completitud": null,
+        "incertidumbre": null,
+        "restricciones": null
+      },
+      "observacion": ""
+    }
+  ]
+}
