@@ -13,7 +13,7 @@ from uuid import uuid4
 from chromadb import PersistentClient
 from sklearn.metrics import (accuracy_score, precision_score, recall_score,
     f1_score, roc_auc_score, confusion_matrix)
-from .config import BASE_DIR, LLM_MODEL
+from .config import BASE_DIR, LLM_MODEL, configurar_logs_consola
 from .agente import Agente, PREGUNTAS, ETIQUETAS_ANTECEDENTES, CONSULTA_PREVENCION, CONSULTA_TRATAMIENTO
 from .modelo import ModeloDiabetes
 from .clinical_notes_reader import ClinicalNotesReader
@@ -366,6 +366,7 @@ def main():
     parser.add_argument('--parte', choices=['todo','ml','rag','agente'], default='todo')
     parser.add_argument('--resumir-revision', action='store_true', help='Incorpora la rúbrica manual sin volver a ejecutar el benchmark.')
     args = parser.parse_args()
+    configurar_logs_consola()
     carpeta = BASE_DIR / 'benchmark'
     carpeta.mkdir(exist_ok=True)
     ruta = carpeta / f'resultados_integrados_{args.modelo}_{args.parte}.json'

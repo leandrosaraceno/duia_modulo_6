@@ -8,6 +8,7 @@ if not __package__:
 
 from .agente import Agente
 from .clinical_notes_reader import ClinicalNotesReader
+from .config import configurar_logs_consola
 from .llm import LLM
 from .modelo import ModeloDiabetes
 from .rag.docs.retriever import retrieve_documents
@@ -16,6 +17,7 @@ from .recommendations import generar_recomendacion
 
 # El índice clínico debe generarse previamente con:
 # python -m src.rag.notas.ingest_clinical_notes
+configurar_logs_consola()
 llm = LLM()
 historial = ClinicalNotesReader(llm=llm)
 

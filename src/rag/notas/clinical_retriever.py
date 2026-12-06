@@ -102,9 +102,8 @@ class ClinicalNotesRetriever:
                 metadata={**metadata, "distance": distance},
             ))
         logger.info(
-            "Consulta clínica completada en %.2f s (paciente=%s, resultados=%d)",
+            "Consulta clínica completada en %.2f s (resultados=%d)",
             perf_counter() - started_at,
-            patient_id,
             len(documents),
         )
         return documents

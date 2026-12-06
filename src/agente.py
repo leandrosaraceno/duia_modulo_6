@@ -101,10 +101,14 @@ class Agente:
             raise ValueError("Seleccioná un paciente.")
         if not isinstance(formulario, dict):
             raise TypeError("El formulario debe ser un diccionario.")
-        return self.grafo.invoke({"paciente_id": paciente_id.strip(),
-                                  "formulario": formulario.copy(), "prediccion": None})
+        logger.info("Iniciando el procesamiento de la preconsulta.")
+        resultado = self.grafo.invoke({"paciente_id": paciente_id.strip(),
+                                      "formulario": formulario.copy(), "prediccion": None})
+        logger.info("Procesamiento de la preconsulta finalizado.")
+        return resultado
 
     def validar(self, estado):
+        logger.info("Validando el formulario.")
         faltantes, errores, campos_validos = [], [], []
         for campo in self.modelo.variables:
             valor = estado["formulario"].get(campo)
@@ -124,19 +128,30 @@ class Agente:
                 errores.append(f"{etiqueta}: elegí sí o no.")
                 continue
             campos_validos.append(campo)
+        logger.info("Validación del formulario finalizada.")
         return {"faltantes": faltantes, "errores": errores, "campos_validos": campos_validos}
 
     @staticmethod
     def despues_de_validar(estado):
-        return "pendiente" if estado["faltantes"] or estado["errores"] else "listo"
+        if estado["faltantes"] or estado["errores"]:
+            logger.info("Predicción omitida porque hay campos faltantes o inválidos.")
+            return "pendiente"
+        return "listo"
 
     def predecir(self, estado):
-        return {"prediccion": self.modelo.predecir(estado["formulario"])}
+        logger.info("Prediciendo resultados con el modelo de machine learning.")
+        prediccion = self.modelo.predecir(estado["formulario"])
+        logger.info("Predicción del modelo finalizada.")
+        return {"prediccion": prediccion}
 
     def consultar(self, estado):
+        logger.info("Iniciando el RAG de antecedentes.")
         antecedentes = {}
         for campo, (pregunta, _) in PREGUNTAS.items():
+            etiqueta = ETIQUETAS_ANTECEDENTES.get(campo, campo)
+            logger.info("Consultando antecedente en las notas clínicas (%s).", etiqueta)
             antecedentes[campo] = self.rag.responder(estado["paciente_id"], pregunta)
+        logger.info("Consulta inicial del RAG de antecedentes finalizada.")
         return {"antecedentes": antecedentes}
 
     @staticmethod
@@ -147,11 +162,15 @@ class Agente:
         return "cerrar"
 
     def reintentar(self, estado):
+        logger.info("Ampliando la búsqueda del RAG de antecedentes por falta de evidencia.")
         antecedentes = estado["antecedentes"].copy()
         for campo, lectura in antecedentes.items():
             if lectura["estado"] == "sin evidencia suficiente":
                 alternativa = PREGUNTAS[campo][1]
+                etiqueta = ETIQUETAS_ANTECEDENTES.get(campo, campo)
+                logger.info("Reintentando la consulta del antecedente (%s).", etiqueta)
                 antecedentes[campo] = self.rag.responder(estado["paciente_id"], alternativa)
+        logger.info("Búsqueda ampliada del RAG de antecedentes finalizada.")
         return {"antecedentes": antecedentes}
 
     def contexto_para_guias(self, estado: Estado) -> dict:
@@ -178,8 +197,10 @@ class Agente:
 
     def consultar_guias(self, estado: Estado) -> Estado:
         if self.recuperar_guias is None or self.generar_recomendacion is None:
+            logger.info("Consulta de guías omitida porque el RAG de guías no está configurado.")
             return {}
 
+        logger.info("Iniciando el RAG de guías clínicas.")
         contexto = self.contexto_para_guias(estado)
         diagnostico = contexto["antecedentes"]["diagnostico_previo_diabetes"]["estado"]
         consulta = CONSULTA_TRATAMIENTO if diagnostico == "sí" else CONSULTA_PREVENCION
@@ -192,13 +213,19 @@ class Agente:
         except Exception as exc:
             logger.warning("No se pudieron consultar las guías (%s).", type(exc).__name__)
             return {"recomendacion": ""}
+        logger.info("Consulta del RAG de guías clínicas finalizada (%d fragmentos).", len(guias))
         if not guias:
+            logger.info("Recomendación omitida porque no se recuperaron fragmentos de las guías.")
             return {"recomendacion": ""}
+
+        logger.info("Generando la recomendación con las guías clínicas.")
         try:
-            return {"recomendacion": self.generar_recomendacion(contexto, guias)}
+            recomendacion = self.generar_recomendacion(contexto, guias)
         except Exception as exc:
             logger.warning("No se pudo generar la recomendación (%s).", type(exc).__name__)
             return {"recomendacion": ""}
+        logger.info("Generación de la recomendación finalizada.")
+        return {"recomendacion": recomendacion}
 
     @staticmethod
     def resumir_antecedentes(paciente_id, antecedentes, *, sintetizar=None):
@@ -233,10 +260,13 @@ class Agente:
 
         sintesis = ""
         if hallazgos and sintetizar is not None:
+            logger.info("Generando la síntesis de antecedentes.")
             try:
                 sintesis = sintetizar(hallazgos)
             except Exception as exc:
                 logger.warning("No se pudo generar la síntesis de antecedentes (%s).", type(exc).__name__)
+            else:
+                logger.info("Generación de la síntesis de antecedentes finalizada.")
         if hallazgos and not sintesis:
             sintesis = " ".join(f"{item['antecedente']} ({item['estado']})." for item in hallazgos)
 
@@ -254,6 +284,7 @@ class Agente:
         return lineas
 
     def resumir(self, estado):
+        logger.info("Armando el resumen de la preconsulta.")
         lineas = [f"Preconsulta simulada de {estado['paciente_id']}", "", "Formulario"]
         for campo in self.modelo.variables:
             etiqueta = ETIQUETAS_ANTECEDENTES.get(campo, campo)
@@ -278,4 +309,6 @@ class Agente:
                 "", "Recomendación para conversar con tu equipo de salud",
                 estado["recomendacion"] or "No hay una recomendación respaldada por las guías para mostrar.",
             ])
-        return {"resumen": "\n".join(lineas)}
+        resumen = "\n".join(lineas)
+        logger.info("Resumen de la preconsulta finalizado.")
+        return {"resumen": resumen}

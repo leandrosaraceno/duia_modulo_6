@@ -1,5 +1,6 @@
 """Configuración compartida por la aplicación y los índices RAG."""
 
+import logging
 from os import getenv
 from pathlib import Path
 
@@ -11,6 +12,15 @@ _DOTENV = dotenv_values(BASE_DIR / ".env")
 
 def setting(name: str, default: str) -> str:
     return getenv(name) or _DOTENV.get(name) or default
+
+
+def configurar_logs_consola() -> None:
+    logging.basicConfig(
+        level=logging.WARNING,
+        format="%(asctime)s %(levelname)s %(name)s | %(message)s",
+        datefmt="%H:%M:%S",
+    )
+    logging.getLogger(__package__).setLevel(logging.INFO)
 
 
 OLLAMA_BASE_URL = setting("RAG_OLLAMA_BASE_URL", "http://127.0.0.1:11434")

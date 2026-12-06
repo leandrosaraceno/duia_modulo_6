@@ -24,7 +24,7 @@ from .modelo import ModeloDiabetes
 from .rag.docs.retriever import retrieve_documents
 from .recommendations import generar_recomendacion
 from .evaluacion import evaluar_ml
-from .config import LLM_MODEL
+from .config import LLM_MODEL, configurar_logs_consola
 from .rag.config import EMBEDDING_MODEL, TOP_K
 
 class HistorialVacio:
@@ -33,18 +33,25 @@ class HistorialVacio:
 
 
 def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='linear'):
+    configurar_logs_consola()
     app = Flask(__name__, static_folder=str(BASE / 'templates'), static_url_path='/static')
+    app.logger.setLevel('INFO')
     app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024
+    app.logger.info('Entrenando y evaluando el modelo de machine learning.')
     metricas_ml = evaluar_ml(modelo)  # Entrena una vez y evalúa el mismo clasificador que sirve las consultas.
+    app.logger.info('Entrenamiento y evaluación del modelo finalizados.')
     llm = LLM()
     recomendacion = partial(generar_recomendacion, llm=llm)
     bloqueo = Lock()  # Evita preconsultas y benchmarks simultáneos en este proceso local.
     ruta_reporte = BASE / 'benchmark' / f'resultados_integrados_{tipo_modelo}_todo.json'
+    app.logger.info('Abriendo el índice RAG de antecedentes.')
     try:
         historial = ClinicalNotesReader(llm=llm)
     except (FileNotFoundError, ValueError) as exc:
         app.logger.warning('No se pudo abrir el índice clínico: %s', exc)
         historial = HistorialVacio()
+    else:
+        app.logger.info('Índice RAG de antecedentes listo.')
 
     @app.get('/')
     def pagina():
@@ -137,6 +144,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
         if not bloqueo.acquire(blocking=False):
             return jsonify(error='Hay otra operación en curso.'), 409
         try:
+            app.logger.info('Guardando el formulario de preconsulta.')
             destino = carpeta / uuid4().hex
             destino.mkdir(parents=True)
             contenido = json.dumps(
@@ -145,6 +153,7 @@ def crear_app(modelo, carpeta=BASE / 'datos' / 'preconsultas', *, tipo_modelo='l
                 indent=2,
             )
             (destino / 'preconsulta.md').write_text(f'# Preconsulta {paciente} · {fecha}\n\n```json\n{contenido}\n```\n', encoding='utf-8')
+            app.logger.info('Formulario de preconsulta guardado.')
             agente = Agente(modelo, historial, recuperar_guias=retrieve_documents, generar_recomendacion=recomendacion)
             resultado = agente.ejecutar(paciente, formulario)
             return jsonify(resumen=resultado['resumen'], prediccion=resultado.get('prediccion'), metricas=metricas_ml)
